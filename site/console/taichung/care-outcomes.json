@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "title": "台中29區糖尿病照護院所密度、就醫人數與死亡率",
   "metadata": {
     "checked": "2026-11-29",
@@ -8,9 +8,9 @@
     "visitYear": 2024,
     "mortalityYear": 2025,
     "sex": "all",
-    "densityDefinition": "健保糖尿病方案有效唯一代碼之醫院與診所／基層門診數 ÷ 該區2025年底全體戶籍人口 × 10,000；跨年度參考，非醫師密度或服務量。",
-    "densityScope": "台中216家（36醫院、180診所／基層門診）；21衛生所另列。地方共照名冊範圍不同，不混入同一分子。",
-    "zeroRule": "0僅指完整健保名單內符合本項醫院＋診所範圍的院所數為0；另有衛生所，不能解讀為沒有糖尿病照護。",
+    "densityDefinition": "健保糖尿病方案中有效唯一機構代碼之醫院、診所／基層門診及符合條件衛生所數 ÷ 2025年底全體戶籍人口 × 10,000；跨年度參考，非醫師密度或服務量。",
+    "densityScope": "納入健保糖尿病方案衛生所，維持獨立分類；服務範圍待核牙科不納入。地方共照網名冊版本及範圍不同，不與健保分子相加。",
+    "zeroRule": "本次29區均有符合範圍的院所；未來若為0，只代表所選官方方案名單內無符合紀錄，不能推論當地沒有照護。",
     "visitDefinition": {
       "recommendedLabel": "糖尿病健保就醫人數（戶籍區，2024）",
       "officialTerm": "糖尿病門、住診合計（包括急診）人數－按戶籍鄉鎮別統計",
@@ -66,7 +66,9 @@
       "visits": "https://www.mohw.gov.tw/dl-98350-9e88b779-7618-4bed-a359-b1d1af838048.html",
       "visitIndex": "https://dep.mohw.gov.tw/dos/lp-5103-113.html",
       "mortality": "https://www.mohw.gov.tw/dl-100892-16231013-e2ce-4f17-bf2f-90df4ecfb85e.html"
-    }
+    },
+    "healthCenterEligibility": "僅納入健保糖尿病方案原表列載、期間涵蓋2026-11-29、且基本名冊確認為有效西醫衛生所的唯一機構代碼；不納入其他衛生所。地方共照網證據另列，不增加密度分子。",
+    "excludedHealthCentersDefinition": "原健保方案候選衛生所中未通過本次資格核對者；不包含從未列在糖尿病方案名單的其他衛生所。"
   },
   "districts": [
     "豐原區",
@@ -102,12 +104,12 @@
   "rows": {
     "臺中市": {
       "district": "臺中市",
-      "careInstitutions": 216,
+      "careInstitutions": 237,
       "careHospitals": 36,
       "careClinics": 180,
-      "excludedHealthCenters": 21,
+      "excludedHealthCenters": 0,
       "population2025": 2868465,
-      "carePer10k": 0.7530159859018674,
+      "carePer10k": 0.8262258734201045,
       "visitPatients": 285858,
       "visitStatus": "reported",
       "visitSourceSheet": "表5",
@@ -115,16 +117,17 @@
       "deathCount": 1337,
       "deathCrude": 46.674275,
       "deathAsmr": 23.813228,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 21
     },
     "豐原區": {
       "district": "豐原區",
-      "careInstitutions": 12,
+      "careInstitutions": 13,
       "careHospitals": 3,
       "careClinics": 9,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 161771,
-      "carePer10k": 0.7417893194701152,
+      "carePer10k": 0.8036050960926248,
       "visitPatients": 16453,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -132,16 +135,17 @@
       "deathCount": 93,
       "deathCrude": 57.242394,
       "deathAsmr": 24.469544,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "東勢區": {
       "district": "東勢區",
-      "careInstitutions": 3,
+      "careInstitutions": 4,
       "careHospitals": 1,
       "careClinics": 2,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 46488,
-      "carePer10k": 0.6453278265358803,
+      "carePer10k": 0.8604371020478404,
       "visitPatients": 6756,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -149,16 +153,17 @@
       "deathCount": 47,
       "deathCrude": 100.453108,
       "deathAsmr": 31.852186,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "大甲區": {
       "district": "大甲區",
-      "careInstitutions": 7,
+      "careInstitutions": 8,
       "careHospitals": 1,
       "careClinics": 6,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 73108,
-      "carePer10k": 0.9574875526618154,
+      "carePer10k": 1.0942714887563605,
       "visitPatients": 8782,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -166,16 +171,17 @@
       "deathCount": 43,
       "deathCrude": 58.378701,
       "deathAsmr": 26.785796,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "清水區": {
       "district": "清水區",
-      "careInstitutions": 5,
+      "careInstitutions": 6,
       "careHospitals": 0,
       "careClinics": 5,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 90640,
-      "carePer10k": 0.5516328331862312,
+      "carePer10k": 0.6619593998234775,
       "visitPatients": 10412,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -183,16 +189,17 @@
       "deathCount": 62,
       "deathCrude": 68.454961,
       "deathAsmr": 31.082646,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "沙鹿區": {
       "district": "沙鹿區",
-      "careInstitutions": 8,
+      "careInstitutions": 9,
       "careHospitals": 1,
       "careClinics": 7,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 101419,
-      "carePer10k": 0.788806831067157,
+      "carePer10k": 0.8874076849505517,
       "visitPatients": 9755,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -200,16 +207,17 @@
       "deathCount": 30,
       "deathCrude": 29.766187,
       "deathAsmr": 17.832839,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "梧棲區": {
       "district": "梧棲區",
-      "careInstitutions": 5,
+      "careInstitutions": 6,
       "careHospitals": 2,
       "careClinics": 3,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 65685,
-      "carePer10k": 0.761208799573723,
+      "carePer10k": 0.9134505594884677,
       "visitPatients": 7415,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -217,16 +225,17 @@
       "deathCount": 37,
       "deathCrude": 57.638683,
       "deathAsmr": 34.80748,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "后里區": {
       "district": "后里區",
-      "careInstitutions": 3,
+      "careInstitutions": 4,
       "careHospitals": 0,
       "careClinics": 3,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 52754,
-      "carePer10k": 0.5686772567009137,
+      "carePer10k": 0.7582363422678848,
       "visitPatients": 5801,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -234,7 +243,8 @@
       "deathCount": 32,
       "deathCrude": 60.341495,
       "deathAsmr": 25.294939,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "神岡區": {
       "district": "神岡區",
@@ -251,16 +261,17 @@
       "deathCount": 26,
       "deathCrude": 40.85545,
       "deathAsmr": 19.772253,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "潭子區": {
       "district": "潭子區",
-      "careInstitutions": 8,
+      "careInstitutions": 9,
       "careHospitals": 1,
       "careClinics": 7,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 109314,
-      "carePer10k": 0.7318367272261559,
+      "carePer10k": 0.8233163181294254,
       "visitPatients": 10666,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -268,16 +279,17 @@
       "deathCount": 54,
       "deathCrude": 49.376169,
       "deathAsmr": 27.810236,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "大雅區": {
       "district": "大雅區",
-      "careInstitutions": 4,
+      "careInstitutions": 5,
       "careHospitals": 1,
       "careClinics": 3,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 94741,
-      "carePer10k": 0.42220369217128806,
+      "carePer10k": 0.52775461521411,
       "visitPatients": 9201,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -285,16 +297,17 @@
       "deathCount": 19,
       "deathCrude": null,
       "deathAsmr": null,
-      "deathStatus": "suppressed"
+      "deathStatus": "suppressed",
+      "careHealthCenters": 1
     },
     "新社區": {
       "district": "新社區",
-      "careInstitutions": 1,
+      "careInstitutions": 2,
       "careHospitals": 0,
       "careClinics": 1,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 22579,
-      "carePer10k": 0.4428894105141946,
+      "carePer10k": 0.8857788210283892,
       "visitPatients": 3045,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -302,16 +315,17 @@
       "deathCount": 23,
       "deathCrude": 101.259135,
       "deathAsmr": 37.353117,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "石岡區": {
       "district": "石岡區",
-      "careInstitutions": 0,
+      "careInstitutions": 1,
       "careHospitals": 0,
       "careClinics": 0,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 13668,
-      "carePer10k": 0.0,
+      "carePer10k": 0.7316359379572724,
       "visitPatients": 1945,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -319,16 +333,17 @@
       "deathCount": 12,
       "deathCrude": null,
       "deathAsmr": null,
-      "deathStatus": "suppressed"
+      "deathStatus": "suppressed",
+      "careHealthCenters": 1
     },
     "外埔區": {
       "district": "外埔區",
-      "careInstitutions": 0,
+      "careInstitutions": 1,
       "careHospitals": 0,
       "careClinics": 0,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 30823,
-      "carePer10k": 0.0,
+      "carePer10k": 0.32443305323946403,
       "visitPatients": 3716,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -336,16 +351,17 @@
       "deathCount": 24,
       "deathCrude": 77.764277,
       "deathAsmr": 33.016086,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "大安區": {
       "district": "大安區",
-      "careInstitutions": 0,
+      "careInstitutions": 1,
       "careHospitals": 0,
       "careClinics": 0,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 17487,
-      "carePer10k": 0.0,
+      "carePer10k": 0.5718533767941899,
       "visitPatients": 2352,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -353,7 +369,8 @@
       "deathCount": 15,
       "deathCrude": null,
       "deathAsmr": null,
-      "deathStatus": "suppressed"
+      "deathStatus": "suppressed",
+      "careHealthCenters": 1
     },
     "烏日區": {
       "district": "烏日區",
@@ -370,16 +387,17 @@
       "deathCount": 29,
       "deathCrude": 35.467065,
       "deathAsmr": 19.541219,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "大肚區": {
       "district": "大肚區",
-      "careInstitutions": 1,
+      "careInstitutions": 2,
       "careHospitals": 0,
       "careClinics": 1,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 55255,
-      "carePer10k": 0.1809790969143064,
+      "carePer10k": 0.3619581938286128,
       "visitPatients": 6471,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -387,16 +405,17 @@
       "deathCount": 22,
       "deathCrude": 39.652857,
       "deathAsmr": 18.687449,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "龍井區": {
       "district": "龍井區",
-      "careInstitutions": 3,
+      "careInstitutions": 4,
       "careHospitals": 0,
       "careClinics": 3,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 79241,
-      "carePer10k": 0.37859189056170417,
+      "carePer10k": 0.5047891874156056,
       "visitPatients": 8080,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -404,7 +423,8 @@
       "deathCount": 46,
       "deathCrude": 58.128147,
       "deathAsmr": 34.353826,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "霧峰區": {
       "district": "霧峰區",
@@ -421,16 +441,17 @@
       "deathCount": 52,
       "deathCrude": 82.559995,
       "deathAsmr": 33.068166,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "太平區": {
       "district": "太平區",
-      "careInstitutions": 9,
+      "careInstitutions": 10,
       "careHospitals": 3,
       "careClinics": 6,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 201536,
-      "carePer10k": 0.44657033979040966,
+      "carePer10k": 0.49618926643378847,
       "visitPatients": 20988,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -438,7 +459,8 @@
       "deathCount": 98,
       "deathCrude": 48.811709,
       "deathAsmr": 27.955843,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "大里區": {
       "district": "大里區",
@@ -455,16 +477,17 @@
       "deathCount": 81,
       "deathCrude": 38.274347,
       "deathAsmr": 23.082038,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "和平區": {
       "district": "和平區",
-      "careInstitutions": 0,
+      "careInstitutions": 2,
       "careHospitals": 0,
       "careClinics": 0,
-      "excludedHealthCenters": 2,
+      "excludedHealthCenters": 0,
       "population2025": 10469,
-      "carePer10k": 0.0,
+      "carePer10k": 1.9104021396503963,
       "visitPatients": 1643,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -472,7 +495,8 @@
       "deathCount": 6,
       "deathCrude": null,
       "deathAsmr": null,
-      "deathStatus": "suppressed"
+      "deathStatus": "suppressed",
+      "careHealthCenters": 2
     },
     "中區": {
       "district": "中區",
@@ -489,7 +513,8 @@
       "deathCount": 10,
       "deathCrude": null,
       "deathAsmr": null,
-      "deathStatus": "suppressed"
+      "deathStatus": "suppressed",
+      "careHealthCenters": 0
     },
     "東區": {
       "district": "東區",
@@ -506,16 +531,17 @@
       "deathCount": 40,
       "deathCrude": 51.469122,
       "deathAsmr": 22.689332,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "西區": {
       "district": "西區",
-      "careInstitutions": 11,
+      "careInstitutions": 12,
       "careHospitals": 1,
       "careClinics": 10,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 113288,
-      "carePer10k": 0.9709766259444954,
+      "carePer10k": 1.059247228303086,
       "visitPatients": 10345,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -523,7 +549,8 @@
       "deathCount": 60,
       "deathCrude": 52.822016,
       "deathAsmr": 22.061912,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "南區": {
       "district": "南區",
@@ -540,7 +567,8 @@
       "deathCount": 44,
       "deathCrude": 34.442674,
       "deathAsmr": 18.741123,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "北區": {
       "district": "北區",
@@ -557,7 +585,8 @@
       "deathCount": 72,
       "deathCrude": 50.155866,
       "deathAsmr": 22.981354,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "西屯區": {
       "district": "西屯區",
@@ -574,16 +603,17 @@
       "deathCount": 92,
       "deathCrude": 38.747202,
       "deathAsmr": 22.651103,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 0
     },
     "南屯區": {
       "district": "南屯區",
-      "careInstitutions": 20,
+      "careInstitutions": 21,
       "careHospitals": 1,
       "careClinics": 19,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 186105,
-      "carePer10k": 1.0746621530856237,
+      "carePer10k": 1.1283952607399048,
       "visitPatients": 14274,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -591,16 +621,17 @@
       "deathCount": 55,
       "deathCrude": 29.625879,
       "deathAsmr": 18.208972,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     },
     "北屯區": {
       "district": "北屯區",
-      "careInstitutions": 22,
+      "careInstitutions": 23,
       "careHospitals": 3,
       "careClinics": 19,
-      "excludedHealthCenters": 1,
+      "excludedHealthCenters": 0,
       "population2025": 317182,
-      "carePer10k": 0.6936080862091796,
+      "carePer10k": 0.725135726491415,
       "visitPatients": 26773,
       "visitStatus": "reported",
       "visitSourceSheet": "表25",
@@ -608,7 +639,8 @@
       "deathCount": 113,
       "deathCrude": 35.978839,
       "deathAsmr": 20.205443,
-      "deathStatus": "reported"
+      "deathStatus": "reported",
+      "careHealthCenters": 1
     }
   }
 }

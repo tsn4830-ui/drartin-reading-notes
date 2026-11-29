@@ -16,3 +16,18 @@ main{max-width:1424px;margin:auto;padding:0 24px}h2{font-size:26px;line-height:1
 /* National source provenance and county coverage */
 .source-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.source-badges .network-badge,.nhi-badge{display:inline-block;margin:0;padding:5px 9px;border-radius:5px;font-size:.875rem;font-weight:700;line-height:1.5}.nhi-badge{background:#e9eef9;color:#254d80}.record-alert{padding:10px 12px;background:#fff4df;border-left:3px solid #a56a17;color:#62430b;font-size:.9rem;line-height:1.7}.source-coverage{margin:14px 0;padding:16px;border:1px solid #cbdad4;border-radius:12px;background:#f5f9f7}.source-coverage>summary{font-size:1rem;font-weight:700;cursor:pointer;color:#244e43}.coverage-table{overflow-x:auto;margin-top:14px}.coverage-table table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.65}.coverage-table th,.coverage-table td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid #dbe5df}.coverage-table th:first-child{white-space:nowrap}.coverage-table td{min-width:140px}.coverage-table small{font-size:.875rem;color:#53645e}.coverage-table details{margin-top:8px}.source-coverage li{margin-bottom:9px}.source-notes>summary{cursor:pointer;font-size:.875rem;font-weight:600}.source-notes p{font-size:.875rem}.doctor-card h4{overflow-wrap:anywhere}.group-heading h3{font-size:1.3rem}.finder-controls select{max-width:100%}.edition strong{font-variant-numeric:tabular-nums}
 @media(max-width:600px){.source-coverage{padding:12px}.coverage-table th,.coverage-table td{padding:10px 7px}.group-heading h3{font-size:1.15rem}.source-badges{gap:5px}}
+
+/* QUALIFIED_HEALTH_CENTERS_20261129 */
+.health_center .group-heading{background:#f3ecd9;border-color:#a4823d;color:#665121}
+.facility-tag.health_center{background:#f8f0db;border-color:#cbb579;color:#665121}
+.health-center-note{font-size:14px;color:#645329;background:#faf5e6;padding:9px 12px;border-radius:6px}
+.eligibility-note{font-size:15px;line-height:1.9;background:#edf3ef;border-left:4px solid #547862;padding:16px 20px;margin:0 0 24px}
+.group-jump:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.group-jump a{border:1px solid #b6cac0;border-radius:9px;background:#e5efe8;padding:12px 8px;text-decoration:none;text-align:center;font-size:14px;min-height:44px}
+.group-jump a:nth-child(2){background:#e4edf2;color:#244e63;border-color:#b9cdd8}
+.group-jump a:last-child{background:#f3ecd9;color:#665121;border-color:#cbb579}
+.group-jump strong{font-size:21px;margin-left:4px}#health_centerHeading{scroll-margin-top:20px}
+.care-columns:not(.single)>.health_center{grid-column:1/-1}
+.care-columns:not(.single)>.health_center .group-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(min-width:1500px){.care-columns:not(.single){grid-template-columns:repeat(3,minmax(0,1fr))}.care-columns:not(.single)>.health_center{grid-column:auto}.care-columns:not(.single)>.health_center .group-cards{display:block}}
+@media(max-width:700px){.care-columns:not(.single)>.health_center .group-cards{grid-template-columns:1fr}.group-jump strong{display:block;margin:2px 0}.group-jump a{font-size:13px}.eligibility-note{padding:14px 16px}}
