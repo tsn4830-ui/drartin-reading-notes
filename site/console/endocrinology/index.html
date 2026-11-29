@@ -4,33 +4,33 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173f3e">
   <title>糖尿病照護網醫院與診所｜台灣健康圖譜</title>
-  <meta name="description" content="台中糖尿病照護網醫院與診所同頁並列。依2026年衛生局名單查找37筆醫院／院區、177筆診所，支援行政區地圖、電話、搜尋與下載；保留原表異常註記及個人專科資料的區別。">
-  <link rel="stylesheet" href="style.css?v=care-combined-20261126">
+  <meta name="description" content="全國22縣市糖尿病照護地圖，整合健保糖尿病方案及地方共照網，醫院診所同頁並列；清楚標示來源版本與缺口，支援台中29區、搜尋、分享與完整下載。">
+  <link rel="stylesheet" href="style.css?v=national-care-20261129">
 </head>
 <body>
 <a class="skip" href="#finder">跳到院所查詢</a>
 <header class="hero">
   <nav><a href="../taiwan/">台灣健康圖譜</a><a href="../taichung/">台中29區健康比較</a></nav>
   <div class="hero-content">
-    <div><p class="eyebrow">TAIWAN HEALTH ATLAS / FIND CARE</p><h1>糖尿病照護網<br>醫院與診所，一起找。</h1><p class="intro">選一個行政區，同時看見醫院與診所。<br>從日常追蹤到醫院照護，找到可聯繫的入口。</p></div>
-    <div class="edition"><strong id="total">214</strong><span>台中名單照護入口</span><p id="editionCounts">醫院／院區 37 筆 · 診所 177 筆</p><p>衛生局2026年公告版本<br>最近補查 2026-11-26<br>原表列數，非去重現況統計</p></div>
+    <div><p class="eyebrow">TAIWAN HEALTH ATLAS / FIND CARE</p><h1>從全國到你身邊，<br>找到糖尿病照護。</h1><p class="intro">選一個縣市，同時看見醫院與診所。<br>地方共照網＋健保糖尿病方案，兩種來源清楚並列。</p></div>
+    <div class="edition"><strong id="total">1732</strong><span>22 縣市健保方案照護入口</span><p id="editionCounts">醫院／院區 37 筆 · 診所 177 筆</p><p>健保檔案更新 2026-11-29<br>另整合 10 縣市地方名單<br>來源查核 2026-11-29</p></div>
   </div>
 </header>
 <main id="finder">
   <section class="controls" aria-label="照護院所查詢條件">
     <div class="finder-controls">
-      <fieldset><legend>地圖範圍</legend><div class="segments"><button data-scope="taichung" aria-pressed="true">台中29區</button><button data-scope="taiwan" aria-pressed="false">全國地圖</button></div></fieldset>
+      <fieldset><legend>地圖範圍</legend><div class="segments"><button data-scope="taiwan" aria-pressed="true">全國22縣市</button><button data-scope="taichung" aria-pressed="false">台中29區</button></div></fieldset>
       <label id="placeLabel">行政區<select id="place"></select></label>
       <label>顯示院所<select id="facilityType"><option value="all">醫院＋診所並列</option><option value="hospital">只看醫院／院區</option><option value="clinic">只看診所</option></select></label>
-      <label>名單範圍<select id="careType"><option value="diabetes">糖尿病共同照護網</option><option value="specialty">新陳代謝科公開資料</option><option value="all">全部已收錄院所</option></select></label>
+      <label>名單範圍<select id="careType"><option value="combined">兩種照護來源一起看</option><option value="diabetes">地方糖尿病共同照護網</option><option value="nhi">健保糖尿病照護方案</option><option value="both">兩種名單皆有收錄</option><option value="specialty">新陳代謝科公開資料</option><option value="all">全部已收錄院所</option></select></label>
       <label>名稱、地址或電話<input id="search" type="search" placeholder="例如：許紋誠、沙鹿、電話" autocomplete="off"></label>
       <button id="reset">清除篩選</button>
     </div>
     <div class="network-callout">
-      <div><p class="eyebrow">HOSPITALS + CLINICS</p><h2>同一區，兩種照護入口</h2><p>完整列入本份官方名單的醫院與診所章節，共 214 筆、涵蓋 25 區。兩欄共用地圖與搜尋條件，可一起分享、一起下載。</p></div>
-      <div class="network-actions"><button id="showNetworkAll">一起看台中醫院與診所</button><a href="https://www.health.taichung.gov.tw/3201376/post" target="_blank" rel="noopener">衛生局原始名單</a></div>
+      <div><p class="eyebrow">HOSPITALS + CLINICS</p><h2>一張地圖，兩種官方來源</h2><p>健保方案涵蓋 22 縣市，另整合 10 縣市、1148 列地方共照網名單。確認為同一院所才合併入口，每張卡片保留各自來源與版本。</p></div>
+      <div class="network-actions"><button id="showNetworkAll">一起看全國醫院與診所</button><a href="https://data.gov.tw/dataset/39263" target="_blank" rel="noopener">健保署原始名單</a></div>
     </div>
-    <p class="fine">名單公告2026-01-29，並非即時營業或門診資訊。同址不同名稱依原表分列；地址差異、整修及格式異常另註明。照護網資料目前限台中，參與照護網不等同個人新陳代謝專科資格。</p>
+    <p class="fine">地方名冊的年度與完整性不同，部分為歷史版本；展開「來源涵蓋與版本」查看各縣市進度。參與照護網或健保方案，不等同個人新陳代謝專科資格；到訪前請向院所確認服務。</p>
   </section>
   <div class="finder-layout">
     <aside class="finder-map" aria-labelledby="mapTitle">
@@ -42,14 +42,16 @@
     <section class="results" aria-labelledby="resultTitle">
       <div class="section-heading"><div><p class="eyebrow">ONE AREA / BOTH TYPES OF CARE</p><h2 id="resultTitle">台中糖尿病照護網</h2><p id="resultCount" role="status"></p></div></div>
       <div class="actions"><button id="share">分享目前查詢</button><button id="csv">下載全部符合名單 CSV</button><span id="status" role="status"></span></div>
-      <p class="fine" id="coverageNote"></p>
+      <p class="fine" id="coverageNote"></p><details id="sourceCoverage" class="source-coverage"></details><details id="pendingSources" class="source-coverage" hidden></details>
       <nav id="groupJump" class="group-jump" aria-label="跳到醫院或診所"></nav>
       <div id="cards" class="care-columns"></div>
       <button id="clearEmpty" hidden>清除篩選，顯示全部院所</button>
     </section>
   </div>
 <details class="care-evidence" id="careEvidence"><summary>醫師密度和慢性病照護，有什麼關係？</summary><p>醫療人力供給可能影響看診、定期檢查與追蹤。現有研究以糖尿病較多；增加新陳代謝科醫師是否能降低當地住院或死亡，不能只靠這張院所地圖判定。</p><div class="evidence-grid"><article><h3>人力與定期檢查</h3><p>加拿大2016年研究納入712,681名糖尿病病人：基層醫師供給較高的照護網絡，完成建議檢查的比例較高；急診或併發症住院則未見明確差異。這是基層醫師供給研究，並非新陳代謝專科密度的直接證據。</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4866922/" target="_blank" rel="noopener">閱讀原始研究 · CMAJ Open</a></article><article><h3>科別、連續照護與病人差異</h3><p>台灣2022年研究納入206,819名新診斷第二型糖尿病病人，發現不同科別的檢查頻率與急性併發症結果有差異。研究未直接分析地區醫師密度，也缺乏起始HbA1c等資料；不能用來判定某科別或地區的照護優劣。</p><a href="https://www.mdpi.com/2075-4426/12/3/461" target="_blank" rel="noopener">閱讀原始研究 · Journal of Personalized Medicine</a></article></div><p><strong>完整密度需要醫院與診所一起計算。</strong>須取得同年度完整執業名冊、確認專科資格、處理跨院重複與服務量，再與同地區人口或糖尿病病人數對照。院所家數、網頁姓名列次與醫師人數是不同指標。</p><p>分析照護時，應另看HbA1c／腎臟／眼底檢查、持續追蹤及可避免住院，並考慮高齡人口、所得、病情嚴重度、跨區就醫與基層團隊。地區死亡率只能作探索，無法單獨代表照護品質。</p><p class="fine">本頁目前呈現已核對的公開照護入口；尚未計算新陳代謝科醫師密度或與死亡率的相關係數。研究核對：2026-11-22。</p></details>
-  <details class="source-details"><summary>名單範圍、地址差異與原始資料</summary>
+  <details class="source-details"><summary>全國資料範圍、地址差異與原始資料</summary>
+    <p>健保來源為中央健康保險署「醫療給付改善方案院所－糖尿病」，2026-11-29檔案共1,989列；以基本院所名冊核對名稱、地址、電話及有效機構代碼。255列衛生所維持獨立類別，不混入本頁診所；1列牙科院所的方案範圍尚待確認，未列為一般糖尿病照護入口。同一代碼的2個方案期間合併後，呈現307醫院與1,425診所／基層門診，共1,732個健保方案入口。此為當期快照，不能當成2025年度人力資料。</p>
+    <p>地方共照網和健保方案的收錄範圍不同。本輪取得10縣市地方醫院／診所名冊，其中苗栗為2021歷史附件；其他縣市尚有未取得、缺欄位或分類待核的資料，不視為零院所。基準年未列者保持未列，不用下載日期冒充名冊年度。機構代碼已終止的地方原列另有提示。</p>
     <p>依2026年臺中市衛生局糖尿病共同照護網名單，完整列入第1–37列醫院／院區及第38–214列診所。第215–235列為21筆衛生所，維持原分類，本頁未混入診所。數字代表原表列數，不是經去重後的現行開業院所數，也不是醫師人數。</p>
     <p>原表4組診所同址同電話但名稱不同，逐列保留並互相標示；未自行判定更名或合併。中英診所保留原表「整修中」註記。英宏診所的院方地址與衛生局原表地址並列說明，其他郵遞號、門牌與電話格式異常保留原文，未擅自改值。</p>
     <p>院區分開列示。醫院第37列原表「待評鑑」保留，不推定現行評鑑結果。名單是公告版本；到訪前請向院所確認服務、營業及看診時間。</p>
@@ -61,5 +63,5 @@
   <div id="announcement" class="sr" aria-live="polite"></div>
   <noscript>此查詢需要JavaScript。可下載來源與查核紀錄查看院所名單。</noscript>
 </main>
-<script src="app.js?v=care-combined-20261126"></script>
+<script src="app.js?v=national-care-20261129"></script>
 </body></html>
