@@ -1,0 +1,3192 @@
+{
+  "type": "FeatureCollection",
+  "name": "Taichung diabetes care official-coordinate pilot",
+  "description": "來源身分與完整地址比對及行政區合理性檢查；未現勘、未驗證門診入口。82筆採檔名1120529的舊流感資料，9筆採國土測繪中心醫療地標；來源更新或下載日期不代表點位重新測量。 官方來源只列經緯度，未明示測地基準；按常見經緯度方式展示並估算球面距離，不供精密定位。",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.680563,
+          24.157637
+        ]
+      },
+      "properties": {
+        "code": "1317050017",
+        "id": "cmuh",
+        "name": "中國醫藥大學附設醫院",
+        "district": "北區",
+        "type": "hospital",
+        "address": "臺中市北區育德路2號",
+        "phone": "(04)22052121",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 64,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.650034,
+          24.121615
+        ]
+      },
+      "properties": {
+        "code": "1317040011",
+        "id": "csh",
+        "name": "中山醫學大學附設醫院",
+        "district": "南區",
+        "type": "hospital",
+        "address": "臺中市南區建國北路一段110號",
+        "phone": "(04)24739595",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 28,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.542843,
+          24.247228
+        ]
+      },
+      "properties": {
+        "code": "0936060016",
+        "id": "sltung",
+        "name": "童綜合醫療社團法人童綜合醫院",
+        "district": "梧棲區",
+        "type": "hospital",
+        "address": "臺中市梧棲區臺灣大道八段699號",
+        "phone": "(04)26581919",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.5428236/24.2472297/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:08:10.489401+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 1,
+        "sourceSha256": "da24eb4e6c953beae0d47e4f963fae1539bfed816fe39f92b7bdbedeaf68cf08",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.64848,
+          24.13433
+        ]
+      },
+      "properties": {
+        "code": "3503281626",
+        "id": "clinic-yinghong",
+        "name": "英宏診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區豐富路312號1樓",
+        "phone": "(04)24735729",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 450,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.676308,
+          24.140594
+        ]
+      },
+      "properties": {
+        "code": "0117030010",
+        "id": "dm-network-hospital-08",
+        "name": "衛生福利部臺中醫院",
+        "district": "西區",
+        "type": "hospital",
+        "address": "臺中市西區三民路一段199號",
+        "phone": "(04)22294411",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 47,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.680434,
+          24.109261
+        ]
+      },
+      "properties": {
+        "code": "1136200015",
+        "id": "dm-network-hospital-11",
+        "name": "仁愛醫療財團法人大里仁愛醫院",
+        "district": "大里區",
+        "type": "hospital",
+        "address": "臺中市大里區東榮路483號",
+        "phone": "(04)24819900",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 69,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.681694,
+          24.142756
+        ]
+      },
+      "properties": {
+        "code": "1517011112",
+        "id": "dm-network-hospital-16",
+        "name": "澄清綜合醫院",
+        "district": "中區",
+        "type": "hospital",
+        "address": "臺中市中區平等街139號",
+        "phone": "(04)24632000",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 71,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.686893,
+          24.054042
+        ]
+      },
+      "properties": {
+        "code": "1303180011",
+        "id": "dm-network-hospital-17",
+        "name": "亞洲大學附屬醫院",
+        "district": "霧峰區",
+        "type": "hospital",
+        "address": "臺中市霧峰區福新路222號",
+        "phone": "(04)37061668",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 628,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.666466,
+          24.216943
+        ]
+      },
+      "properties": {
+        "code": "1536100081",
+        "id": "dm-network-hospital-18",
+        "name": "清泉醫院",
+        "district": "大雅區",
+        "type": "hospital",
+        "address": "臺中市大雅區三和里雅潭路四段80號",
+        "phone": "(04)25605600",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 88,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.829518,
+          24.253923
+        ]
+      },
+      "properties": {
+        "code": "1436020013",
+        "id": "dm-network-hospital-21",
+        "name": "東勢區農會附設農民醫院",
+        "district": "東勢區",
+        "type": "hospital",
+        "address": "臺中市東勢區南平里豐勢路297號",
+        "phone": "(04)25771919",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 392,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.720655,
+          24.251658
+        ]
+      },
+      "properties": {
+        "code": "1536010046",
+        "id": "dm-network-hospital-22",
+        "name": "豐安醫院",
+        "district": "豐原區",
+        "type": "hospital",
+        "address": "臺中市豐原區中正路115號",
+        "phone": "(04)25231180",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 610,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.699246,
+          24.170666
+        ]
+      },
+      "properties": {
+        "code": "1517080019",
+        "id": "dm-network-hospital-23",
+        "name": "聯安醫院",
+        "district": "北屯區",
+        "type": "hospital",
+        "address": "臺中市北屯區東光里東山路一段37號",
+        "phone": "(04)22441995",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 188,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.535755,
+          24.253733
+        ]
+      },
+      "properties": {
+        "code": "1536060037",
+        "id": "dm-network-hospital-24",
+        "name": "明德醫院",
+        "district": "梧棲區",
+        "type": "hospital",
+        "address": "臺中市梧棲區中正里仁美街33巷50號",
+        "phone": "(04)26579595",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 513,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.677941,
+          24.143363
+        ]
+      },
+      "properties": {
+        "code": "1117010019",
+        "id": "dm-network-hospital-26",
+        "name": "仁愛醫療財團法人台中仁愛醫院",
+        "district": "中區",
+        "type": "hospital",
+        "address": "臺中市中區柳岸里柳川東路三段36號",
+        "phone": "(04)22255450",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 95,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.671998,
+          24.162403
+        ]
+      },
+      "properties": {
+        "code": "0517050010",
+        "id": "dm-network-hospital-27",
+        "name": "國軍臺中總醫院中清分院附設民眾診療服務處",
+        "district": "北區",
+        "type": "hospital",
+        "address": "臺中市北區忠明路500號",
+        "phone": "(04)22037320",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 38,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.688557,
+          24.152649
+        ]
+      },
+      "properties": {
+        "code": "1503260018",
+        "id": "dm-network-hospital-28",
+        "name": "臺安醫院雙十分院",
+        "district": "北區",
+        "type": "hospital",
+        "address": "臺中市北區雙十路二段29號",
+        "phone": "(04)22268990",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 92,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.696546,
+          24.053582
+        ]
+      },
+      "properties": {
+        "code": "1536181139",
+        "id": "dm-network-hospital-30",
+        "name": "本堂澄清醫院",
+        "district": "霧峰區",
+        "type": "hospital",
+        "address": "臺中市霧峰區中正路718號",
+        "phone": "(04)23390000",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 629,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.65856,
+          24.118123
+        ]
+      },
+      "properties": {
+        "code": "1317040039",
+        "id": "dm-network-hospital-34",
+        "name": "中山醫學大學附設醫院中興分院",
+        "district": "南區",
+        "type": "hospital",
+        "address": "臺中市南區復興路2段11號",
+        "phone": "(04)22621652",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 474,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.650171,
+          24.111126
+        ]
+      },
+      "properties": {
+        "code": "1536151042",
+        "id": "dm-network-hospital-36",
+        "name": "烏日澄清醫院",
+        "district": "烏日區",
+        "type": "hospital",
+        "address": "臺中市烏日區前竹里光明路419號",
+        "phone": "(04)23376232",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 493,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.623233,
+          24.182362
+        ]
+      },
+      "properties": {
+        "code": "3517063896",
+        "id": "dm-network-clinic-039",
+        "name": "佳禾診所",
+        "district": "西屯區",
+        "type": "clinic",
+        "address": "臺中市西屯區福安路5號1樓",
+        "phone": "(04)24630596",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 275,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.702188,
+          24.194498
+        ]
+      },
+      "properties": {
+        "code": "3536090055",
+        "id": "dm-network-clinic-041",
+        "name": "林明亮診所",
+        "district": "潭子區",
+        "type": "clinic",
+        "address": "臺中市潭子區頭張路一段3號",
+        "phone": "(04)25322246",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 551,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.666978,
+          24.117615
+        ]
+      },
+      "properties": {
+        "code": "3517041934",
+        "id": "dm-network-clinic-046",
+        "name": "林忠立診所",
+        "district": "南區",
+        "type": "clinic",
+        "address": "臺中市南區和平里美村南路58.60號1樓",
+        "phone": "(04)22619948",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 457,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.67675,
+          24.160288
+        ]
+      },
+      "properties": {
+        "code": "3517050700",
+        "id": "dm-network-clinic-047",
+        "name": "紀外科泌尿科診所",
+        "district": "北區",
+        "type": "clinic",
+        "address": "臺中市北區梅亭街479號",
+        "phone": "(04)22050357",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 210,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.656058,
+          24.146498
+        ]
+      },
+      "properties": {
+        "code": "3517030799",
+        "id": "dm-network-clinic-052",
+        "name": "劉彥山診所",
+        "district": "西區",
+        "type": "clinic",
+        "address": "臺中市西區向上路一段361號",
+        "phone": "(04)24726518",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 339,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.674832,
+          24.166785
+        ]
+      },
+      "properties": {
+        "code": "3517051225",
+        "id": "dm-network-clinic-053",
+        "name": "鄭俊智診所",
+        "district": "北區",
+        "type": "clinic",
+        "address": "臺中市北區漢口路4段50號",
+        "phone": "(04)22957083",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 213,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.659664,
+          24.144256
+        ]
+      },
+      "properties": {
+        "code": "3517030968",
+        "id": "dm-network-clinic-055",
+        "name": "吳東洀小兒科診所",
+        "district": "西區",
+        "type": "clinic",
+        "address": "臺中市西區美村路一段362號一樓",
+        "phone": "(04)23029672",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 329,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.644088,
+          24.138996
+        ]
+      },
+      "properties": {
+        "code": "3517070453",
+        "id": "dm-network-clinic-056",
+        "name": "蘇晉暉診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區向心路35號",
+        "phone": "(04)23832676",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 438,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.648184,
+          24.225474
+        ]
+      },
+      "properties": {
+        "code": "3536100449",
+        "id": "dm-network-clinic-057",
+        "name": "長安診所",
+        "district": "大雅區",
+        "type": "clinic",
+        "address": "臺中市大雅區大雅里民興街57號1,2,3樓",
+        "phone": "(04)25609988",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 78,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.653193,
+          24.136909
+        ]
+      },
+      "properties": {
+        "code": "3503280503",
+        "id": "dm-network-clinic-058",
+        "name": "周省村診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區東興路二段42號1樓",
+        "phone": "(04)24723316",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 429,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.674442,
+          24.159014
+        ]
+      },
+      "properties": {
+        "code": "3517050424",
+        "id": "dm-network-clinic-059",
+        "name": "林燄小兒科診所",
+        "district": "北區",
+        "type": "clinic",
+        "address": "臺中市北區育德里健行路659號",
+        "phone": "(04)22050512",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 204,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.619424,
+          24.347256
+        ]
+      },
+      "properties": {
+        "code": "3536031832",
+        "id": "dm-network-clinic-060",
+        "name": "力倫診所",
+        "district": "大甲區",
+        "type": "clinic",
+        "address": "臺中市大甲區蔣公路246號1樓",
+        "phone": "(04)26805889",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 8,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.651388,
+          24.146568
+        ]
+      },
+      "properties": {
+        "code": "3503240572",
+        "id": "dm-network-clinic-062",
+        "name": "李潤宇診所",
+        "district": "西區",
+        "type": "clinic",
+        "address": "臺中市西區向上路一段251、253號1樓",
+        "phone": "(04)23016659",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 332,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.726547,
+          24.249981
+        ]
+      },
+      "properties": {
+        "code": "3536012953",
+        "id": "dm-network-clinic-063",
+        "name": "豐原趙內科診所",
+        "district": "豐原區",
+        "type": "clinic",
+        "address": "臺中市豐原區圓環東路615號1樓",
+        "phone": "(04)25200226",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 600,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.702531,
+          24.211503
+        ]
+      },
+      "properties": {
+        "code": "3503090018",
+        "id": "dm-network-clinic-064",
+        "name": "安泰診所",
+        "district": "潭子區",
+        "type": "clinic",
+        "address": "臺中市潭子區潭興路三段85號1樓",
+        "phone": "(04)25352796",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 555,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.610704,
+          24.143888
+        ]
+      },
+      "properties": {
+        "code": "3503280512",
+        "id": "dm-network-clinic-069",
+        "name": "瑞東診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區文山三街133巷11號1樓至5樓",
+        "phone": "(04)23892301",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 426,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.61586,
+          24.149917
+        ]
+      },
+      "properties": {
+        "code": "3517071898",
+        "id": "dm-network-clinic-072",
+        "name": "葉晉榮診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區文山里忠勇路70–9號",
+        "phone": "(04)23869209",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 405,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.564995,
+          24.243848
+        ]
+      },
+      "properties": {
+        "code": "3503050041",
+        "id": "dm-network-clinic-075",
+        "name": "林榮宗診所",
+        "district": "沙鹿區",
+        "type": "clinic",
+        "address": "臺中市沙鹿區光大路240號1樓",
+        "phone": "(04)26625181",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 354,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.632392,
+          24.152346
+        ]
+      },
+      "properties": {
+        "code": "3503280987",
+        "id": "dm-network-clinic-076",
+        "name": "主悅診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區干城街269號1樓",
+        "phone": "(04)22540711",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 424,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.531494,
+          24.255208
+        ]
+      },
+      "properties": {
+        "code": "3536060048",
+        "id": "dm-network-clinic-077",
+        "name": "啟恩診所",
+        "district": "梧棲區",
+        "type": "clinic",
+        "address": "臺中市梧棲區中正里中和街81號",
+        "phone": "(04)26562268",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 505,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.670423,
+          24.163368
+        ]
+      },
+      "properties": {
+        "code": "3503260127",
+        "id": "dm-network-clinic-078",
+        "name": "俊霖診所",
+        "district": "北區",
+        "type": "clinic",
+        "address": "臺中市北區忠明八街32號1樓及2樓",
+        "phone": "(04)22085948",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 223,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.67161,
+          24.1627545
+        ]
+      },
+      "properties": {
+        "code": "3517053765",
+        "id": "dm-network-clinic-080",
+        "name": "施俊哲診所",
+        "district": "北區",
+        "type": "clinic",
+        "address": "臺中市北區忠明路510號1F",
+        "phone": "(04)22067148",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 206,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.635124,
+          24.153111
+        ]
+      },
+      "properties": {
+        "code": "3517070515",
+        "id": "dm-network-clinic-082",
+        "name": "張家強診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區三厝里黎明路二段490號一樓",
+        "phone": "(04)22591683",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 397,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.700407,
+          24.214084
+        ]
+      },
+      "properties": {
+        "code": "3536091712",
+        "id": "dm-network-clinic-083",
+        "name": "佳佑診所",
+        "district": "潭子區",
+        "type": "clinic",
+        "address": "臺中市潭子區勝利路319號1樓",
+        "phone": "(04)25336888",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 547,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.616331,
+          24.181559
+        ]
+      },
+      "properties": {
+        "code": "3503271602",
+        "id": "dm-network-clinic-084",
+        "name": "廖重佳內科診所",
+        "district": "西屯區",
+        "type": "clinic",
+        "address": "臺中市西屯區福中二街8號1樓",
+        "phone": "(04)23552178",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 300,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.707728,
+          24.211176
+        ]
+      },
+      "properties": {
+        "code": "3536091776",
+        "id": "dm-network-clinic-087",
+        "name": "潭興診所",
+        "district": "潭子區",
+        "type": "clinic",
+        "address": "臺中市潭子區潭興路二段460號1樓",
+        "phone": "(04)25362225",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 550,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.637502,
+          24.138695
+        ]
+      },
+      "properties": {
+        "code": "3517070293",
+        "id": "dm-network-clinic-089",
+        "name": "郭品君診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區南屯里黎明路一段1059,1061號",
+        "phone": "(04)23817333",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 412,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.699033,
+          24.064294
+        ]
+      },
+      "properties": {
+        "code": "3536180269",
+        "id": "dm-network-clinic-093",
+        "name": "陳儀崇診所",
+        "district": "霧峰區",
+        "type": "clinic",
+        "address": "臺中市霧峰區萊園路6之1號",
+        "phone": "(04)23391349",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 622,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.728071,
+          24.249786
+        ]
+      },
+      "properties": {
+        "code": "3503010234",
+        "id": "dm-network-clinic-094",
+        "name": "呂振升內科診所",
+        "district": "豐原區",
+        "type": "clinic",
+        "address": "臺中市豐原區圓環東路656號1樓",
+        "phone": "(04)25220739",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 604,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.654379,
+          24.164901
+        ]
+      },
+      "properties": {
+        "code": "3503270034",
+        "id": "dm-network-clinic-100",
+        "name": "漢諾威家庭醫學科診所",
+        "district": "西屯區",
+        "type": "clinic",
+        "address": "臺中市西屯區何安里青海路一段112號1、2樓",
+        "phone": "(04)23173069",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 283,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.829215,
+          24.255316
+        ]
+      },
+      "properties": {
+        "code": "3536021452",
+        "id": "dm-network-clinic-102",
+        "name": "長頸鹿小兒科診所",
+        "district": "東勢區",
+        "type": "clinic",
+        "address": "臺中市東勢區豐勢路418號1、2、3樓及420號1、2樓",
+        "phone": "(04)25771809",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 390,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.723913,
+          24.308459
+        ]
+      },
+      "properties": {
+        "code": "3536070179",
+        "id": "dm-network-clinic-104",
+        "name": "國泰診所",
+        "district": "后里區",
+        "type": "clinic",
+        "address": "臺中市后里區甲后路一段255號1樓",
+        "phone": "(04)25577378",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 258,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.73249,
+          24.141247
+        ]
+      },
+      "properties": {
+        "code": "3503190095",
+        "id": "dm-network-clinic-112",
+        "name": "康祐診所",
+        "district": "太平區",
+        "type": "clinic",
+        "address": "臺中市太平區中山路1段220號1樓",
+        "phone": "(04)23931234",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 107,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.627137,
+          24.350312
+        ]
+      },
+      "properties": {
+        "code": "3536030451",
+        "id": "dm-network-clinic-113",
+        "name": "琉璃光診所",
+        "district": "大甲區",
+        "type": "clinic",
+        "address": "臺中市大甲區岷山里順天路342號",
+        "phone": "(04)26873051",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 6,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.639297,
+          24.107917
+        ]
+      },
+      "properties": {
+        "code": "3503150055",
+        "id": "dm-network-clinic-114",
+        "name": "英和診所",
+        "district": "烏日區",
+        "type": "clinic",
+        "address": "臺中市烏日區中山路1段367號1樓",
+        "phone": "(04)23376998",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 487,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.725126,
+          24.244674
+        ]
+      },
+      "properties": {
+        "code": "3536011287",
+        "id": "dm-network-clinic-115",
+        "name": "謝榮吉診所",
+        "district": "豐原區",
+        "type": "clinic",
+        "address": "臺中市豐原區南陽里南陽路299–6號",
+        "phone": "(04)25283295",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 590,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.641248,
+          24.108509
+        ]
+      },
+      "properties": {
+        "code": "3503150019",
+        "id": "dm-network-clinic-117",
+        "name": "德昌小兒科診所",
+        "district": "烏日區",
+        "type": "clinic",
+        "address": "臺中市烏日區中山路一段335號1樓",
+        "phone": "(04)23372686",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 489,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.642946,
+          24.077918
+        ]
+      },
+      "properties": {
+        "code": "3536151517",
+        "id": "dm-network-clinic-120",
+        "name": "佳康診所",
+        "district": "烏日區",
+        "type": "clinic",
+        "address": "臺中市烏日區溪南路一段562號1樓",
+        "phone": "(04)23353332",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 484,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.724087,
+          24.308237
+        ]
+      },
+      "properties": {
+        "code": "3536071363",
+        "id": "dm-network-clinic-121",
+        "name": "后安診所",
+        "district": "后里區",
+        "type": "clinic",
+        "address": "臺中市后里區甲后路一段315號1樓",
+        "phone": "(04)25587800",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 256,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.808312,
+          24.241457
+        ]
+      },
+      "properties": {
+        "code": "3536111139",
+        "id": "dm-network-clinic-124",
+        "name": "興安診所",
+        "district": "新社區",
+        "type": "clinic",
+        "address": "臺中市新社區新社里興安路49-2、49-3號",
+        "phone": "(04)25816740",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 540,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.692864,
+          24.18273
+        ]
+      },
+      "properties": {
+        "code": "3517083923",
+        "id": "dm-network-clinic-126",
+        "name": "元亨診所",
+        "district": "北屯區",
+        "type": "clinic",
+        "address": "臺中市北屯區松竹路2段303號1、2樓",
+        "phone": "(04)22413959",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 149,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.702613,
+          24.088076
+        ]
+      },
+      "properties": {
+        "code": "3536200757",
+        "id": "dm-network-clinic-127",
+        "name": "陳建利診所",
+        "district": "大里區",
+        "type": "clinic",
+        "address": "臺中市大里區成功路385號1、2樓及387號1樓",
+        "phone": "(04)24935145",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 41,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.574153,
+          24.270629
+        ]
+      },
+      "properties": {
+        "code": "3536040340",
+        "id": "dm-network-clinic-130",
+        "name": "蔡篤煌診所",
+        "district": "清水區",
+        "type": "clinic",
+        "address": "臺中市清水區西寧里西寧路15號",
+        "phone": "(04)26225690",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 521,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.6124809,
+          24.145133
+        ]
+      },
+      "properties": {
+        "code": "3503280914",
+        "id": "dm-network-clinic-132",
+        "name": "忠勇診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區忠勇路67之3號1樓、2樓",
+        "phone": "(04)23826625",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 395,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.570405,
+          24.218207
+        ]
+      },
+      "properties": {
+        "code": "3503050185",
+        "id": "dm-network-clinic-134",
+        "name": "朝安診所",
+        "district": "沙鹿區",
+        "type": "clinic",
+        "address": "臺中市沙鹿區鎮南路二段50號1樓",
+        "phone": "(04)26337172",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 364,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.635977,
+          24.174365
+        ]
+      },
+      "properties": {
+        "code": "3503271148",
+        "id": "dm-network-clinic-135",
+        "name": "舒民診所",
+        "district": "西屯區",
+        "type": "clinic",
+        "address": "臺中市西屯區福科二路8號1樓、夾層1層",
+        "phone": "(04)24529690",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 285,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.653698,
+          24.22379
+        ]
+      },
+      "properties": {
+        "code": "3503100064",
+        "id": "dm-network-clinic-136",
+        "name": "緻為耳鼻喉科診所",
+        "district": "大雅區",
+        "type": "clinic",
+        "address": "臺中市大雅區雅環路一段338號1樓",
+        "phone": "(04)25668655",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 86,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.534901,
+          24.249396
+        ]
+      },
+      "properties": {
+        "code": "3536061241",
+        "id": "dm-network-clinic-137",
+        "name": "安心診所",
+        "district": "梧棲區",
+        "type": "clinic",
+        "address": "臺中市梧棲區港埠路一段1115號1樓",
+        "phone": "(04)26562059",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 508,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.634723,
+          24.152994
+        ]
+      },
+      "properties": {
+        "code": "3517070275",
+        "id": "dm-network-clinic-138",
+        "name": "華生診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區黎明路二段496號",
+        "phone": "(04)22556622",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 420,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.63933,
+          24.18342
+        ]
+      },
+      "properties": {
+        "code": "3503272234",
+        "id": "dm-network-clinic-147",
+        "name": "蘇家龍診所",
+        "district": "西屯區",
+        "type": "clinic",
+        "address": "臺中市西屯區黎明路三段421號1、2樓",
+        "phone": "(04)27085151",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 311,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.701393,
+          24.088781
+        ]
+      },
+      "properties": {
+        "code": "3536202555",
+        "id": "dm-network-clinic-151",
+        "name": "顧耳鼻喉科診所",
+        "district": "大里區",
+        "type": "clinic",
+        "address": "臺中市大里區塗城路532號1樓",
+        "phone": "(04)24966988",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 52,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.625413,
+          24.102323
+        ]
+      },
+      "properties": {
+        "code": "3503150144",
+        "id": "dm-network-clinic-153",
+        "name": "全能家庭醫學科診所",
+        "district": "烏日區",
+        "type": "clinic",
+        "address": "臺中市烏日區公園路240號1樓",
+        "phone": "(04)23362629",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 494,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.5359733,
+          24.2488579
+        ]
+      },
+      "properties": {
+        "code": "3503060010",
+        "id": "dm-network-clinic-154",
+        "name": "明生診所",
+        "district": "梧棲區",
+        "type": "clinic",
+        "address": "臺中市梧棲區中央路一段931號1樓",
+        "phone": "(04)26561456",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 509,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.660947,
+          24.117044
+        ]
+      },
+      "properties": {
+        "code": "3503250014",
+        "id": "dm-network-clinic-159",
+        "name": "祐強診所",
+        "district": "南區",
+        "type": "clinic",
+        "address": "臺中市南區工學路128號1、2樓",
+        "phone": "(04)22617128",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 462,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.688469,
+          24.175796
+        ]
+      },
+      "properties": {
+        "code": "3503290732",
+        "id": "dm-network-clinic-160",
+        "name": "小森林診所",
+        "district": "北屯區",
+        "type": "clinic",
+        "address": "臺中市北屯區大連路二段223號1樓",
+        "phone": "(04)22476567",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 193,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.666024,
+          24.182722
+        ]
+      },
+      "properties": {
+        "code": "3503290287",
+        "id": "dm-network-clinic-163",
+        "name": "佑康診所",
+        "district": "北屯區",
+        "type": "clinic",
+        "address": "臺中市北屯區中清路二段586號1樓",
+        "phone": "(04)22923922",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 147,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.71251,
+          24.159165
+        ]
+      },
+      "properties": {
+        "code": "3503190166",
+        "id": "dm-network-clinic-169",
+        "name": "禎宏診所",
+        "district": "太平區",
+        "type": "clinic",
+        "address": "臺中市太平區新興路22號1樓",
+        "phone": "(04)23959209",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 110,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.6486355,
+          24.1418089
+        ]
+      },
+      "properties": {
+        "code": "3503281288",
+        "id": "dm-network-clinic-171",
+        "name": "佳杏診所",
+        "district": "南屯區",
+        "type": "clinic",
+        "address": "臺中市南屯區大墩五街292號1樓",
+        "phone": "(04)24716016",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 393,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.671407,
+          24.172233
+        ]
+      },
+      "properties": {
+        "code": "3517052526",
+        "id": "dm-network-clinic-180",
+        "name": "承鴻耳鼻喉科診所",
+        "district": "北區",
+        "type": "clinic",
+        "address": "臺中市北區中清路1段830號1樓",
+        "phone": "(04)22920000",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 203,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.654833,
+          24.16431
+        ]
+      },
+      "properties": {
+        "code": "3517061132",
+        "id": "dm-network-clinic-200",
+        "name": "吉安診所",
+        "district": "西屯區",
+        "type": "clinic",
+        "address": "臺中市西屯區青海路一段65之2號1樓",
+        "phone": "(04)23135698",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 273,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.567256,
+          24.237032
+        ]
+      },
+      "properties": {
+        "code": "3536050391",
+        "id": "dm-network-clinic-213",
+        "name": "高銘診所",
+        "district": "沙鹿區",
+        "type": "clinic",
+        "address": "臺中市沙鹿區臺灣大道7段791號1樓",
+        "phone": "(04)26620286",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 355,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.65437,
+          24.150364
+        ]
+      },
+      "properties": {
+        "code": "3517031018",
+        "id": "nhi-3517031018",
+        "name": "鄭煒達診所",
+        "district": "西區",
+        "type": "clinic",
+        "address": "臺中市西區公益路214號1樓及2樓",
+        "phone": "(04)23235136",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 318,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.564732,
+          24.241813
+        ]
+      },
+      "properties": {
+        "code": "3536051718",
+        "id": "nhi-3536051718",
+        "name": "真善美診所",
+        "district": "沙鹿區",
+        "type": "clinic",
+        "address": "臺中市沙鹿區成功東街117、119號1樓",
+        "phone": "(04)26656037",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 349,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.709098,
+          24.210725
+        ]
+      },
+      "properties": {
+        "code": "3536090313",
+        "id": "nhi-3536090313",
+        "name": "人愛診所",
+        "district": "潭子區",
+        "type": "clinic",
+        "address": "臺中市潭子區潭陽里潭興路二段394號",
+        "phone": "(04)25368299",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 549,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.687151,
+          24.107553
+        ]
+      },
+      "properties": {
+        "code": "3536200391",
+        "id": "nhi-3536200391",
+        "name": "大里陳內小兒科診所",
+        "district": "大里區",
+        "type": "clinic",
+        "address": "臺中市大里區西榮里大里路19號",
+        "phone": "(04)24835484",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 42,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.675932,
+          24.141143
+        ]
+      },
+      "properties": {
+        "code": "2303240013",
+        "id": "nhi-2303240013",
+        "name": "臺中市中西區衛生所",
+        "district": "西區",
+        "type": "health_center",
+        "address": "臺中市西區民權路105號",
+        "phone": "(04)22223811",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.640352/24.14901/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:04:31.576570+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 45,
+        "sourceSha256": "9e1c9a765e0bcbf7228c32676fc10778870ab3cf824e276ccaf9bb681a378767",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.719534,
+          24.176191
+        ]
+      },
+      "properties": {
+        "code": "2317080016",
+        "id": "nhi-2317080016",
+        "name": "臺中市北屯區軍功衛生所",
+        "district": "北屯區",
+        "type": "health_center",
+        "address": "臺中市北屯區軍功路二段16號",
+        "phone": "(04)22393932",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 192,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.8261733,
+          24.2575859
+        ]
+      },
+      "properties": {
+        "code": "2336020012",
+        "id": "nhi-2336020012",
+        "name": "臺中市東勢區衛生所",
+        "district": "東勢區",
+        "type": "health_center",
+        "address": "臺中市東勢區中寧里豐勢路490號",
+        "phone": "(04)25873872",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 385,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.532028,
+          24.25483
+        ]
+      },
+      "properties": {
+        "code": "2336060016",
+        "id": "nhi-2336060016",
+        "name": "臺中市梧棲區衛生所",
+        "district": "梧棲區",
+        "type": "health_center",
+        "address": "臺中市梧棲區雲集街70巷3號",
+        "phone": "(04)26562809",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/139250",
+        "coordinateDownload": "https://api.nlsc.gov.tw/other/MarkBufferAnlys/med/120.5428236/24.2472297/10000",
+        "coordinateVersion": "COM_010 OpenAPI v1; public response retrieved 2026-12-06",
+        "coordinateFileDate": null,
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:08:10.489401+00:00",
+        "matchMethod": "unique_normalized_full_name_and_full_address",
+        "sourceRow": 6,
+        "sourceSha256": "da24eb4e6c953beae0d47e4f963fae1539bfed816fe39f92b7bdbedeaf68cf08",
+        "sourceId": "nlsc_med"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.586246,
+          24.346104
+        ]
+      },
+      "properties": {
+        "code": "2336140019",
+        "id": "nhi-2336140019",
+        "name": "臺中市大安區衛生所",
+        "district": "大安區",
+        "type": "health_center",
+        "address": "臺中市大安區中山南路333號",
+        "phone": "(04)26713681",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 22,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.544787,
+          24.155091
+        ]
+      },
+      "properties": {
+        "code": "2336160011",
+        "id": "nhi-2336160011",
+        "name": "臺中市大肚區衛生所",
+        "district": "大肚區",
+        "type": "health_center",
+        "address": "臺中市大肚區頂街里榮華街1號",
+        "phone": "(04)26996311",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 23,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.545681,
+          24.19158
+        ]
+      },
+      "properties": {
+        "code": "2336170017",
+        "id": "nhi-2336170017",
+        "name": "臺中市龍井區衛生所",
+        "district": "龍井區",
+        "type": "health_center",
+        "address": "臺中市龍井區沙田路四段243號",
+        "phone": "(04)26352228",
+        "nhiDate": "2026-11-29",
+        "nhiSource": "https://data.gov.tw/dataset/39263",
+        "located": true,
+        "coordinateStatus": "source_matched",
+        "coordinateSource": "https://data.gov.tw/dataset/83761",
+        "coordinateDownload": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=da0c27fe-2994-48f4-b39a-fd4f30473d83",
+        "coordinateVersion": "Open data-1120529_v1.CSV",
+        "coordinateFileDate": "2023-05-29",
+        "coordinateSourceDate": null,
+        "sourceCrs": null,
+        "coordinateChecked": "2026-12-06",
+        "coordinateRetrievedAt": "2026-12-06T13:02:39.240525+00:00",
+        "matchMethod": "exact_10_digit_code_and_normalized_full_name_and_full_address",
+        "sourceRow": 562,
+        "sourceSha256": "243fc25302f6315d0cdfb959b4ee63c81fe2eb26797c376b38589997e7b427f3",
+        "sourceId": "taichung_flu_1120529"
+      }
+    }
+  ]
+}
