@@ -5,8 +5,8 @@
   <meta name="theme-color" content="#173f3e"><meta name="referrer" content="strict-origin-when-cross-origin">
   <title>台中糖尿病照護距離地圖｜台灣健康圖譜</title>
   <meta name="description" content="探索台中糖尿病照護院所的官方點位，選擇地點比較已定位醫院、診所及方案衛生所的直線距離，並對照高齡人口與慢性病資料。">
-  <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=access-20261206">
-  <script defer src="vendor/leaflet.js"></script><script defer src="app.js?v=access-20261206"></script>
+  <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=access-237-20261206">
+  <script defer src="vendor/leaflet.js"></script><script defer src="app.js?v=access-237-20261206"></script>
 </head>
 <body>
 <a class="skip" href="#explore">跳到地圖查詢</a>
@@ -29,7 +29,7 @@
       <div id="map" aria-label="台中照護院所地圖；可拖曳、縮放，並點選查詢地點"></div>
       <div class="map-bottom"><div class="type-legend"><span><i class="dot hospital"></i>醫院</span><span><i class="dot clinic"></i>診所</span><span><i class="dot health_center"></i>方案衛生所</span><span><i class="origin-icon"></i>查詢點</span></div><label class="check"><input type="checkbox" id="streets" checked>街道底圖</label></div>
       <div id="factorLegend" class="factor-legend"></div>
-      <p class="fine">點位採官方來源並核對身分、地址；來源未標示測地基準，僅供約略參考。無可靠座標者保留在名單，未以行政區中心替代。</p>
+      <p class="fine">29 區、237 家合格院所均有官方參考點。多門牌院所採一個位置；同址不同機構分別計數。點位未驗證為門診入口。</p>
     </section>
     <aside class="distance-panel" aria-labelledby="distanceTitle">
       <p class="eyebrow">CHOOSE A PLACE</p><h2 id="distanceTitle">從一個地點開始</h2>
@@ -38,16 +38,16 @@
       <p id="originStatus" class="origin-status" role="status">尚未選定查詢點。</p>
       <label class="radius-label">直線距離參考圈<select id="radius"><option value="1">1 公里</option><option value="3" selected>3 公里</option><option value="5">5 公里</option><option value="10">10 公里</option></select></label>
       <div id="distanceSummary" class="distance-summary"></div><ol id="nearest" class="nearest"></ol>
-      <p class="fine distance-definition">距離結果採<strong>全台中已定位、符合類型的院所</strong>，可跨行政區；不受行政區或名稱搜尋限制。未定位院所、外縣市院所不在此距離排序中。</p>
+      <p class="fine distance-definition">距離結果採<strong>全台中已定位、符合類型的院所</strong>，可跨行政區；不受行政區或名稱搜尋限制。每機構只採一個參考位置；其他院區入口、外縣市院所不在此距離排序中。</p>
       <button id="share">分享目前地圖與選點</button><p id="shareStatus" class="fine" role="status"></p>
     </aside>
   </div>
-  <section class="district-context" aria-labelledby="contextTitle"><div class="section-heading"><div><p class="eyebrow">PEOPLE &amp; HEALTH</p><h2 id="contextTitle">台中的人口與健康背景</h2><p>人口 2025 年底 · 院所名單 2026-11-29 · 就醫 2024 年 · 死亡 2025 年</p></div><a id="compareLink" class="button" href="../taichung/#diabetesCare">在雙區比較中查看</a></div><div id="contextCards" class="context-cards"></div><p class="fine">院所密度包含尚未定位、但資格已核對的院所。各資料年度與定義不同；院所位置與死亡率的差異不能單獨判定照護品質或因果關係。</p></section>
+  <section class="district-context" aria-labelledby="contextTitle"><div class="section-heading"><div><p class="eyebrow">PEOPLE &amp; HEALTH</p><h2 id="contextTitle">台中的人口與健康背景</h2><p>人口 2025 年底 · 院所名單 2026-11-29 · 就醫 2024 年 · 死亡 2025 年</p></div><a id="compareLink" class="button" href="../taichung/#diabetesCare">在雙區比較中查看</a></div><div id="contextCards" class="context-cards"></div><p class="fine">院所密度以合格機構代碼計數，多個門牌不重複增加家數。各資料年度與定義不同；院所位置與死亡率的差異不能單獨判定照護品質或因果關係。</p></section>
   <section class="listing" aria-labelledby="listTitle"><div class="section-heading"><div><p class="eyebrow">VERIFIED CARE DIRECTORY</p><h2 id="listTitle">照護院所與座標核對</h2><p id="listSummary" role="status"></p></div><div class="download-actions"><button id="downloadCsv">下載目前名單 CSV</button><a class="button" href="facilities.geojson" download>已定位點位 GeoJSON</a></div></div>
     <div class="table-wrap"><table><thead><tr><th>院所／來源</th><th>行政區與地址</th><th>點位狀態</th><th>操作</th></tr></thead><tbody id="facilityRows"></tbody></table></div><div class="more"><button id="more">再顯示 30 家</button><span id="pagination"></span></div>
   </section>
   <section id="method" class="method"><p class="eyebrow">SOURCES &amp; METHODS</p><h2>把看得到的資料，與還不知道的分開。</h2>
-    <div class="method-grid"><article><h3>納入哪些院所？</h3><p>沿用2026-11-29已核對的健保糖尿病方案台中名單，共237家：36醫院、180診所／基層門診、21方案衛生所。衛生所須有有效方案紀錄才納入；地方共照網資格另外標示，兩者不相加。</p><a href="https://data.gov.tw/dataset/39263" target="_blank" rel="noopener">健保署糖尿病方案來源</a></article><article><h3>座標如何核對？</h3><p id="coordinateMethod">比對官方機構代碼、名稱與地址，保留每筆座標來源與版本。地址或位置有疑義者保持待核。舊年度座標資料的下載日期不代表點位已重新測量。</p><a href="sources.json" download>完整來源與核對紀錄</a></article><article><h3>距離代表什麼？</h3><p>依官方經緯度以球面大圓距離估算，約略顯示至0.1公里；原來源未明示測地基準，不供精密定位。未納入道路、河川、山地、坡度、交通與門診時段；參考圈不代表實際服務範圍。</p><p>尚無可驗證的路網時間及同年度居民位置資料，因此不計算分鐘可達人口、居民平均距離或照護涵蓋率。</p></article><article><h3>人口與健康資料</h3><p>人口與65歲以上人口採已驗證的2025年底區級統計；糖尿病就醫採2024本國籍戶籍區年度歸戶人數，死亡率採2025原死因、WHO 2000年齡標準化。隱匿值維持空缺，不補零、不回推。</p><a href="../taichung/care-outcomes.json" target="_blank" rel="noopener">比較資料與原始來源</a><p>區界沿用<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">國土測繪中心 TOWN_MOI_1140318</a>官方幾何；未作跨測地基準的精密校正。</p></article></div>
+    <div class="method-grid"><article><h3>納入哪些院所？</h3><p>沿用2026-11-29已核對的健保糖尿病方案台中名單，共237家：36醫院、180診所／基層門診、21方案衛生所。衛生所須有有效方案紀錄才納入；地方共照網資格另外標示，兩者不相加。</p><a href="https://data.gov.tw/dataset/39263" target="_blank" rel="noopener">健保署糖尿病方案來源</a></article><article><h3>座標如何核對？</h3><p id="coordinateMethod">比對健保機構代碼、名稱與地址，或精確核對登記門牌；保留每筆來源與參考地址。資料擷取日期不代表重新測量。</p><p><a href="https://info.nhi.gov.tw/INAE1000/INAE1000S00" target="_blank" rel="noopener">健保署公開院所地圖</a> · <a href="https://data.gov.tw/dataset/177460" target="_blank" rel="noopener">臺中市官方 GIS 門牌</a></p><a href="sources.json" download>完整來源與核對紀錄</a></article><article><h3>距離代表什麼？</h3><p>依官方經緯度以球面大圓距離估算，約略顯示至0.1公里；來源提供 WGS84 經緯度，測量日期與精度未列，不供精密定位。未納入道路、河川、山地、坡度、交通與門診時段；參考圈不代表實際服務範圍。</p><p>尚無可驗證的路網時間及同年度居民位置資料，因此不計算分鐘可達人口、居民平均距離或照護涵蓋率。</p></article><article><h3>人口與健康資料</h3><p>人口與65歲以上人口採已驗證的2025年底區級統計；糖尿病就醫採2024本國籍戶籍區年度歸戶人數，死亡率採2025原死因、WHO 2000年齡標準化。隱匿值維持空缺，不補零、不回推。</p><a href="../taichung/care-outcomes.json" target="_blank" rel="noopener">比較資料與原始來源</a><p>區界沿用<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">國土測繪中心 TOWN_MOI_1140318</a>官方幾何；未作跨測地基準的精密校正。</p></article></div>
     <details><summary>下載 QGIS 分析專案與使用說明</summary><p id="qgisNote">此專案保存已核對點位、行政區背景與來源，可在QGIS內繼續檢視。Mapsuke為QGIS桌面外掛；本頁提供瀏覽器查詢。</p><div id="qgisDownloads"></div></details>
   </section>
   <footer><a href="../taichung/">回台中29區健康圖譜</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a><span>選點在瀏覽器內計算；按分享才將選點加入分享網址。</span></footer>
