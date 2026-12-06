@@ -5,14 +5,14 @@
   <meta name="theme-color" content="#173f3e"><meta name="referrer" content="strict-origin-when-cross-origin">
   <title>台中糖尿病照護距離地圖｜台灣健康圖譜</title>
   <meta name="description" content="探索台中糖尿病照護院所的官方點位，選擇地點比較已定位醫院、診所及方案衛生所的直線距離，並對照高齡人口與慢性病資料。">
-  <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=access-237b-20261206">
-  <script defer src="vendor/leaflet.js"></script><script defer src="app.js?v=access-237b-20261206"></script>
+  <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=access-address-20261206">
+  <script defer src="vendor/leaflet.js"></script><script defer src="address-lookup.js?v=20261206"></script><script defer src="app.js?v=access-address-20261206"></script>
 </head>
 <body>
 <a class="skip" href="#explore">跳到地圖查詢</a>
 <header>
   <nav><a class="brand" href="../taiwan/">台灣健康圖譜 <span>TAIWAN HEALTH ATLAS</span></a><div><a href="../taichung/#diabetesCare">雙區健康比較</a><a href="../endocrinology/?scope=taichung&amp;care=nhi">照護院所名單</a></div></nav>
-  <div class="hero"><div><p class="eyebrow">TAICHUNG / DISTANCE TO CARE</p><h1>照護在哪裡，<br>離選定地點有多近。</h1><p class="intro">台中糖尿病照護距離地圖<br>從院所位置出發，對照人口與健康背景。</p></div><div class="hero-note"><span class="pill">直線距離探索版</span><p>在地圖上選一點，查看附近已定位的照護院所。<strong>直線距離不是步行或開車時間。</strong></p><a href="#method">查看資料與計算方式</a></div></div>
+  <div class="hero"><div><p class="eyebrow">TAICHUNG / DISTANCE TO CARE</p><h1>照護在哪裡，<br>離選定地點有多近。</h1><p class="intro">台中糖尿病照護距離地圖<br>從院所位置出發，對照人口與健康背景。</p></div><div class="hero-note"><span class="pill">直線距離探索版</span><p>輸入台中市地址，或在地圖選一點，查看附近照護院所。<strong>直線距離不是步行或開車時間。</strong></p><a href="#addressForm">輸入地址開始</a> · <a href="#method">資料與計算方式</a></div></div>
   <div id="overview" class="overview" aria-live="polite"><p>正在載入已核對的公開資料…</p></div>
 </header>
 <main id="explore">
@@ -33,7 +33,17 @@
     </section>
     <aside class="distance-panel" aria-labelledby="distanceTitle">
       <p class="eyebrow">CHOOSE A PLACE</p><h2 id="distanceTitle">從一個地點開始</h2>
-      <p class="distance-help">點選台中市範圍內的地圖空白處，或移動地圖後選取中心位置。</p>
+      <form id="addressForm" class="address-form" novalidate>
+        <label for="originAddress">輸入台中市參考地址</label>
+        <input id="originAddress" type="text" maxlength="160" placeholder="西屯區臺灣大道四段1650號" autocomplete="off" spellcheck="false" aria-describedby="addressHelp addressStatus">
+        <p id="addressHelp" class="fine">請包含行政區與門牌，可省略樓層。</p>
+        <button id="findAddress" type="submit" disabled>用這個地址定位</button>
+        <p id="addressStatus" class="address-status" role="status" aria-live="polite"></p>
+        <button id="viewAddressOnMap" type="button" class="quiet" hidden>查看地圖位置</button>
+        <ul id="addressResults" class="address-results" aria-label="請確認相符的官方門牌" hidden></ul>
+        <p class="fine address-privacy">地址在此瀏覽器比對，不保存查詢紀錄。採官方 2026 年 10 月門牌。</p>
+      </form>
+      <p class="distance-help">也可以點選地圖空白處，或移動地圖後選取中心位置。</p>
       <div class="origin-actions"><button id="useCenter">以地圖中心為查詢點</button><button id="clearOrigin" class="quiet" hidden>清除選點</button></div>
       <p id="originStatus" class="origin-status" role="status">尚未選定查詢點。</p>
       <label class="radius-label">直線距離參考圈<select id="radius"><option value="1">1 公里</option><option value="3" selected>3 公里</option><option value="5">5 公里</option><option value="10">10 公里</option></select></label>
@@ -48,6 +58,7 @@
   </section>
   <section id="method" class="method"><p class="eyebrow">SOURCES &amp; METHODS</p><h2>把看得到的資料，與還不知道的分開。</h2>
     <div class="method-grid"><article><h3>納入哪些院所？</h3><p>沿用2026-11-29已核對的健保糖尿病方案台中名單，共237家：36醫院、180診所／基層門診、21方案衛生所。衛生所須有有效方案紀錄才納入；地方共照網資格另外標示，兩者不相加。</p><a href="https://data.gov.tw/dataset/39263" target="_blank" rel="noopener">健保署糖尿病方案來源</a></article><article><h3>座標如何核對？</h3><p id="coordinateMethod">比對健保機構代碼、名稱與地址，或精確核對登記門牌；保留每筆來源與參考地址。資料擷取日期不代表重新測量。</p><p><a href="https://info.nhi.gov.tw/INAE1000/INAE1000S00" target="_blank" rel="noopener">健保署公開院所地圖</a> · <a href="https://data.gov.tw/dataset/177460" target="_blank" rel="noopener">臺中市官方 GIS 門牌</a></p><a href="sources.json" download>完整來源與核對紀錄</a></article><article><h3>距離代表什麼？</h3><p>依官方經緯度以球面大圓距離估算，約略顯示至0.1公里；來源提供 WGS84 經緯度，測量日期與精度未列，不供精密定位。未納入道路、河川、山地、坡度、交通與門診時段；參考圈不代表實際服務範圍。</p><p>尚無可驗證的路網時間及同年度居民位置資料，因此不計算分鐘可達人口、居民平均距離或照護涵蓋率。</p></article><article><h3>人口與健康資料</h3><p>人口與65歲以上人口採已驗證的2025年底區級統計；糖尿病就醫採2024本國籍戶籍區年度歸戶人數，死亡率採2025原死因、WHO 2000年齡標準化。隱匿值維持空缺，不補零、不回推。</p><a href="../taichung/care-outcomes.json" target="_blank" rel="noopener">比較資料與原始來源</a><p>區界沿用<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">國土測繪中心 TOWN_MOI_1140318</a>官方幾何；未作跨測地基準的精密校正。</p></article></div>
+    <details><summary>地址查詢資料與隱私</summary><p>地址查詢使用臺中市政府數位發展局的 2026 年 10 月 GIS 門牌資料，依<a href="https://opendata.taichung.gov.tw/license-terms" target="_blank" rel="noopener">政府資料開放授權條款第 1 版</a>整理為分區索引。比對完整門牌；多筆相符時供你選擇，查無資料時可手動點選地圖。門牌點不代表實際入口，新增或整編門牌可能尚未收錄。</p><p>完整輸入地址不送往地理編碼服務，也不加入網址或查詢紀錄。本站只下載所查行政區的公開索引；主機可看見區檔請求，國土測繪中心底圖服務仍可看見檢視範圍。按「分享」才將所選位置座標加入分享連結。</p><a href="https://data.gov.tw/dataset/177460" target="_blank" rel="noopener">政府原始資料</a><a href="addresses-202610/manifest.json">索引版本與處理紀錄</a></details>
     <details><summary>下載 QGIS 分析專案與使用說明</summary><p id="qgisNote">此專案保存已核對點位、行政區背景與來源，可在QGIS內繼續檢視。Mapsuke為QGIS桌面外掛；本頁提供瀏覽器查詢。</p><div id="qgisDownloads"></div></details>
   </section>
   <footer><a href="../taichung/">回台中29區健康圖譜</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a><span>選點在瀏覽器內計算；按分享才將選點加入分享網址。</span></footer>

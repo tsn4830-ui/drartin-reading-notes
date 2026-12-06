@@ -5,3 +5,7 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .coincident{border-top:1px solid #d6e1dc;margin:12px 0;padding-top:10px}.coincident a{display:block;margin-top:6px}.leaflet-popup-content{max-height:360px;overflow-y:auto}
+
+.address-form{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--border);scroll-margin-top:24px}.address-form input{display:block;width:100%;min-width:0;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #9bb8a9;border-radius:8px;background:#fff;font-size:16px}.address-form input[aria-invalid=true]{border-color:#ad5630}.address-form>button{width:100%;background:#224d43;color:#fff;border-color:#224d43}.address-form .fine{font-size:13px;margin:6px 0 12px}.address-form .address-privacy{margin:10px 0 0}.address-status{font-size:14px;line-height:1.7;margin:12px 0 0;overflow-wrap:anywhere}.address-status:empty{display:none}.address-results{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;max-height:300px;overflow-y:auto}.address-results button{display:block;width:100%;text-align:left;font-size:14px;overflow-wrap:anywhere}.address-results small{display:block;color:#547064}.distance-panel .address-form+ .distance-help{font-size:14px}
+
+.address-form>#viewAddressOnMap{width:auto;min-height:40px;background:transparent;color:#235e59;border:0;padding:6px 0;text-decoration:underline}@media(min-width:851px){.map-panel{position:sticky;top:18px}}
