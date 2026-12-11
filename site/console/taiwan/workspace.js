@@ -9,10 +9,11 @@
   const sections = {
     health: [document.querySelector('[aria-labelledby="compareTitle"]'), document.querySelector('.map-section'), document.querySelector('[aria-labelledby="trendHeading"]')],
     care: [$('diabetesCare')],
+    parks: [$('parks')],
     context: [$('resources'), document.querySelector('.income-section'), document.querySelector('[aria-labelledby="scatterHeading"]')],
     evidence: [...document.querySelectorAll('.context-sources'), $('share').closest('.actions'), $('fullData'), $('sources')]
   };
-  const anchors = {health: 'healthComparison', care: 'diabetesCare', context: 'resources', evidence: 'sources'};
+  const anchors = {health: 'healthComparison', care: 'diabetesCare', context: 'resources', parks: 'parks', evidence: 'sources'};
   const groups = {};
   for (const [key, nodes] of Object.entries(sections)) {
     const panel = document.createElement('div');
@@ -55,7 +56,7 @@
       tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
     }
     $('analysisTools').hidden = key === 'evidence';
-    $('workspaceHint').textContent = {health:'雙縣市、雙疾病同步比較。數值為死因統計，並非疾病盛行率。',care:'從供給、就醫與死亡三個角度觀察地區差異。固定採全體人口。',context:'醫療資源、高齡人口、空污與所得，放回同一組縣市觀察。',evidence:'檢視官方原始表格、指標定義與完整數據；匯出保留各項年份及缺值。'}[key];
+    $('workspaceHint').textContent = {parks:'同一官方來源比較22縣市森林利用土地，另列森林遊憩名錄。',health:'雙縣市、雙疾病同步比較。數值為死因統計，並非疾病盛行率。',care:'從供給、就醫與死亡三個角度觀察地區差異。固定採全體人口。',context:'醫療資源、高齡人口、空污與所得，放回同一組縣市觀察。',evidence:'檢視官方原始表格、指標定義與完整數據；匯出保留各項年份及缺值。'}[key];
     if (updateUrl) {const url = new URL(location.href); url.hash = anchors[key]; history.pushState(null, '', url);}
     sync();
     if (focus) groups[key].focus({preventScroll: true});
@@ -100,7 +101,7 @@
   };
   $('workspaceDownload').onclick = () => $(current === 'care' ? 'careDownload' : 'download').click();
   // Status is mirrored as DOM, including the original manual-copy fallback.
-  for (const id of ['status', 'careStatus']) new MutationObserver(() => {
+  for (const id of ['status', 'careStatus', 'natureStatus', 'recreationStatus']) new MutationObserver(() => {
     $('workspaceStatus').replaceChildren(...[...$(id).childNodes].map(n => n.cloneNode(true)));
   }).observe($(id), {childList:true, subtree:true, characterData:true});
   window.addEventListener('hashchange', restore);

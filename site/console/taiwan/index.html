@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全國健康與糖尿病照護圖譜｜阿婷醫師</title><meta name="description" content="全國22縣市慢性病、醫療資源、空污與所得比較；新增糖尿病照護院所密度、就醫人數與死亡率，雙縣市同步查詢，各項年份與來源分開標示。"><meta name="theme-color" content="#173f3e"><link rel="stylesheet" href="style.css?v=health-centers-20261129"><link rel="stylesheet" href="workspace.css?v=clinical-workspace-20261211"></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全國健康與糖尿病照護圖譜｜阿婷醫師</title><meta name="description" content="全國22縣市慢性病、醫療資源、空污與所得比較；新增糖尿病照護院所密度、就醫人數與死亡率，雙縣市同步查詢，各項年份與來源分開標示。"><meta name="theme-color" content="#173f3e"><link rel="stylesheet" href="style.css?v=health-centers-20261129"><link rel="stylesheet" href="workspace.css?v=nature-occupations-20261212"><link rel="stylesheet" href="parks-workload.css?v=nature-occupations-20261212"><link rel="stylesheet" href="nature-green.css?v=nature-occupations-20261212"></head><body>
 <a class="skip" href="#workspace">跳到縣市比較</a><header class="hero">
  <nav aria-label="圖譜導覽"><a class="atlas-brand" href="../#taiwanEpi"><span class="atlas-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>台灣健康圖譜<small>TAIWAN HEALTH ATLAS</small></span></a><div><a href="../taichung/">台中 29 區</a><a href="../accessibility/taiwan/">照護院所分布</a><a href="../endocrinology/">資格與名單</a></div></nav>
  <div class="hero-content"><div><p class="eyebrow">FOR CLINICIANS &amp; HEALTHCARE LEADERS</p><h1>區域健康與照護分析</h1><p class="intro">為醫師與醫療管理者，對照疾病負擔、照護資源與生活環境。</p></div><div class="atlas-edition" aria-label="收錄範圍"><div><strong>22</strong><span>縣市比較</span></div><div><strong>4</strong><span>慢性病死因</span></div><div><strong class="years">2023–2025</strong><span>死因趨勢</span></div></div></div>
@@ -7,6 +7,7 @@
 <div id="analysisNav" class="analysis-nav" hidden><div class="workspace-tabs" role="tablist" aria-label="分析工作區">
  <button id="tab-health" data-workspace-tab="health" role="tab" aria-controls="panel-health" aria-selected="true">疾病比較</button>
  <button id="tab-care" data-workspace-tab="care" role="tab" aria-controls="panel-care" aria-selected="false" tabindex="-1">糖尿病照護</button>
+ <button id="tab-parks" data-workspace-tab="parks" role="tab" aria-controls="panel-parks" aria-selected="false" tabindex="-1">森林與遊憩</button>
  <button id="tab-context" data-workspace-tab="context" role="tab" aria-controls="panel-context" aria-selected="false" tabindex="-1">環境與資源</button>
  <button id="tab-evidence" data-workspace-tab="evidence" role="tab" aria-controls="panel-evidence" aria-selected="false" tabindex="-1">資料與定義</button>
 
@@ -51,4 +52,36 @@
 <div class="actions"><button id="share">複製這組比較連結</button><button id="download">下載 22 縣市雙疾病 CSV</button><a href="counties.geojson" download>下載GIS：資源／空污／家庭所得2025；稅務所得2023</a><span id="status" role="status"></span></div>
 <details id="fullData"><summary>22 縣市完整對照數據</summary><div class="table-scroll"><table><caption id="tableCaption"></caption><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div></details>
 <details id="sources"><summary>指標定義、來源與原始表格</summary><p>本專區資料核對日期：2026-11-21。健康資料為原死因死亡統計，不是疾病盛行率或就診率。各年度、各性別皆直接採官方原表；未列出的死因保留未列值，沒有以其他性別或全國值回推。</p><ul><li>年齡標準化死亡率：依 WHO 2000 世界標準人口年齡結構調整，單位為每十萬人口；粗死亡率未調整年齡。死亡人數受地區人口規模影響，不能直接當風險。</li><li>死亡人數未滿 20 人時，官方將死亡率標記為 *；保留已公布人數，兩種死亡率保持缺值。未進入來源表所列死因者標記為「未列」，不補零。</li><li id="icd"></li></ul><div id="sourceLinks"></div><p><a href="https://dep.mohw.gov.tw/dos/fp-5099-87296-113.html" target="_blank" rel="noopener">衛福部 114 年醫療機構現況及醫院醫療服務量統計</a>：表20醫療院所家數、表27醫療院所執業醫事人員數，並以表28每萬人口數核對。<a href="medical-2025-original.xlsx" download>完整原始 XLSX</a> · <a href="medical-2025-original.ods" download>完整原始 ODS</a>。</p><p>高齡人口採內政部統計處資料，收錄於新北市主計處《115年1月重要統計速報》表十一，參考時間為114年12月底。<a href="population-2025-original.pdf#page=54" target="_blank" rel="noopener">完整政府原始 PDF 第54頁</a>。22縣市人口加總與全國一致，並與衛福部年底人口逐列核對。65歲以上比例＝65歲以上人口／年底總人口 × 100；非扶老比。</p><figure><a href="population-2025-original.pdf#page=54" target="_blank" rel="noopener"><img src="population-table11.png" loading="lazy" alt="政府原表十一：114年12月底各市縣人口年齡分配，保留表頭與註腳，點選放大原PDF第54頁。"></a><figcaption>2025年底人口原表；點選可放大閱讀完整文件。</figcaption></figure><p>醫院與診所包含西醫、中醫與牙醫院所；西醫師數限醫院及診所執業西醫師，不含中醫師、牙醫師及其他非醫療機構人員。每萬人口指標＝相應總數／同年度年底全體戶籍人口 × 10,000。目前呈現縣市總量，未提供個別院所地址點位。</p><p><a href="https://www.fia.gov.tw/WEB/fia/ias/ias112/112_14-1.csv">財政部112年度表14-1：申報戶稅後所得</a> · <a href="../context/income-2023-original.csv" download>下載完整原始 CSV</a>。採各縣市原表中位數，不以區鄉中位數平均。</p><p>縣市界沿用主圖譜已核對之內政部國土測繪中心界線，政府資料開放授權條款第1版；離島以獨立框示意，並非同一比例或原地理位置。</p></details>
-<footer><a href="../taichung/">台中 29 區專區</a><span class="atlas-footer-label">台灣健康圖譜 · 區域比較與照護資源觀察</span><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a></footer><div class="sr" id="announcement" aria-live="polite"></div><noscript>此互動地圖需要啟用 JavaScript；仍可開啟上方官方原始資料。</noscript></main><script src="app.js?v=health-centers-20261129"></script><script src="workspace.js?v=clinical-workspace-20261211"></script></body></html>
+<section id="parks" class="parks-section" aria-labelledby="parksHeading"><div class="section-heading"><div><p class="eyebrow">FOREST &amp; RECREATION RESOURCES</p><h2 id="parksHeading">森林土地與遊憩資源</h2><p>22 縣市使用同一來源，與糖尿病照護背景並排比較。</p></div><span class="badge" id="greenPeriodBadge">國土利用 2024–2025 版次</span></div><!-- NATURE_GREEN_START --><div class="nature-modes nature-national-modes" aria-label="綠地資料類型">
+  <button type="button" data-green-layer="forest" aria-pressed="false"><span>01</span> 森林土地<small>22 縣市土地利用</small></button>
+  <button type="button" data-green-layer="recreation" aria-pressed="false"><span>02</span> 森林遊憩<small>園區與自然步道</small></button>
+</div>
+<div class="nature-explainer"><div><strong>同一分類，放到全國一起比較</strong><p>森林土地採同份國土利用鄉鎮原表彙整 22 縣市；遊憩名錄依實際所在地列入，可跨縣市。面積與園區筆數分開，不合成總綠地分數。</p><a href="../taichung/#forest">查看台中 29 區與公園清冊 →</a></div></div>
+<div id="natureExtra" hidden>
+  <div class="pw-controls nature-controls"><label class="a">A 縣市<select id="natureDistrictA" aria-label="自然資源 A 縣市"></select></label><label class="b">B 縣市<select id="natureDistrictB" aria-label="自然資源 B 縣市"></select></label><button type="button" id="natureSwap">交換 A / B</button></div>
+  <section id="forest" aria-labelledby="forestHeading" hidden>
+    <div class="nature-subhead"><div><p class="eyebrow">FOREST LAND USE</p><h3 id="forestHeading">森林利用土地，與生活圈公園分開看</h3></div><span class="pw-period-pill">2024–2025 調查成果版次</span></div>
+    <p class="nature-definition">採國土利用調查「森林利用土地（02）」10 類，含林地、灌木林、待成林地與其他森林利用土地。可比較土地利用背景；不等同天然林、森林覆蓋率或居民可使用面積。</p>
+    <div id="forestCards" class="pw-pair" aria-live="polite"></div>
+    <div class="pw-layout">
+      <article class="pw-map-panel"><div class="pw-map-heading"><h3>22 縣市森林土地分布</h3><label>地圖指標<select id="forestMetric"><option value="share">森林土地占同表面積</option><option value="area">森林利用土地面積</option></select></label></div>
+        <div class="pw-map-tools"><fieldset><legend>點選地圖設定</legend><button type="button" data-forest-target="a" aria-pressed="true">A 縣市</button><button type="button" data-forest-target="b" aria-pressed="false">B 縣市</button></fieldset></div>
+        <div id="forestMap"></div><p id="forestLegend" class="fine"></p><p id="forestMapHint" class="fine"></p>
+      </article>
+      <article class="pw-comparison"><h3>森林土地與糖尿病背景</h3><p class="fine">同一組 A／B，逐列保留來源與年份。</p><div id="forestCompare"></div><p class="fine">土地利用、照護供給、就醫與死亡是不同指標；沒有據此推論森林造成健康差異。部分縣市的官方隱匿死亡率仍不顯示。</p><a href="#diabetesCare" data-workspace-jump="care">查看完整糖尿病照護比較</a></article>
+    </div>
+    <p class="nature-version-note"><strong>版本說明：</strong>本區數值統一採官方資料集 178038 的鄉鎮原始 CSV。該資料集詮釋資料與國土測繪中心總覽頁的區界年月、縣市摘要不同；不混用兩頁面積。占比的分母僅取同一原表全部 93 類合計（含水域）。</p>
+    <details><summary>展開兩縣市的 10 類森林土地明細</summary><div id="forestBreakdown" class="pw-table-scroll" tabindex="0" role="region" aria-label="森林土地分類明細"></div></details>
+    <div class="actions"><button type="button" id="forestDownload">匯出森林與照護 CSV（22 縣市）</button><a href="landuse-2024-2025-original.csv" download>下載官方國土利用原始 CSV</a><span id="natureStatus" role="status"></span></div>
+    <details id="forestSources"><summary>森林資料來源、版本差異與計算方式</summary><div id="forestSourceDetails"></div></details>
+  </section>
+  <section id="forestRecreation" aria-labelledby="recreationHeading" hidden>
+    <div class="nature-subhead"><div><p class="eyebrow">FOREST RECREATION</p><h3 id="recreationHeading">園區與步道，看看有哪些場所</h3></div><span class="pw-period-pill">2026-12-12 查核快照</span></div>
+    <p class="nature-definition">收錄林業保育署指定公開名錄的 19 處國家森林遊樂區、4 處林業文化園區與 118 筆自然步道。來源未提供觀察年度；不是全國所有自然資源，也不代表當日開放。</p>
+    <div class="nature-rec-toolbar"><label>場所類型<select id="recreationType"><option value="all">全部類型（分開列示）</option><option value="national_forest_recreation_area">國家森林遊樂區</option><option value="forestry_culture_park">林業文化園區</option><option value="forest_trail">自然步道</option></select></label><p class="fine">園區與步道可能重疊，筆數與面積不互相加總。</p></div>
+    <div id="recreationPair" class="pw-pair" aria-live="polite"></div>
+    <div class="actions"><button type="button" id="recreationDownload">匯出遊憩名錄 CSV</button><a href="nature-green-data.json" download>下載整理後資料與來源紀錄</a><span id="recreationStatus" role="status"></span></div>
+    <details id="recreationSources"><summary>收錄範圍、跨區與面積限制</summary><div id="recreationSourceDetails"></div></details>
+  </section>
+</div>
+<!-- NATURE_GREEN_END --></section><footer><a href="../taichung/">台中 29 區專區</a><span class="atlas-footer-label">台灣健康圖譜 · 區域比較與照護資源觀察</span><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a></footer><div class="sr" id="announcement" aria-live="polite"></div><noscript>此互動地圖需要啟用 JavaScript；仍可開啟上方官方原始資料。</noscript></main><script src="app.js?v=nature-occupations-20261212"></script><script src="workspace.js?v=nature-occupations-20261212"></script><script src="nature-green.js?v=nature-occupations-20261212"></script></body></html>

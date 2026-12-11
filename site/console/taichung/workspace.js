@@ -42,7 +42,7 @@
       const span = document.createElement('span'); span.className = slot; span.textContent = slot.toUpperCase() + ' ' + value;
       $('analysisSelection').append(span);
     }
-    $('analysisScope').textContent = current === 'parks' ? '清冊2026／年底人口2025 · 就醫2024／死亡2025' : current === 'workload' ? '2025年勞工調查 · 工作地區或行業，非行政區數據' : current === 'care' ? '全體人口 · 各指標年份分列' : current === 'context' ? `醫療資源${$('year').value}、空污2025、所得2023 · 全體人口` : `${$('year').value} 年 · ${$('sex').selectedOptions[0].textContent}`;
+    $('analysisScope').textContent = current === 'parks' ? '清冊2026／年底人口2025 · 就醫2024／死亡2025' : current === 'workload' ? '2025年勞工調查 · 工作地區、職業或行業，非行政區數據' : current === 'care' ? '全體人口 · 各指標年份分列' : current === 'context' ? `醫療資源${$('year').value}、空污2025、所得2023 · 全體人口` : `${$('year').value} 年 · ${$('sex').selectedOptions[0].textContent}`;
     $('workspaceDownload').textContent = current === 'parks' ? '匯出公園與照護 CSV（29區）' : current === 'workload' ? '匯出工時與夜班 CSV' : current === 'care' ? '匯出照護 CSV（29區）' : '匯出雙疾病 CSV（29區）';
     const url = new URL('../accessibility/', location.href);
     url.searchParams.set('district', a);
@@ -62,7 +62,7 @@
       tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
     }
     $('analysisTools').hidden = key === 'evidence';
-    $('workspaceHint').textContent = {parks:'從公園綠地清冊觀察兩區資源背景；年份與面積疑義清楚保留。',workload:'依全國、工作地區或行業觀察加班與夜間工作，搭配慢性病研究證據。',health:'雙行政區、雙疾病同步比較。數值為死因統計，並非疾病盛行率。',care:'從供給、就醫與死亡三個角度觀察地區差異。固定採全體人口。',context:'對照醫療資源與高齡人口；空污採測站值，所得為2023區級資料。',evidence:'檢視官方原始表格、指標定義與完整數據；匯出保留各項年份及缺值。'}[key];
+    $('workspaceHint').textContent = {parks:'分開比較公園清冊、森林土地與遊憩資源；保留各來源年份與範圍。',workload:'依全國、工作地區、職業或行業觀察加班與夜間工作，搭配慢性病研究證據。',health:'雙行政區、雙疾病同步比較。數值為死因統計，並非疾病盛行率。',care:'從供給、就醫與死亡三個角度觀察地區差異。固定採全體人口。',context:'對照醫療資源與高齡人口；空污採測站值，所得為2023區級資料。',evidence:'檢視官方原始表格、指標定義與完整數據；匯出保留各項年份及缺值。'}[key];
     if (updateUrl) {const url = new URL(location.href); url.hash = anchors[key]; history.pushState(null, '', url);}
     sync();
     if (focus) groups[key].focus({preventScroll: true});
@@ -108,7 +108,7 @@
   };
   $('workspaceDownload').onclick = () => $(({parks:'parksDownload',workload:'workloadDownload',care:'careDownload'})[current] || 'download').click();
   // Status is mirrored as DOM, including the original manual-copy fallback.
-  for (const id of ['status', 'careStatus', 'parksStatus', 'workloadStatus']) new MutationObserver(() => {
+  for (const id of ['status', 'careStatus', 'parksStatus', 'workloadStatus', 'natureStatus', 'recreationStatus']) new MutationObserver(() => {
     $('workspaceStatus').replaceChildren(...[...$(id).childNodes].map(n => n.cloneNode(true)));
   }).observe($(id), {childList:true, subtree:true, characterData:true});
   document.addEventListener('atlas-extension-ready', sync);

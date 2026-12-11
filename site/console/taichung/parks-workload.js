@@ -5,7 +5,7 @@
   const fmt = (v, dp = 2) => Number.isFinite(v) ? v.toLocaleString('zh-TW', {minimumFractionDigits:dp, maximumFractionDigits:dp}) : '待核對';
   const selected = () => ({a:$('districtA').value, b:$('districtB').value});
   const colors = ['#e8f1e9','#bfd8c5','#8eb69c','#548b6d','#246048'];
-  let data, options, groups, byDistrict, parkState = {}, laborGroup = 'national', ready = false;
+  let data, options, groups, byDistrict, parkState = {}, laborGroup = 'national', laborCompare = 'national', ready = false;
   let lastParkKey = '';
   function restore() {
     const q = new URLSearchParams(location.search);
@@ -16,10 +16,11 @@
       target: q.get('parksTarget') === 'b' ? 'b' : 'a'
     };
     laborGroup = groups.some(g => g.id === q.get('workloadGroup')) ? q.get('workloadGroup') : 'national';
+    laborCompare = groups.some(g => g.id === q.get('workloadCompare')) ? q.get('workloadCompare') : 'national';
   }
   function persist() {
     const u = new URL(location.href);
-    for (const [key, value] of Object.entries({parksCategory:parkState.category, parksMetric:parkState.metric, parksView:parkState.view, parksTarget:parkState.target, workloadGroup:laborGroup})) u.searchParams.set(key, value);
+    for (const [key, value] of Object.entries({parksCategory:parkState.category, parksMetric:parkState.metric, parksView:parkState.view, parksTarget:parkState.target, workloadGroup:laborGroup, workloadCompare:laborCompare})) u.searchParams.set(key, value);
     history.replaceState(null, '', u);
   }
   function parkRow(name, categories = options.find(o => o.id === parkState.category).categories) {
@@ -94,14 +95,15 @@
   function laborDisplay(value,metric){return Number.isFinite(value.value)?fmt(value.value,metric.digits):value.status==='small_sample'?'樣本不足，未公布':value.status==='not_applicable'?'不適用':'未公布';}
   function renderLabor(){
     if(!ready)return;
-    const g=groups.find(g=>g.id===laborGroup), national=groups.find(g=>g.id==='national');
-    $('workloadGroup').value=g.id;
-    $('workloadGroupNote').textContent=g.scope;
+    const g=groups.find(g=>g.id===laborGroup),b=groups.find(g=>g.id===laborCompare),national=groups.find(g=>g.id==='national');
+    $('workloadGroup').value=g.id;$('workloadCompare').value=b.id;
+    $('workloadGroupNote').textContent='A：'+g.scope+' B：'+b.scope;
     $('workloadCards').innerHTML=data.labor.metrics.map(m=>{
-      const v=g.values[m.id],n=national.values[m.id],num=Number.isFinite(v.value), max=m.unit==='%'?100:Math.max(...groups.map(x=>x.values[m.id].value).filter(Number.isFinite),1);
-      return `<article class="pw-work-card"><h3>${esc(m.label)}</h3><div class="pw-work-value ${num?'':'pw-missing'}" data-labor-value="${m.id}">${laborDisplay(v,m)}${num?` <small>${esc(m.unit)}</small>`:''}</div><p class="pw-period">${esc(g.label)}<br>${esc(m.period)}</p><div class="pw-mini-chart" aria-hidden="true">${[[g.label,v.value,'選取'],['全國',n.value,'全國']].map(([label,val,short])=>`<div class="pw-mini-row"><span>${short}</span>${Number.isFinite(val)?`<div class="pw-mini-track"><i style="width:${Math.max(0,Math.min(100,val/max*100))}%"></i></div>`:'<span class="pw-mini-missing">樣本不足</span>'}<span>${Number.isFinite(val)?fmt(val,m.digits):'—'}</span></div>`).join('')}</div><p class="pw-denominator">${esc(m.denominator)}</p><p class="pw-reference">全國參考：${laborDisplay(n,m)} ${esc(m.unit)}</p><a class="fine" href="labor-2025-original.pdf#page=${m.pdfPage}" target="_blank" rel="noopener">查看官方原表（PDF 第 ${m.pdfPage} 頁起）</a></article>`;
+      const v=g.values[m.id],w=b.values[m.id],n=national.values[m.id],valid=Number.isFinite(v.value)&&Number.isFinite(w.value),delta=valid?v.value-w.value:null;
+      const diff=!valid?'至少一組未公布，不計算差距。':delta===0?'A 與 B 的公布值相同。':`A 比 B ${delta>0?'高':'低'} ${fmt(Math.abs(delta),1)} ${m.unit==='%'?'個百分點':'小時／月'}。`;
+      return `<article class="pw-work-card"><h3>${esc(m.label)}</h3><div class="labor-compare-pair">${[[g,v,'a'],[b,w,'b']].map(([group,value,slot])=>`<div><small class="${slot}">${slot.toUpperCase()} · ${esc(group.typeLabel)}</small><div data-labor-value="${slot==='a'?m.id:'b-'+m.id}"><strong class="${Number.isFinite(value.value)?'':'pw-missing'}">${laborDisplay(value,m)}</strong>${Number.isFinite(value.value)?` <small>${esc(m.unit)}</small>`:''}</div><span>${esc(group.label)}</span></div>`).join('')}</div><p class="labor-difference" data-labor-difference="${m.id}">${diff}</p><p class="pw-period">${esc(m.period)}</p><p class="pw-denominator">${esc(m.denominator)}</p><p class="pw-reference">全國參考：${laborDisplay(n,m)} ${esc(m.unit)}</p><p class="fine">公布值差距未作顯著性檢定；不是糖尿病風險差。</p><a class="fine" href="labor-2025-original.pdf#page=${v.source.pdfPage}" target="_blank" rel="noopener">A 原表 PDF 第 ${v.source.pdfPage} 頁</a> · <a class="fine" href="labor-2025-original.pdf#page=${w.source.pdfPage}" target="_blank" rel="noopener">B 原表 PDF 第 ${w.source.pdfPage} 頁</a></article>`;
     }).join('');
-    $('workloadTableBody').innerHTML=groups.map(row=>`<tr${row.id===laborGroup?' class="pw-selected"':''}><th scope="row">${esc(row.label)}<small> ${esc(row.typeLabel)}</small></th>${data.labor.metrics.map(m=>`<td>${laborDisplay(row.values[m.id],m)}</td>`).join('')}</tr>`).join('');
+    $('workloadTableBody').innerHTML=groups.map(row=>`<tr${[laborGroup,laborCompare].includes(row.id)?' class="pw-selected"':''}><th scope="row">${esc(row.label)}<small> ${esc(row.typeLabel)}</small></th>${data.labor.metrics.map(m=>`<td>${laborDisplay(row.values[m.id],m)}</td>`).join('')}</tr>`).join('');
     persist();
   }
   function downloadCSV(rows,name,status){
@@ -117,7 +119,7 @@
   }
   function laborCSV(){
     const head=['group_id','group','group_type','selected','metric','value','unit','status','source_symbol','survey_year','observation_period','denominator','geographic_scope','survey_population','publication_date','checked_date','pdf_page','source'];
-    const rows=groups.flatMap(g=>data.labor.metrics.map(m=>{const v=g.values[m.id];return [g.id,g.label,g.typeLabel,g.id===laborGroup?'yes':'no',m.label,v.value,m.unit,v.status,v.symbol||'',2025,m.period,m.denominator,g.scope,data.labor.population,data.labor.publicationDate,data.checked,m.pdfPage,data.labor.sourceUrl];}));
+    const rows=groups.flatMap(g=>data.labor.metrics.map(m=>{const v=g.values[m.id];return [g.id,g.label,g.typeLabel,[g.id===laborGroup?'A':'',g.id===laborCompare?'B':''].filter(Boolean).join('/'),m.label,v.value,m.unit,v.status,v.symbol||'',2025,m.period,m.denominator,g.scope,data.labor.population,data.labor.publicationDate,data.checked,v.source.pdfPage,data.labor.sourceUrl];}));
     downloadCSV([head,...rows],'taiwan-workload-night-work-survey-2025.csv','workloadStatus');
   }
   function sourceDetails(){
@@ -129,18 +131,19 @@
   }
   async function boot(){
     try{
-      document.querySelectorAll('#parks select,#parks button,#workload select,#workload button').forEach(el=>el.disabled=true);
+      document.querySelectorAll('#natureInventory select,#natureInventory button,#workload select,#workload button').forEach(el=>el.disabled=true);
       $('parksCards').textContent='正在載入已核對的公園清冊與人口資料…';$('workloadCards').textContent='正在載入官方勞工調查…';
-      const response=await fetch('parks-workload-data.json?v=parks-workload-20261212');if(!response.ok)throw new Error('資料讀取失敗');data=await response.json();
+      const response=await fetch('parks-workload-data.json?v=nature-occupations-20261212');if(!response.ok)throw new Error('資料讀取失敗');data=await response.json();
       if(data.schemaVersion!==1||data.atlas.districts.length!==29||data.parks.districts.length!==29)throw new Error('資料格式不符');
       byDistrict=Object.fromEntries(data.parks.districts.map(r=>[r.name,r]));
       options=[{id:'parks_green',label:'公園＋綠地（原類別）',categories:['公園','綠地']},{id:'all',label:'全部 8 類清冊用地',categories:data.parks.metadata.categories},...data.parks.metadata.categories.map((c,i)=>({id:'category_'+i,label:c,categories:[c]}))];
       groups=data.labor.groups;
       for(const id of ['parksDistrictA','parksDistrictB'])$(id).innerHTML=data.atlas.districts.map(d=>`<option>${esc(d)}</option>`).join('');
       $('parksCategory').innerHTML=options.map(o=>`<option value="${o.id}">${esc(o.label)}</option>`).join('');
-      $('workloadGroup').innerHTML=['national','region','sector','industry'].map(type=>{const list=groups.filter(g=>g.type===type);return list.length?`<optgroup label="${{national:'全國',region:'工作地區',sector:'行業彙總',industry:'行業大類'}[type]}">${list.map(g=>`<option value="${esc(g.id)}">${esc(g.label)}</option>`).join('')}</optgroup>`:'';}).join('');
+      $('workloadGroup').innerHTML=['national','region','occupation','sector','industry'].map(type=>{const list=groups.filter(g=>g.type===type);return list.length?`<optgroup label="${{national:'全國',region:'工作地區',sector:'行業彙總',industry:'行業大類',occupation:'職業大類（工作內容）'}[type]}">${list.map(g=>`<option value="${esc(g.id)}">${esc(g.label)}</option>`).join('')}</optgroup>`:'';}).join('');
+      $('workloadCompare').innerHTML=$('workloadGroup').innerHTML;
       restore();ready=true;sourceDetails();renderParks();renderLabor();
-      document.querySelectorAll('#parks select,#parks button,#workload select,#workload button').forEach(el=>el.disabled=false);
+      document.querySelectorAll('#natureInventory select,#natureInventory button,#workload select,#workload button').forEach(el=>el.disabled=false);
       document.dispatchEvent(new CustomEvent('atlas-extension-ready'));
     }catch(err){for(const id of ['parksCards','workloadCards']){$(id).innerHTML='<p class="pw-load-error">公園與工時資料暫時無法載入。請重新整理頁面，或開啟下方官方原始檔；既有疾病及照護比較仍可使用。</p>';}}
   }
@@ -150,6 +153,7 @@
   $('parksCategory').addEventListener('change',e=>{parkState.category=e.target.value;renderParks();});
   $('parksMetric').addEventListener('change',e=>{parkState.metric=e.target.value;renderParks();});
   $('workloadGroup').addEventListener('change',e=>{laborGroup=e.target.value;renderLabor();});
+  $('workloadCompare').addEventListener('change',e=>{laborCompare=e.target.value;renderLabor();});
   $('parksDownload').addEventListener('click',parkCSV);$('workloadDownload').addEventListener('click',laborCSV);
   $('parks').addEventListener('click',e=>{
     if(!ready)return;
