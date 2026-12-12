@@ -596,6 +596,7 @@ svg.mech{min-width:1290px}.mnode>rect:first-child{fill:#EFF5F8;filter:none}.mnod
 @media(max-width:420px){.cx-compare-controls{gap:12px 8px}.cx-matrix-head,.cx-matrix-row{padding:12px 8px;gap:6px}.cx-metric{font-size:13px}.cx-value strong{font-size:20px}.cx-matrix-head{font-size:13px}.cx-matrix small{font-size:12px}.cx-charts h4{font-size:16px}}
 
 </style>
+<link rel="stylesheet" href="mechanism-discussion/discussion.css?v=20261212">
 </head>
 <body>
 
@@ -815,6 +816,7 @@ svg.mech{min-width:1290px}.mnode>rect:first-child{fill:#EFF5F8;filter:none}.mnod
 </div><!-- /mode-pop -->
 
 <div id="mode-mech" hidden>
+<div class="md-entry"><a href="#mechDiscussion">閱讀機轉討論：胰島素阻抗與心肝腎風險 ↓</a><span>2025 文獻 · 兩篇綜論與一篇橫斷研究 · 附完整原始圖表</span></div>
 
   <div class="mechbar">
     <div class="stepper" id="mechSteps"></div>
@@ -834,6 +836,65 @@ svg.mech{min-width:1290px}.mnode>rect:first-child{fill:#EFF5F8;filter:none}.mnod
       <div class="bd" id="mechPanel" aria-live="polite"></div>
     </section>
   </div>
+
+<!-- BEGIN INSULIN RESISTANCE DISCUSSION 20261212 -->
+<section class="md-discussion" id="mechDiscussion" aria-labelledby="mechDiscussionTitle" tabindex="-1">
+  <header class="md-heading">
+    <div>
+      <p class="md-kicker">機轉討論 · INSULIN RESISTANCE</p>
+      <h2 id="mechDiscussionTitle">從胰島素阻抗，看見心肝腎的連結</h2>
+      <p class="md-lead">血糖之外，還有血管發炎、脂肪組織功能與肝腎共病。用三篇文獻延伸上方網絡圖，分開閱讀機轉解釋與人體觀察結果。</p>
+    </div>
+    <div class="md-meta"><span>文獻年份 <b>2025</b></span><span>2 篇綜論 · 1 篇橫斷研究</span><span>本區查核 <time datetime="2026-12-12">2026-12-12</time></span><button type="button" id="mdShare">複製討論連結</button><span id="mdShareStatus" role="status"></span></div>
+  </header>
+  <nav class="md-topics" aria-label="胰島素阻抗討論主題">
+    <a href="#mechIRVascular"><span>01</span> 血管與發炎</a>
+    <a href="#mechIRAdipose"><span>02</span> 脂肪組織與體重</a>
+    <a href="#mechIRKidney"><span>03</span> 脂肪肝與腎臟</a>
+    <a href="#mechOriginals">原始圖表與全文 ↓</a>
+  </nav>
+  <div class="md-papers">
+    <article class="md-paper md-vascular" id="mechIRVascular" tabindex="-1" aria-labelledby="mdVascularTitle">
+      <div class="md-paper-top"><span class="md-number">01 / 血管</span><span class="md-design">綜論 · 機轉整理</span></div>
+      <h3 id="mdVascularTitle">胰島素阻抗與動脈粥樣硬化</h3>
+      <p>Brie 等人整理胰島素訊號異常、血脂失調、內皮功能障礙與發炎之間的連結。這有助於理解血糖與心血管風險為何不能只用單一指標概括。</p>
+      <div class="md-takeaway"><strong>討論重點</strong><p>把血糖、血脂與血壓放回同一個代謝背景；機轉路徑可協助理解共病，但不能換算個人的事件機率。</p></div>
+      <details class="md-limits"><summary>證據能說到哪裡</summary><p>這是綜論，沒有在本篇隨機分派治療或驗證新風險模型。原文提出的篩檢與治療構想，仍須回到各項原始研究及適用指引判讀。</p><p>原文部分 HOMA-IR／TyG 公式與表列寫法不一致；本區保留原文供核對，不引用其公式或切點建立計算工具。</p></details>
+      <footer class="md-citation"><cite>Atherosclerosis and Insulin Resistance: Is There a Link Between Them?</cite><span>Brie AD, et al. · Biomedicines. 2025;13(6):1291.</span><div><a href="https://doi.org/10.3390/biomedicines13061291" target="_blank" rel="noopener noreferrer">期刊原文 ↗</a><a href="#mechOriginalBrie">原圖、原表與 PDF ↓</a></div></footer>
+    </article>
+    <article class="md-paper md-adipose" id="mechIRAdipose" tabindex="-1" aria-labelledby="mdAdiposeTitle">
+      <div class="md-paper-top"><span class="md-number">02 / 脂肪組織</span><span class="md-design">綜論 · 機轉整理</span></div>
+      <h3 id="mdAdiposeTitle">相似體重，代謝風險未必相同</h3>
+      <p>Rabiee 等人從脂肪組織的內分泌功能出發，討論脂肪激素、發炎與粒線體功能。脂解與游離脂肪酸流向肝臟、肌肉，也連結到異位脂肪與全身胰島素阻抗。</p>
+      <div class="md-takeaway"><strong>討論重點</strong><p>除了體重，脂肪分布與功能也值得關注。BMI 與腰圍提供不同線索，兩者都不能直接等同胰島素敏感性。</p></div>
+      <details class="md-limits"><summary>證據能說到哪裡</summary><p>這篇綜論整合多種機轉與研究層級；動物或細胞路徑不能直接換算成人體治療效果。文中提出的治療方向也不等於已證實能預防心腎事件。</p></details>
+      <footer class="md-citation"><cite>Adipose Tissue Insulin Resistance: A Key Driver of Metabolic Syndrome Pathogenesis</cite><span>Rabiee A, Hossain MA, Poojari A. · Biomedicines. 2025;13(10):2376.</span><div><a href="https://doi.org/10.3390/biomedicines13102376" target="_blank" rel="noopener noreferrer">期刊原文 ↗</a><a href="#mechOriginalRabiee">原始圖與 PDF ↓</a></div></footer>
+    </article>
+    <article class="md-paper md-kidney" id="mechIRKidney" tabindex="-1" aria-labelledby="mdKidneyTitle">
+      <div class="md-paper-top"><span class="md-number">03 / 肝腎</span><span class="md-design">橫斷研究 · 美國成人</span></div>
+      <h3 id="mdKidneyTitle">MASLD 與 CKD：調整後的關聯如何解讀</h3>
+      <p>Yang 等人使用美國 NHANES 2017–2020 年 3 月資料，分析代謝功能障礙相關脂肪性肝病（MASLD）與慢性腎臟病（CKD）的關聯。研究同時探討胰島素阻抗與肝硬度，結果屬同一調查期間的觀察。</p>
+      <dl class="md-stats">
+        <div><dt>整體分析樣本</dt><dd>6,567 <small>人</small></dd><p>3,287 人缺少 HOMA-IR；含此指標的分析使用較小子樣本。</p></div>
+        <div><dt>納入胰島素阻抗的 Model 9</dt><dd>OR 1.00</dd><p>95% CI 0.73–1.38；p = 0.98。未見 MASLD 與 CKD 的顯著關聯。</p></div>
+        <div><dt>交互作用的多重檢定校正</dt><dd>p = 0.09</dd><p>胰島素阻抗 × MASLD 的 FDR 校正結果；仍屬探索性訊號。</p></div>
+      </dl>
+      <div class="md-takeaway"><strong>討論重點</strong><p>肝硬度在調整後仍與 CKD 有關聯，值得進一步研究；但這篇不能證明「改善胰島素阻抗就能預防 CKD」，也不能把肝硬度切點直接當成新的篩檢規則。</p></div>
+      <details class="md-limits"><summary>展開模型差異與外推限制</summary><ul><li>Model 9 在 Model 8 基礎上納入胰島素阻抗，並排除糖尿病變項。與其他模型的樣本及調整方式不同，不能把關聯變弱解讀成已證明完全中介作用。</li><li>交互作用原始 p = 0.04，FDR 校正後 p = 0.09；摘要的部分敘述較強，本區依結果與討論段落保留探索性解讀。</li><li>研究的勝算比（OR）不是新發 CKD 的風險比；橫斷設計無法確認時間先後或因果。</li><li>這是美國調查，不能直接推算台灣縣市、台中各區或個別病人的機率。肝硬度的研究切點仍需外部及前瞻性驗證。</li></ul></details>
+      <footer class="md-citation"><cite>Targeting Insulin Resistance and Liver Fibrosis: CKD Screening Priorities in MASLD</cite><span>Yang T, et al. · Biomedicines. 2025;13(4):842.</span><div><a href="https://doi.org/10.3390/biomedicines13040842" target="_blank" rel="noopener noreferrer">期刊原文 ↗</a><a href="#mechOriginalYang">原圖、原表與 PDF ↓</a></div></footer>
+    </article>
+  </div>
+  <aside class="md-context" aria-labelledby="mdContextTitle"><h3 id="mdContextTitle">與健康圖譜一起閱讀</h3><p>地區的肥胖、就醫或死亡統計，可以提供背景，不能當成同一批人的胰島素阻抗測量。這三篇也沒有直接檢驗「森林綠地 → 維生素 D → 胰島素阻抗」的路徑。若要研究這些關係，需要相符的個人資料、時間與混雜因子調整。</p><a href="#taiwanEpi">回到台灣疾病負擔地圖 →</a></aside>
+  <section class="md-originals" id="mechOriginals" aria-labelledby="mdOriginalsTitle" tabindex="-1">
+    <h3 id="mdOriginalsTitle">回到原始圖表與全文</h3>
+    <p>保留 PMC 收錄的完整 PDF，含原圖、圖說、表頭及註腳；可在本頁閱讀，或另開全文放大。中文討論為本站整理，原文未修改；期刊最新版本請見各篇原文連結。</p>
+    <details class="md-original" id="mechOriginalBrie"><summary><span>01 · 血管與胰島素阻抗</span><small>Brie 2025 · 2 圖 / 1 表 · PDF 1.3 MB</small></summary><div class="md-reader-controls"><a href="mechanism-discussion/brie-2025-original.pdf" target="_blank" rel="noopener">另開原始全文・放大閱讀 ↗</a><button type="button" data-md-pdf="brie-2025-original.pdf" data-md-title="Brie 2025 原始全文與圖表" aria-controls="mdReaderBrie" aria-expanded="false">在本頁閱讀 PDF</button></div><div id="mdReaderBrie" class="md-reader"></div><p class="md-credit">© 2025 Brie 等作者。Biomedicines 13(6), 1291。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12189823/" target="_blank" rel="noopener noreferrer">PMC 收錄來源</a></p></details>
+    <details class="md-original" id="mechOriginalRabiee"><summary><span>02 · 脂肪組織與代謝症候群</span><small>Rabiee 2025 · 8 圖 · PDF 4.7 MB</small></summary><div class="md-reader-controls"><a href="mechanism-discussion/rabiee-2025-original.pdf" target="_blank" rel="noopener">另開原始全文・放大閱讀 ↗</a><button type="button" data-md-pdf="rabiee-2025-original.pdf" data-md-title="Rabiee 2025 原始全文與圖表" aria-controls="mdReaderRabiee" aria-expanded="false">在本頁閱讀 PDF</button></div><div id="mdReaderRabiee" class="md-reader"></div><p class="md-credit">© 2025 Rabiee、Hossain 與 Poojari。Biomedicines 13(10), 2376。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12561392/" target="_blank" rel="noopener noreferrer">PMC 收錄來源</a></p></details>
+    <details class="md-original" id="mechOriginalYang"><summary><span>03 · MASLD、胰島素阻抗與 CKD</span><small>Yang 2025 · 4 圖 / 4 表 · PDF 1.8 MB</small></summary><div class="md-reader-controls"><a href="mechanism-discussion/yang-2025-original.pdf" target="_blank" rel="noopener">另開原始全文・放大閱讀 ↗</a><button type="button" data-md-pdf="yang-2025-original.pdf" data-md-title="Yang 2025 原始全文與圖表" aria-controls="mdReaderYang" aria-expanded="false">在本頁閱讀 PDF</button></div><div id="mdReaderYang" class="md-reader"></div><p class="md-credit">© 2025 Yang 等作者。Biomedicines 13(4), 842。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12025161/" target="_blank" rel="noopener noreferrer">PMC 收錄來源</a></p></details>
+  </section>
+  <p class="md-scope">本區為指定文獻的教學討論，非系統性回顧或正式證據分級。文獻引用次數不作為證據強度。上方既有機轉網絡與本區文獻各自保留來源及查核日期。</p>
+</section>
+<!-- END INSULIN RESISTANCE DISCUSSION 20261212 -->
 
 <section class="card evidence-section"><div class="hd"><h2>機轉證據索引</h2><span class="eyebrow">原始研究 · 指引 · 解讀限制</span></div><div class="bd"><p class="data-note">依主題定向查核，非系統性回顧。部分來源只完成摘要層級核對；未作正式偏差風險或 GRADE 評級。點來源可查看研究設計與外推限制。</p><div id="mechSourceIndex"></div></div></section>
 </div><!-- /mode-mech -->
@@ -3940,5 +4001,6 @@ root.addEventListener('keydown',e=>{const c=e.target.closest('[data-cx-county]')
 })();
 /* END COUNTY CONTEXT MODULE */
 
-</script></body>
+</script><script src="mechanism-discussion/discussion.js?v=20261212"></script>
+</body>
 </html>
