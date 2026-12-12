@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#204d42">
+ <title>營養、代謝與生活環境｜台灣健康圖譜</title>
+ <meta name="description" content="2021–2025國民營養調查成人分組參照，以及2025縣市過重或肥胖與森林、空污、所得、糖尿病照護比較。原表、年份、母體及缺值分開呈現。">
+ <link rel="stylesheet" href="style.css?v=938d415e6b80">
+ <script defer src="app.js?v=904854baab28"></script>
+</head>
+<body>
+ <a class="skip" href="#nationalReference">跳到全國營養參照</a>
+ <header class="hero">
+  <nav class="site-nav" aria-label="圖譜導覽"><a class="brand" href="../#taiwanEpi"><span class="brand-mark" aria-hidden="true">▥</span><span>台灣健康圖譜<small>TAIWAN HEALTH ATLAS</small></span></a><div><a href="../taiwan/">全國健康與照護</a><a href="../taichung/">台中 29 區</a><a href="../#mechDiscussion">機轉討論</a></div></nav>
+  <div class="hero-body"><div><p class="eyebrow">NUTRITION &amp; LIVING ENVIRONMENT</p><h1>從營養與體位，<br>看見健康的生活背景</h1><p class="intro">給醫師與醫療管理者的公開資料工作區。先理解全國分組，再探索縣市環境；讓每個數字回到它的年份與適用範圍。</p></div><div class="edition"><span>本版成人營養參照</span><strong>2021–2025</strong><span>國健署於 2026-12-02 公布</span><hr><span>縣市身高體重／運動調查</span><strong>2025</strong><span>13 歲以上 · 電話調查</span></div></div>
+ </header>
+ <nav class="section-nav" aria-label="兩個分析工作區"><a href="#nationalReference"><b>01</b> 全國營養與代謝參照</a><a href="#countyComparison"><b>02</b> 縣市環境與肥胖比較</a><a href="#dataNotes">資料與解讀</a></nav>
+ <main>
+  <div id="loadStatus" class="notice" role="status">正在載入已核對的公開統計…</div><div id="loadRecovery" hidden><button id="retry" type="button">重新載入資料</button><p><a href="originals/nutrition-2021-2025-original.pdf" target="_blank" rel="noopener">國民營養調查原始報告 ↗</a> · <a href="originals/sports-2025-original.pdf" target="_blank" rel="noopener">2025運動現況調查原始報告 ↗</a></p></div>
+  <noscript><p class="notice">互動比較需要 JavaScript。可直接閱讀<a href="originals/nutrition-2021-2025-original.pdf">國民營養調查原始報告</a>及<a href="originals/sports-2025-original.pdf">2025運動現況調查</a>。</p></noscript>
+  <section id="nationalReference" class="workspace" aria-labelledby="nationalTitle" tabindex="-1">
+   <div class="section-heading"><div><p class="eyebrow">01 / NATIONAL REFERENCE</p><h2 id="nationalTitle">全國營養與代謝參照</h2><p>2021–2025 合併調查 · 原表成人年齡／性別分組 · 加權估計</p></div><span class="scope-badge">全國參照，不隨縣市切換</span></div>
+   <p class="scope-note">抽樣範圍為臺灣本島及澎湖 20 縣市；本區呈現全國分組，沒有把全國平均值填成縣市或台中各區數據。</p>
+   <fieldset id="nationalControls" class="controls" disabled><legend>選擇全國參照族群</legend><label>觀察指標<select id="nutritionMetric"></select></label><label>年齡分組<select id="nutritionAge"></select></label><label>性別<select id="nutritionSex"><option value="all">全體</option><option value="male">男性</option><option value="female">女性</option></select></label></fieldset>
+   <div id="nationalAnnouncement" class="announcement" role="status"></div>
+   <div id="nationalContent" hidden>
+    <div class="metric-heading"><div><h3 id="nationalMetricTitle"></h3><p id="nationalDefinition"></p></div><span id="nationalEstimateType" class="tag"></span></div>
+    <div id="sexCards" class="sex-cards" aria-label="相同年齡的三個性別分組"></div>
+    <div class="national-grid"><section class="chart-card" aria-labelledby="ageChartTitle"><h3 id="ageChartTitle"></h3><p class="fine">同一調查期間的年齡分組；長條由 0 起算，並非個人隨年齡變化的追蹤曲線。</p><div id="ageChart"></div></section><aside class="reading-card"><span class="eyebrow">READ THE NUMBER</span><h3>這個數字能說明什麼</h3><p id="nationalLimit"></p><p id="nationalPrecision"></p><p class="fine">標準誤（SE）與95%信賴區間不同；未提供者保留「未提供」，不以簡單抽樣公式補估。</p><a href="#dataNotes">查看資料定義與暫緩項目 ↓</a></aside></div>
+    <details id="nationalOriginal" class="source-details"><summary>查看這項指標的完整原表與註腳</summary><div id="nationalSourceMeta"></div><figure><a id="nationalImageLink" target="_blank" rel="noopener"><img id="nationalSourceImage" loading="lazy" alt=""></a><figcaption id="nationalImageCaption"></figcaption></figure><p><a href="originals/nutrition-2021-2025-original.pdf" target="_blank" rel="noopener">完整官方原始報告・放大閱讀 ↗</a> · <a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=3999&amp;pid=20558" target="_blank" rel="noopener noreferrer">國健署技術手冊</a></p></details>
+    <details class="source-details" id="nationalAll"><summary>同年齡、同性別的其他代謝與營養參照</summary><p class="fine">每列的樣本與權重可能不同；並排展示不代表同一批人的關聯分析。飲食表未提供19歲以上合併估計。</p><div class="table-scroll" tabindex="0" role="region" aria-label="全國營養指標表，可橫向捲動"><table><caption id="nationalTableCaption"></caption><thead><tr><th scope="col">指標</th><th scope="col">估計值</th><th scope="col">有效樣本 n</th><th scope="col">標準誤 SE</th><th scope="col">來源表</th></tr></thead><tbody id="nationalTable"></tbody></table></div></details>
+    <div class="actions"><button id="downloadNational" type="button">下載完整成人參照 CSV</button><button type="button" data-share="nationalReference">複製這組參照連結</button><a href="../#mechDiscussion">閱讀胰島素阻抗機轉討論 →</a></div>
+   </div>
+  </section>
+  <section id="countyComparison" class="workspace county-workspace" aria-labelledby="countyTitle" tabindex="-1">
+   <div class="section-heading"><div><p class="eyebrow">02 / COUNTY COMPARISON</p><h2 id="countyTitle">縣市環境與肥胖比較</h2><p>2025 運動現況調查的「過重或肥胖合併比例」，與既有環境及照護資料並排。</p></div><span class="scope-badge">22 縣市可選 · BMI 21 縣市有值</span></div>
+   <p class="scope-note">本區為13歲以上電話自陳身高體重，與上方國民營養調查的現場量測、年齡範圍不同。縣市差異是描述性比較，不能解讀為個人風險、照護效果或因果。</p>
+   <fieldset id="countyControls" class="controls county-controls" disabled><legend>選兩個縣市與生活背景</legend><label class="slot-a">A 縣市<select id="countyA"></select></label><label class="slot-b">B 縣市<select id="countyB"></select></label><button id="swapCounties" type="button">交換 A / B</button><label>散點圖橫軸<select id="countyFactor"></select></label></fieldset>
+   <div id="countyAnnouncement" class="announcement" role="status"></div>
+   <div id="countyContent" hidden>
+    <div class="county-summary" id="countyCards"></div>
+    <div class="map-toolbar"><div role="group" aria-label="點圖後更換哪個縣市"><button type="button" data-target="a" aria-pressed="true">點圖更換 A</button><button type="button" data-target="b" aria-pressed="false">點圖更換 B</button></div><span class="fine">地圖與散點可點選；也可用上方選單或鍵盤。</span></div>
+    <div class="county-grid"><section class="chart-card map-card" aria-labelledby="countyMapTitle"><h3 id="countyMapTitle">2025 過重或肥胖比例</h3><div id="countyMap"></div><div id="mapLegend" class="legend"></div><p class="fine">灰色斜紋為待釐清，非零值；色階不是臨床風險分級。離島採獨立框示意，非同一比例或原地理位置。</p></section><section class="chart-card scatter-card" aria-labelledby="countyScatterTitle"><h3 id="countyScatterTitle"></h3><div id="countyScatter"></div><p id="scatterCoverage" class="coverage"></p><p id="factorDefinition" class="fine"></p><p class="fine">每點是一個縣市。未提供此組比較的信賴區間，故不畫趨勢線、不估計顯著性或調整後效果。</p></section></div>
+    <section class="comparison-card" aria-labelledby="countyTableTitle"><h3 id="countyTableTitle">同一組縣市，看見不同面向</h3><p class="fine">差距為 B − A；百分比使用百分點。每列各自保留年份、分母與來源，不能當成同年度或同一批人的連結資料。</p><div class="table-scroll" tabindex="0" role="region" aria-label="雙縣市比較表，可橫向捲動"><table class="compare-table"><caption id="countyTableCaption"></caption><thead id="countyTableHead"></thead><tbody id="countyTableBody"></tbody></table></div><p id="sameCountyNote" class="fine"></p></section>
+    <div class="actions"><button id="downloadCounty" type="button">下載22縣市比較 CSV</button><button type="button" data-share="countyComparison">複製這組縣市連結</button><a id="toCare">查看這兩個縣市的糖尿病照護 →</a><a id="toForest">查看森林與遊憩原資料 →</a></div>
+    <details class="source-details"><summary>2025 身高體重／運動調查原表與抽樣範圍</summary><p>運動部全民運動署「114年運動現況調查」，2025年6–8月訪問22縣市13歲以上民眾，25,472個有效訪問樣本。比例採原報告加權結果；表列縣市樣本為加權前訪問數，非另列BMI有效分母。</p><p>過重或肥胖：18歲以上BMI≥24，13–17歲依年齡與性別切點。7333規律運動：每週至少3次、每次至少30分鐘，強度以會喘會流汗衡量；60歲以上放寬為會流汗。</p><p><a href="originals/sports-2025-original.pdf#page=88" target="_blank" rel="noopener">完整原始報告・表2-41 ↗</a> · <a href="https://isports.sa.gov.tw/apps/Download.aspx?ITEM_CD=T01&amp;ITEM_PRG_CD=2&amp;MENU_CD=M07&amp;MENU_PRG_CD=4&amp;SYS=TIS" target="_blank" rel="noopener noreferrer">官方資料入口</a></p><div class="original-grid"><figure><a href="originals/sports-2025-page-088.png" target="_blank" rel="noopener"><img src="originals/sports-2025-page-088.png" loading="lazy" alt="運動調查表2-41完整原表與註腳；花蓮內文43.2%、表格43.1%的差異保留，可點選放大。"></a><figcaption>表2-41，印刷72／PDF88頁。花蓮值待釐清。</figcaption></figure><figure><a href="originals/sports-2025-page-045.png" target="_blank" rel="noopener"><img src="originals/sports-2025-page-045.png" loading="lazy" alt="運動調查表2-14，各縣市運動比例、樣本與註腳，可點選放大。"></a><figcaption>表2-14，印刷29／PDF45頁；與表2-15本年度欄逐值核對。</figcaption></figure></div></details>
+   </div>
+  </section>
+  <section id="dataNotes" class="workspace evidence" aria-labelledby="notesTitle" tabindex="-1"><p class="eyebrow">INTERPRETATION &amp; SOURCES</p><h2 id="notesTitle">保留差異，才能比較</h2><div class="evidence-grid"><article><span class="tag">營養 × 慢性病</span><h3>分組分布，不等於個人關聯</h3><p>各年齡／性別的體位、糖尿病分類、eGFR及攝取量可並排描述；若要估計肥胖或飲食與糖尿病、CKD的關聯，需要同一受訪者資料及抽樣設計，並考量年齡、用藥、飲食改變等因素。</p></article><article><span class="tag">綠地 × 肥胖</span><h3>森林土地與日常接觸不同</h3><p>本圖使用縣市森林利用土地占比。住家附近綠度、公園可近性與實際活動量是不同指標；人口結構、都市化、所得與飲食也可能影響地區差異。</p><a href="../taichung/#parks">台中29區公園與森林資料 →</a></article><article><span class="tag">維生素 D × 綠地</span><h3>目前沒有地方檢驗交叉表</h3><p>本版沒有可與縣市環境連結的血中維生素D估計。日曬季節、戶外活動、補充品、體位及腎功能皆可能影響解讀，不能從森林占比推估血中濃度或缺乏率。</p></article></div>
+   <details class="source-details" open><summary>來源疑義與保留缺值</summary><ul><li><strong>花蓮過重或肥胖：</strong>2025運動報告內文43.2%、表2-41為43.1%。本版不擇一採用，地圖斜紋、比較表與CSV留空並註記。花蓮其他已核對指標仍可查看。</li><li><strong>腎功能綜合風險：</strong>國民營養報告表3.5.19有重複欄與不合理加總，整表暫緩。本版僅提供可核對的eGFR平均值，不能稱為確診CKD盛行率。<a href="originals/report-page-162.png" target="_blank" rel="noopener">查看含問題的完整原表 ↗</a></li><li><strong>所得與死亡率：</strong>家庭所得不含金門、連江；死亡率沿用官方隱匿／未列規則，不補零或回推。</li><li><strong>台中各區：</strong>原有29區環境與照護資料可持續比較；本版沒有區級肥胖、營養或血中維生素D估計，不複製全市平均。</li></ul></details>
+   <details class="source-details"><summary>所有指標的來源、年份與適用範圍</summary><div id="fieldDefinitions"></div><p>國民營養調查依<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=92&amp;pid=5141" target="_blank" rel="noopener noreferrer">國健署政府網站資料開放宣告</a>使用；運動調查依<a href="https://isports.sa.gov.tw/apps/GWIOA.aspx?SYS=TIS" target="_blank" rel="noopener noreferrer">i運動政府網站資料開放宣告</a>使用。資料來源為各主管機關，中文介面與對照為本站整理；不代表機關認可分析結論。</p></details>
+  </section>
+  <p id="actionStatus" class="action-status" role="status"></p>
+ </main>
+ <footer class="page-footer"><span>台灣健康圖譜 · 阿婷醫師</span><span>本模組核對：2026-12-12 · 各資料期另列</span><a href="https://tsn4830-ui.github.io/reading-notes-hub/">回讀書筆記 Hub →</a></footer>
+</body></html>
