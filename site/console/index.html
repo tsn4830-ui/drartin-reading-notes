@@ -596,7 +596,7 @@ svg.mech{min-width:1290px}.mnode>rect:first-child{fill:#EFF5F8;filter:none}.mnod
 @media(max-width:420px){.cx-compare-controls{gap:12px 8px}.cx-matrix-head,.cx-matrix-row{padding:12px 8px;gap:6px}.cx-metric{font-size:13px}.cx-value strong{font-size:20px}.cx-matrix-head{font-size:13px}.cx-matrix small{font-size:12px}.cx-charts h4{font-size:16px}}
 
 </style>
-<link rel="stylesheet" href="mechanism-discussion/discussion.css?v=20261212">
+<link rel="stylesheet" href="mechanism-discussion/discussion.css?v=ed63f5000b6d">
 </head>
 <body>
 
@@ -875,9 +875,9 @@ svg.mech{min-width:1290px}.mnode>rect:first-child{fill:#EFF5F8;filter:none}.mnod
       <h3 id="mdKidneyTitle">MASLD 與 CKD：調整後的關聯如何解讀</h3>
       <p>Yang 等人使用美國 NHANES 2017–2020 年 3 月資料，分析代謝功能障礙相關脂肪性肝病（MASLD）與慢性腎臟病（CKD）的關聯。研究同時探討胰島素阻抗與肝硬度，結果屬同一調查期間的觀察。</p>
       <dl class="md-stats">
-        <div><dt>整體分析樣本</dt><dd>6,567 <small>人</small></dd><p>3,287 人缺少 HOMA-IR；含此指標的分析使用較小子樣本。</p></div>
-        <div><dt>納入胰島素阻抗的 Model 9</dt><dd>OR 1.00</dd><p>95% CI 0.73–1.38；p = 0.98。未見 MASLD 與 CKD 的顯著關聯。</p></div>
-        <div><dt>交互作用的多重檢定校正</dt><dd>p = 0.09</dd><p>胰島素阻抗 × MASLD 的 FDR 校正結果；仍屬探索性訊號。</p></div>
+        <div><dt>整體分析樣本</dt><dd>6,567 <small>人</small></dd><dd class="md-stat-note">3,287 人缺少 HOMA-IR；含此指標的分析使用較小子樣本。</dd></div>
+        <div><dt>納入胰島素阻抗的 Model 9</dt><dd>OR 1.00</dd><dd class="md-stat-note">95% CI 0.73–1.38；p = 0.98。未見 MASLD 與 CKD 的顯著關聯。</dd></div>
+        <div><dt>交互作用的多重檢定校正</dt><dd>p = 0.09</dd><dd class="md-stat-note">胰島素阻抗 × MASLD 的 FDR 校正結果；仍屬探索性訊號。</dd></div>
       </dl>
       <div class="md-takeaway"><strong>討論重點</strong><p>肝硬度在調整後仍與 CKD 有關聯，值得進一步研究；但這篇不能證明「改善胰島素阻抗就能預防 CKD」，也不能把肝硬度切點直接當成新的篩檢規則。</p></div>
       <details class="md-limits"><summary>展開模型差異與外推限制</summary><ul><li>Model 9 在 Model 8 基礎上納入胰島素阻抗，並排除糖尿病變項。與其他模型的樣本及調整方式不同，不能把關聯變弱解讀成已證明完全中介作用。</li><li>交互作用原始 p = 0.04，FDR 校正後 p = 0.09；摘要的部分敘述較強，本區依結果與討論段落保留探索性解讀。</li><li>研究的勝算比（OR）不是新發 CKD 的風險比；橫斷設計無法確認時間先後或因果。</li><li>這是美國調查，不能直接推算台灣縣市、台中各區或個別病人的機率。肝硬度的研究切點仍需外部及前瞻性驗證。</li></ul></details>
@@ -4001,6 +4001,6 @@ root.addEventListener('keydown',e=>{const c=e.target.closest('[data-cx-county]')
 })();
 /* END COUNTY CONTEXT MODULE */
 
-</script><script src="mechanism-discussion/discussion.js?v=20261212"></script>
+</script><script src="mechanism-discussion/discussion.js?v=9c03c4e54d66"></script>
 </body>
 </html>
