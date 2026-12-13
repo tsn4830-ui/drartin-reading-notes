@@ -1,0 +1,5 @@
+"use strict";
+const video=document.querySelector('#video'),buttons=[...document.querySelectorAll('[data-time]')],status=document.querySelector('#chapterStatus');
+buttons.forEach(button=>button.addEventListener('click',()=>{const seek=()=>{video.currentTime=Number(button.dataset.time);video.play().catch(error=>{if(error.name!=='AbortError')status.textContent='已移至指定章節，請按播放。'});};if(video.readyState>=1)seek();else video.addEventListener('loadedmetadata',seek,{once:true});document.querySelector('#film').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});status.textContent='目前章節：'+button.textContent;video.focus({preventScroll:true});}));
+video.addEventListener('timeupdate',()=>{let current=buttons[0];for(const b of buttons)if(Number(b.dataset.time)<=video.currentTime+.1)current=b;for(const b of buttons)b.setAttribute('aria-current',String(b===current));});
+video.addEventListener('error',()=>{status.textContent='影片暫時無法載入，可使用下載影片或閱讀下方逐字稿。'});
