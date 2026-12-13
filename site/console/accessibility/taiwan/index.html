@@ -7,11 +7,11 @@
   <meta name="description" content="供醫師與醫療管理者檢視全國糖尿病照護醫院、診所與方案衛生所分布，連結區域資源比較，並以參考地址探索約略直線距離。">
   <link rel="stylesheet" href="../vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=clinical-workspace-20261211">
   <script defer src="../vendor/leaflet.js"></script><script defer src="address-lookup.js?v=20261207"></script><script defer src="app.js?v=clinical-workspace-20261211"></script>
-</head>
+<link rel="stylesheet" href="../../branding/doctor-brand.css?v=20261214" data-doctor-brand="20261214"><link rel="icon" type="image/png" href="../../branding/dr-tseng-avatar.png"></head>
 <body>
 <a class="skip" href="#addressForm">跳到地址查詢</a>
 <header>
- <nav aria-label="圖譜導覽"><a class="brand" href="../../taiwan/"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>台灣健康圖譜<small>TAIWAN HEALTH ATLAS</small></span></a><div><a id="returnComparison" href="../../taiwan/#diabetesCare">區域照護比較</a><a href="../">台中29區版</a><a href="../../endocrinology/?scope=taiwan&amp;care=nhi">資格與名單</a></div></nav>
+ <nav aria-label="圖譜導覽"><a class="brand" href="../../taiwan/"><img class="dr-tseng-logo" src="../../branding/dr-tseng-mark.png" width="72" height="72" alt="Dr.曾・曾士婷醫師 Logo" decoding="async"><span>台灣健康圖譜<small>TAIWAN HEALTH ATLAS</small><small class="doctor-brand-credit">光田綜合醫院・曾士婷醫師</small></span></a><div><a id="returnComparison" href="../../taiwan/#diabetesCare">區域照護比較</a><a href="../">台中29區版</a><a href="../../endocrinology/?scope=taiwan&amp;care=nhi">資格與名單</a></div></nav>
  <div class="hero"><div><p class="eyebrow">DIABETES CARE / FACILITY EXPLORER</p><h1>照護資源，放回地理脈絡。</h1><p class="intro">檢視全國方案院所的分布，從參考地點探索周邊照護資源。</p></div><div class="hero-note"><span class="pill">醫師與醫療管理者</span><p>區域比較 · 院所名單 · 位置探索</p><a href="../../taiwan/#diabetesCare">比較照護密度、就醫與死亡率</a></div></div>
  <div id="overview" class="overview" aria-live="polite"><p>正在載入已核對的公開資料…</p></div>
 </header>

@@ -1,0 +1,16 @@
+{
+  "owner": "曾士婷醫師",
+  "affiliation": "光田綜合醫院",
+  "version": "2026-12-14",
+  "introGreeting": "大家好，我是光田綜合醫院曾士婷醫師",
+  "outroCallToAction": [
+    "按讚",
+    "訂閱",
+    "分享"
+  ],
+  "voiceDisclosure": "AI 語音合成，非醫師本人錄音",
+  "logos": {
+    "dr-tseng-mark.png": "613067ba38bcf2ba551b092e9de2ae302bda18eabdeaf32a36860f3064cf765e",
+    "dr-tseng-avatar.png": "e48911cec0fc74758407393fcf7c299d634fe350731cf2806b7d5e9b3b1d54a3"
+  }
+}

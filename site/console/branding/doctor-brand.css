@@ -1,0 +1,11 @@
+
+/* User-owned Dr. Tseng identity; no changes to clinical or epidemiology logic. */
+img.dr-tseng-logo{display:block!important;width:72px!important;height:72px!important;min-width:72px!important;max-width:none!important;object-fit:contain!important;border-radius:14px;flex:0 0 72px;box-shadow:0 0 0 1px #dbcdbb55}
+.doctor-brand-credit{display:block;font-size:11px!important;line-height:1.5!important;letter-spacing:.03em!important;font-weight:500!important;color:inherit;opacity:.82;margin-top:2px}
+.doctor-masthead{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;color:inherit;text-decoration:none;margin-bottom:18px;line-height:1.5}
+.doctor-masthead span{display:grid;gap:1px}.doctor-masthead b{font-size:12px;font-weight:500;letter-spacing:.08em}.doctor-masthead strong{font-size:22px;font-weight:700;letter-spacing:.05em}
+.doctor-simple-brand{display:inline-flex!important;align-items:center;gap:12px!important;text-decoration:none!important;flex:0 1 auto!important;max-width:100%;line-height:1.4}
+.doctor-simple-brand>span{display:block!important;min-width:0}.doctor-simple-brand small{display:block;font-size:10px;letter-spacing:.1em}
+a.brand:has(>img.dr-tseng-logo),a.atlas-brand:has(>img.dr-tseng-logo){gap:13px!important;max-width:100%;min-width:0;text-decoration:none}
+nav:has(>a.doctor-simple-brand){align-items:center}
+@media(max-width:700px){img.dr-tseng-logo{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px;border-radius:11px}.doctor-brand-credit{font-size:10px!important;letter-spacing:0!important}.doctor-masthead{margin-bottom:14px}.doctor-masthead strong{font-size:20px}header:has(>.brand>img.dr-tseng-logo){flex-wrap:wrap;gap:18px}header:has(>.brand>img.dr-tseng-logo)>nav{max-width:none;width:100%;justify-content:flex-start;gap:18px}nav:has(>a.brand>img.dr-tseng-logo),nav:has(>a.atlas-brand>img.dr-tseng-logo),nav:has(>a.doctor-simple-brand){flex-wrap:wrap;gap:16px!important}a.brand:has(>img.dr-tseng-logo),a.atlas-brand:has(>img.dr-tseng-logo){flex-shrink:1!important}.doctor-simple-brand{gap:10px!important}}
