@@ -1,11 +1,172 @@
+/* Original Dr. Tseng wordmark on the masthead; round portrait in compact views. */
+img.dr-tseng-logo {
+  --mark: 52px;
+  display: block;
+  width: var(--mark);
+  height: var(--mark);
+  min-width: var(--mark);
+  max-width: none;
+  flex: 0 0 var(--mark);
+  object-fit: contain;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px #dbcdbb55;
+}
+.doctor-brand-credit {
+  display: block;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  letter-spacing: .03em !important;
+  font-weight: 500 !important;
+  color: inherit;
+  opacity: .88;
+  margin-top: 2px;
+}
+.doctor-simple-brand {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  flex: 0 1 auto;
+  max-width: 100%;
+  line-height: 1.4;
+}
+.doctor-simple-brand > span { display: block !important; min-width: 0; }
+.doctor-simple-brand small { display: block; font-size: 10px; letter-spacing: .1em; }
+:is(a.brand, a.atlas-brand):has(>img.dr-tseng-logo) {
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+  text-decoration: none;
+}
+nav:has(>a.doctor-simple-brand) { align-items: center; }
+@media (max-width: 700px) {
+  img.dr-tseng-logo { --mark: 44px; border-radius: 9px; }
+  .doctor-brand-credit { font-size: 10px !important; letter-spacing: 0 !important; }
+  header:has(>.brand>img.dr-tseng-logo) { flex-wrap: wrap; gap: 18px; }
+  header:has(>.brand>img.dr-tseng-logo)>nav {
+    max-width: none;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  nav:has(>a.brand>img.dr-tseng-logo, >a.atlas-brand>img.dr-tseng-logo, >a.doctor-simple-brand) {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  :is(a.brand, a.atlas-brand):has(>img.dr-tseng-logo) { flex-shrink: 1; gap: 10px; }
+}
 
-/* User-owned Dr. Tseng identity; no changes to clinical or epidemiology logic. */
-img.dr-tseng-logo{display:block!important;width:72px!important;height:72px!important;min-width:72px!important;max-width:none!important;object-fit:contain!important;border-radius:14px;flex:0 0 72px;box-shadow:0 0 0 1px #dbcdbb55}
-.doctor-brand-credit{display:block;font-size:11px!important;line-height:1.5!important;letter-spacing:.03em!important;font-weight:500!important;color:inherit;opacity:.82;margin-top:2px}
-.doctor-masthead{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;color:inherit;text-decoration:none;margin-bottom:18px;line-height:1.5}
-.doctor-masthead span{display:grid;gap:1px}.doctor-masthead b{font-size:12px;font-weight:500;letter-spacing:.08em}.doctor-masthead strong{font-size:22px;font-weight:700;letter-spacing:.05em}
-.doctor-simple-brand{display:inline-flex!important;align-items:center;gap:12px!important;text-decoration:none!important;flex:0 1 auto!important;max-width:100%;line-height:1.4}
-.doctor-simple-brand>span{display:block!important;min-width:0}.doctor-simple-brand small{display:block;font-size:10px;letter-spacing:.1em}
-a.brand:has(>img.dr-tseng-logo),a.atlas-brand:has(>img.dr-tseng-logo){gap:13px!important;max-width:100%;min-width:0;text-decoration:none}
-nav:has(>a.doctor-simple-brand){align-items:center}
-@media(max-width:700px){img.dr-tseng-logo{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px;border-radius:11px}.doctor-brand-credit{font-size:10px!important;letter-spacing:0!important}.doctor-masthead{margin-bottom:14px}.doctor-masthead strong{font-size:20px}header:has(>.brand>img.dr-tseng-logo){flex-wrap:wrap;gap:18px}header:has(>.brand>img.dr-tseng-logo)>nav{max-width:none;width:100%;justify-content:flex-start;gap:18px}nav:has(>a.brand>img.dr-tseng-logo),nav:has(>a.atlas-brand>img.dr-tseng-logo),nav:has(>a.doctor-simple-brand){flex-wrap:wrap;gap:16px!important}a.brand:has(>img.dr-tseng-logo),a.atlas-brand:has(>img.dr-tseng-logo){flex-shrink:1!important}.doctor-simple-brand{gap:10px!important}}
+/* Reserve one position for the portrait, outside the keyboard/scrollable links. */
+@media screen {
+  img.doctor-mini {
+    --size: 32px;
+    display: block;
+    flex: 0 0 var(--size);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff2dd;
+    box-shadow: 0 0 0 1px #d4b688;
+  }
+  .analysis-nav:not([hidden]), .doctor-rail {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .analysis-nav > .workspace-tabs, .doctor-rail > nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+  .analysis-nav > .workspace-tabs { gap: clamp(16px, 2.2vw, 26px); }
+  .doctor-rail {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid #cbdcd5;
+    background: #f6f9f7;
+  }
+  .doctor-section-nav {
+    background: #fcfdf9;
+    padding-inline: max(24px, (100% - 1360px) / 2);
+  }
+  .doctor-section-nav > nav, .doctor-page-shortcuts > nav {
+    position: static;
+    margin: 0;
+    border: 0;
+    padding: 6px 0;
+    gap: 24px;
+    justify-content: flex-start;
+    align-items: center;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .doctor-rail nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+    flex: none;
+  }
+  .doctor-rail nav a:focus-visible, .analysis-nav .workspace-tabs button:focus-visible {
+    outline-offset: -3px;
+  }
+  .doctor-page-shortcuts { margin-bottom: 20px; }
+  .doctor-signature:not([hidden]) {
+    position: fixed;
+    z-index: 4;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 7px 12px;
+    color: #183f39;
+    background: #f7faf6;
+    border-bottom: 1px solid #cddcd4;
+    font: 13px/1.35 system-ui, sans-serif;
+  }
+  .doctor-signature span { padding-left: 10px; border-left: 1px solid #b8cac0; color: #44655a; }
+  html:has(.doctor-signature) { scroll-padding-top: 56px; }
+  html:has(.doctor-page-shortcuts, .doctor-section-nav) { scroll-padding-top: 72px; }
+  /* Let the sticky rail reserve space once, even when restoring a shared link. */
+  #workspace .analysis-panel > section, .doctor-section-nav + main .workspace,
+  #explore:has(.doctor-page-shortcuts) .address-form { scroll-margin-top: 0; }
+  #taiwanEpi:target { scroll-margin-top: 240px; }
+  .doctor-rail > nav a[aria-current="location"] {
+    color: #14574c;
+    box-shadow: inset 0 -2px #257966;
+  }
+  .epi-focused .doctor-signature { display: none; }
+  .epi-focused .epi-explorer-bar .epi-status-dot {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    background: #fff2dd url('dr-tseng-avatar.png?v=20261214-tabs') center/contain no-repeat;
+    border-radius: 50%;
+  }
+}
+@media screen and (min-width: 701px) {
+  html:has(#analysisNav) { scroll-padding-top: 80px; }
+}
+@media screen and (min-width: 851px) {
+  #explore:has(.doctor-page-shortcuts) .map-panel { top: 72px; }
+  body:has(.doctor-signature) #explore .map-panel { top: 60px; }
+}
+@media screen and (min-width: 1250px) {
+  body:not(.epi-focused) .epi-map-card { top: 54px; }
+}
+@media screen and (max-width: 760px) {
+  img.doctor-mini { --size: 28px; }
+  .analysis-nav:not([hidden]), .doctor-rail { gap: 12px; }
+  .doctor-section-nav { padding-inline: 16px; }
+  .doctor-rail > nav { gap: 18px; }
+  .doctor-signature:not([hidden]) { font-size: 12px; gap: 8px; }
+}
+@media print {
+  .doctor-mini, .doctor-signature, .doctor-rail { display: none !important; }
+}
