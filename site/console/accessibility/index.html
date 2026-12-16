@@ -22,7 +22,7 @@
     <label>院所類型<select id="type"><option value="all">全部照護院所</option><option value="hospital">醫院／院區</option><option value="clinic">診所／基層門診</option><option value="health_center">方案衛生所</option></select></label>
     <label>人口與健康背景<select id="factor"><option value="olderPct">2025 高齡人口比例</option><option value="carePer10k">照護院所密度</option><option value="visitPatients">2024 糖尿病就醫人數</option><option value="deathAsmr">2025 糖尿病標準化死亡率</option><option value="none">只看院所位置</option></select></label>
     <label>找院所<input id="search" type="search" placeholder="院所名稱、地址或機構代碼" autocomplete="off"></label>
-  </section>
+  </section><a id="gapEntry" data-gap-release="20261216" data-source="explore" data-scope="taichung" href="../care-gap/?scope=taichung" style="display:inline-flex;align-items:center;min-height:44px;color:#14594f;font-size:15px;font-weight:650;text-underline-offset:4px">糖尿病照護資源缺口地圖 →</a>
   <div class="workspace">
     <section class="map-panel" aria-label="院所位置與查詢點">
       <div class="map-heading"><div><h2 id="mapTitle">台中照護院所</h2><p id="mapCount"></p></div><div class="map-actions"><button id="cityView">主要市區</button><button id="allView">全市範圍</button></div></div>
@@ -64,4 +64,4 @@
   <footer><a href="../taichung/">回台中29區健康圖譜</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a><span>選點在瀏覽器內計算；按分享才將選點加入分享網址。</span></footer>
   <noscript>此地圖需要JavaScript。可下載<a href="facilities.geojson">已定位院所資料</a>或前往<a href="../endocrinology/">原照護院所名單</a>。</noscript>
 </main>
-<div class="doctor-signature" aria-hidden="true" hidden><img class="doctor-mini" src="../branding/dr-tseng-avatar.png?v=20261214-tabs" width="32" height="32" alt="Dr.曾" decoding="async"><b>曾士婷醫師</b><span>台中照護院所地圖</span></div></body></html>
+<div class="doctor-signature" aria-hidden="true" hidden><img class="doctor-mini" src="../branding/dr-tseng-avatar.png?v=20261214-tabs" width="32" height="32" alt="Dr.曾" decoding="async"><b>曾士婷醫師</b><span>台中照護院所地圖</span></div><script src="../care-gap/entry.js?v=20261216" defer></script></body></html>

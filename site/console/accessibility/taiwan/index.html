@@ -23,7 +23,7 @@
   <label>院所類型<select id="type"><option value="all">全部方案院所</option><option value="hospital">醫院／院區</option><option value="clinic">診所／基層門診</option><option value="health_center">方案衛生所</option></select></label>
   <label>縣市背景圖層<select id="factor"><option value="olderPct">2025 高齡人口比例</option><option value="carePer10k">照護院所密度</option><option value="visitPatients">2024 糖尿病就醫人數</option><option value="deathAsmr">2025 糖尿病標準化死亡率</option><option value="none">只看院所位置</option></select></label>
   <label>院所名稱／代碼<input id="search" type="search" placeholder="院所名稱或機構代碼" autocomplete="off"></label>
- </section>
+ </section><a id="gapEntry" data-gap-release="20261216" data-source="explore" data-scope="taiwan" href="../../care-gap/?scope=taiwan" style="display:inline-flex;align-items:center;min-height:44px;color:#14594f;font-size:15px;font-weight:650;text-underline-offset:4px">糖尿病照護資源缺口地圖 →</a>
  <div class="filter-status"><p id="filterSummary" role="status"></p><button id="clearFilters" type="button" class="quiet">重設院所篩選</button></div>
  <div class="workspace">
   <aside class="distance-panel" aria-labelledby="distanceTitle">
@@ -64,4 +64,4 @@
  </div><details><summary>地址輸入與定位的隱私</summary><p>完整地址只在瀏覽器記憶體中與政府公開門牌索引比對，不送往地理編碼服務，不寫入網址、查詢紀錄或瀏覽器儲存。主機仍可看見所下載的鄉鎮市區檔案，國土測繪中心底圖服務也可看見檢視的圖磚範圍。</p><p>「使用目前位置」只在你按下並同意瀏覽器權限後取得一次定位；位置精度由裝置回報，可能有誤差。本站不保存選點，只有明確按「分享」才複製含座標的連結；收到連結的人可看到該位置。</p></details><details><summary>門牌與行政區界的處理方式</summary><p>門牌採各地方政府公開檔，版本與授權逐縣市標示；依政府資料開放授權條款第1版整理。完整門牌相符才使用，多個相符點由你選擇。座標系統的直接宣告與依官方規格判讀分開記錄，轉換不代表已現勘。</p><p>區界採內政部國土測繪中心官方經緯度幾何，為參考顯示及合理性核對，非精密測量。門牌整編、來源異動或邊界誤差均可能影響查詢。</p><a href="addresses/manifest.json">地址版本與處理紀錄</a> · <a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款</a></details></section>
  <footer><a href="../../taiwan/">全國健康圖譜</a><a href="../">台中29區距離地圖</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記Hub</a></footer>
  <noscript>本頁互動需要JavaScript，可下載<a href="facilities.geojson">全部已定位院所 GeoJSON</a>。</noscript>
-</main></body></html>
+</main><script src="../../care-gap/entry.js?v=20261216" defer></script></body></html>

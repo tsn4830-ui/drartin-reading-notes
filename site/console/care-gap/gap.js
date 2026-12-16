@@ -1,0 +1,462 @@
+/* Public area statistics only. Map state has no personal address, search or GPS. */
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), many=sel=>Array.from(document.querySelectorAll(sel));
+const html=x=>String(x??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const valid=n=>Number.isFinite(n)&&n>=0, fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d}):'未列';
+const signed=n=>Number.isFinite(n)?(Math.abs(n)<0.05?'約 0':(n>0?'+':'−')+fmt(Math.abs(n),1))+'%':'未列';
+const tone=n=>!Number.isFinite(n)||!n?'':n<0?'less':'more';
+const pressed=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
+const groups=(data,key)=>many('[data-'+data+']').forEach(b=>pressed(b,b.dataset[data]===key));
+const types={hospital:'醫院',clinic:'診所／基層門診',health_center:'方案衛生所'};
+const defaults={taiwan:['臺中市','臺北市'],taichung:['西屯區','北屯區']};
+const params=new URLSearchParams(location.search);
+const from=(k,set,fallback)=>set.includes(params.get(k))?params.get(k):fallback;
+const state={scope:from('scope',Object.keys(defaults),'taichung'),mode:from('mode',['pop','visit'],'visit'),
+  a:params.get('a'),b:params.get('b'),base:from('base',['street','photo','plain'],'plain'),pair:params.get('view')==='pair',
+  target:from('target',['a','b'],'a'),forest:params.get('forest')==='1',
+  opacity:params.has('opacity')&&/^(100|[1-9]?[05])$/.test(params.get('opacity'))?Number(params.get('opacity')):90,
+  visible:new Set(params.has('types')?Object.keys(types).filter(t=>params.get('types').split(',').includes(t)):[]),
+  crude:params.get('careRate')==='crude',below:params.get('below')==='1',order:from('order',['ratio','older','demand','located'],'ratio')};
+if(state.pair&&!params.has('types'))state.visible=new Set(Object.keys(types));
+const cache=new Map(),pairs={},country=()=>state.scope==='taiwan',level=()=>country()?'縣市':'行政區';
+const unit=()=>state.mode==='visit'?'每千名糖尿病就醫者':'每萬名居民';
+const val=r=>state.mode==='visit'?r.visitPatients:r.population2025;
+const rate=(n,d)=>valid(n)&&valid(d)&&d>0?n/d*(state.mode==='visit'?1000:10000):null;
+const total=(rows,key)=>rows.every(r=>valid(r[key]))?rows.reduce((sum,r)=>sum+r[key],0):null;
+const distanceLink=()=>country()?'../accessibility/taiwan/':'../accessibility/';
+const query=(url,obj)=>url+'?'+new URLSearchParams(obj);
+const coord=f=>f.lat+','+f.lon;
+const selected=()=>[byName.get(state.a),byName.get(state.b)];
+const mortality=r=>r.deathStatus==='suppressed'?'隱匿':r.deathStatus==='reported'?fmt(state.crude?r.deathCrude:r.deathAsmr,2):'未列';
+const unlocated=r=>r.careInstitutions-r.locatedCount;
+let rows,byName,features,facilities,selectedSites,base,available,version=0,timer,limit=8;
+let map,polygons,markers,tiles,forest,labels,paths,resizeObserver,focusedPoint;
+function toast(message){
+  $('toast').textContent=message;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500);
+}
+function sync(){
+  const url=new URL(location.href);
+  url.search=new URLSearchParams({scope:state.scope,a:state.a,b:state.b,mode:state.mode,view:state.pair?'pair':'all',base:state.base,
+    types:[...state.visible].join(','),opacity:state.opacity,forest:state.forest?1:0,target:state.target,
+    careRate:state.crude?'crude':'asmr',below:state.below?1:0,order:state.order});
+  url.hash='';history.replaceState(null,'',url);
+  const compare={a:state.a,b:state.b,careRate:state.crude?'crude':'asmr'};
+  const path='../'+state.scope+'/';
+  $('return').href=query(path,compare)+'#diabetesCare';
+  $('return').textContent=(country()?'雙縣市':'雙區')+'健康比較 ↗';
+  $('green').href=query(path,compare)+'#parks';
+  $('nearby').href=query(distanceLink(),country()?{county:state.a,compareA:state.a,compareB:state.b,compareRate:compare.careRate}:{district:state.a})+'#explore';
+  $('nearby').textContent='A 區附近院所 ↗';
+  $('network').href=query('../endocrinology/',{scope:state.scope,care:'nhi'});
+  $('definitions').href=path+'care-outcomes.json';
+  return url.href;
+}
+async function get(path){
+  const response=await fetch(path);
+  if(!response.ok)throw Error('讀取資料失敗');
+  return response.json();
+}
+async function load(scope){
+  const v=++version;state.scope=scope;
+  if(map){map.closePopup();paths=null;}
+  groups('scope',scope);$('share').disabled=$('print').disabled=true;
+  $('loading').textContent='正在載入'+(country()?'全國':'台中')+'的行政區與方案名單…';
+  $('loading').hidden=false;$('workspace').hidden=true;
+  $('example').textContent='';
+  try{
+    if(!cache.has(scope)){
+      const path=distanceLink(),kind=country()?'counties':'districts';
+      const [data,geometry]=await Promise.all([get(path+'data.json'),get(path+kind+'.geojson')]);
+      const field=kind==='counties'?'county':'district';
+      const list=geometry.features.map(f=>{
+        const name=f.properties[field],r=data[kind][name];
+        if(!r||!valid(r.careInstitutions)||!valid(r.locatedCount))throw Error('行政區欄位缺漏');
+        return {...r,name};
+      });
+      const fs=data.facilities.map(f=>({...f,region:f[field]}));
+      if(list.length!==(kind==='counties'?22:29)||new Set(list.map(r=>r.name)).size!==list.length||
+        new Set(fs.map(f=>f.code)).size!==fs.length||fs.some(f=>!(f.type in types)||f.located&&(!valid(f.lat)||!valid(f.lon)))||
+        total(list,'careInstitutions')!==fs.length||list.some(r=>{
+          const sites=fs.filter(f=>f.region===r.name);
+          return sites.length!==r.careInstitutions||sites.filter(f=>f.located).length!==r.locatedCount;
+        }))throw Error('方案家數與點位未通過核對');
+      cache.set(scope,{list,features:geometry,fs});
+    }
+    if(v!==version)return;
+    const data=cache.get(scope);rows=data.list;features=data.features;facilities=data.fs;
+    byName=new Map(rows.map(r=>[r.name,r]));
+    for(const [i,slot] of ['a','b'].entries()){
+      if(!byName.has(state[slot]))state[slot]=defaults[scope][i];
+      $(slot).replaceChildren(...rows.map(r=>new Option(r.name,r.name)));
+    }
+    if(state.a===state.b)state.b=defaults[scope].find(k=>k!==state.a);
+    $('loading').hidden=true;$('workspace').hidden=false;
+    $('below').checked=state.below;$('order').value=state.order;
+    if(!map)initMap();
+    map.invalidateSize({pan:false});
+    compute();render(true);
+    $('share').disabled=$('print').disabled=false;
+  }catch(err){
+    if(v!==version)return;
+    console.error(err);
+    $('workspace').hidden=true;$('loading').hidden=false;
+    $('loading').innerHTML='地圖資料無法完整載入，暫停顯示比較結果。 <button id="retry">重新載入</button> <a href="../'+scope+'/#diabetesCare">回照護比較</a>';
+    $('retry').onclick=()=>load(scope);
+  }
+}
+function compute(){
+  const denom=state.mode==='visit'?'visitPatients':'population2025';
+  const eligible=rows.filter(r=>valid(val(r))&&val(r)>0);
+  const n=total(eligible,'careInstitutions'),d=total(eligible,denom);
+  base=rate(n,d);
+  for(const r of rows){
+    r.ratio=rate(r.careInstitutions,val(r));
+    r.delta=valid(r.ratio)&&base>0?(r.ratio/base-1)*100:null;
+  }
+  available=rows.filter(r=>valid(r.ratio));
+  $('period').textContent='2026-11-29 健保方案名冊 × '+(state.mode==='visit'?'2024 年糖尿病就醫人數':'2025 年底戶籍人口');
+  $('baseLabel').textContent=(country()?'22 縣市':'台中 29 區')+'基準';
+  $('baseValue').textContent=fmt(base,3);$('baseNote').textContent=state.mode==='visit'?'／千名就醫者':'／萬名居民';
+  $('lowCount').textContent=rows.filter(r=>r.delta<0).length;
+  $('lowLabel').textContent='/ '+available.length+' '+(country()?'縣市':'區');
+  $('example').textContent='本頁基準取 '+eligible.length+' 個'+level()+'合計，'+fmt(n)+' 家方案院所對應 '+fmt(d)+' 名'+(state.mode==='visit'?'糖尿病就醫者':'居民')+'，換算'+unit()+'有 '+fmt(base,3)+' 家。';
+  $('rankHeading').textContent=country()?'全國 22 縣市':'台中 29 行政區';
+  $('rankDesc').textContent=unit()+'的方案院所數 · 較基準低的區域可優先查核。';
+  groups('mode',state.mode);
+}
+function compare(){
+  const two=selected();
+  for(const slot of ['a','b'])$(slot).value=state[slot];
+  const desc=n=>!Number.isFinite(n)?'無法比較':n===0?'等於基準':Math.abs(n)<0.05?'接近基準':(n<0?'低於':'高於')+'基準 '+fmt(Math.abs(n),1)+'%';
+  $('result').innerHTML=`<div class="value-unit">${unit()}的院所數（家）</div><div class="result-values">${two.map(r=>`<div aria-label="${r.name}"><b>${fmt(r.ratio,3)}</b><small class="${tone(r.delta)}">${desc(r.delta)}</small></div>`).join('')}</div>`;
+  const indicators=[
+    ['方案院所（家）',r=>fmt(r.careInstitutions)],
+    ['醫院／診所／衛生所',r=>[r.careHospitals,r.careClinics,r.careHealthCenters].map(v=>fmt(v)).join(' / ')],
+    ['已定位／待定位',r=>fmt(r.locatedCount)+' / '+fmt(unlocated(r))],
+    ['2024 就醫人數',r=>fmt(r.visitPatients)],
+    ['2025 年底人口',r=>fmt(r.population2025)],
+    ['每萬人口院所',r=>fmt(r.carePer10k,2)],
+    ['65 歲以上占比',r=>valid(r.olderPct)?fmt(r.olderPct,1)+'%':'未列'],
+    ['2025 '+(state.crude?'粗':'標準化')+'死亡率',mortality]];
+  $('comparison').innerHTML=`<table><thead><tr><th>指標</th>${two.map(r=>`<th scope="col">${r.name}</th>`).join('')}</tr></thead><tbody>${indicators.map(([name,get])=>`<tr><th scope="row">${name}</th>${two.map(r=>`<td>${get(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('comparisonNote').textContent='糖尿病死亡率為全體人口每十萬人'+(state.crude?'粗率':'（WHO 2000 標準化）')+'，僅供對照。人口及高齡占比採 2025 年底。';
+  const n=selectedSites.filter(f=>f.located),u=new Set(n.map(coord)).size;
+  $('mapCaption').textContent=`資料按院所所在地、就醫者戶籍地分列。兩地共 ${selectedSites.length} 家，${n.length} 家已定位（${u} 個不同位置），${selectedSites.length-n.length} 家待核。${country()?'全國含離島，可用選單放大至兩地。':''}`;
+  $('dirNote').textContent=`${state.a}與${state.b} · 健保方案名單共 ${selectedSites.length} 家，含待定位機構。名單獨立於地圖勾選。`;
+  $('dirArea').options[1].text='A '+state.a;$('dirArea').options[2].text='B '+state.b;
+}
+function getRows(){
+  const order={ratio:(r,s)=>(r.ratio??Infinity)-(s.ratio??Infinity),demand:(r,s)=>(s.visitPatients??-1)-(r.visitPatients??-1),older:(r,s)=>(s.olderPct??-1)-(r.olderPct??-1),located:(r,s)=>unlocated(s)-unlocated(r)};
+  return rows.filter(r=>!state.below||r.delta<0).sort(order[state.order]);
+}
+function rank(){
+  const list=getRows();
+  $('showing').textContent=`顯示 ${list.length} ／ ${rows.length}`;
+  $('rankHead').innerHTML='<tr>'+[level(),state.mode==='visit'?'家／千名就醫者':'家／萬名居民','相對差異','方案院所','待定位','2024 就醫人數','2025 高齡占比','加入比較'].map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr>';
+  $('rankRows').innerHTML=list.map(r=>`<tr><th scope="row">${r.name}</th><td><b>${fmt(r.ratio,3)}</b></td><td class="${tone(r.delta)}"><span aria-hidden="true" class="diffbar"><i style="${r.delta<0?'right':'left'}:50%;width:${Math.min(50,Math.abs(r.delta??0))}%"></i></span><span class="delta">${signed(r.delta)}</span></td><td>${r.careInstitutions}</td><td>${unlocated(r)}</td><td>${fmt(r.visitPatients)}</td><td>${valid(r.olderPct)?fmt(r.olderPct,1)+'%':'未列'}</td><td>${['a','b'].map(slot=>`<button data-assign="${slot}" data-name="${r.name}" aria-label="將${r.name}設為${slot.toUpperCase()}" aria-pressed="${state[slot]===r.name}">${slot.toUpperCase()}</button>`).join('')}</td></tr>`).join('');
+}
+function network(f){
+  const links=(f.localNetworks||[]).filter(x=>typeof x.url==='string'&&/^https:\/\//.test(x.url));
+  return links.map(x=>`<a target="_blank" rel="noopener noreferrer" href="${html(x.url)}">地方共照網${x.year?' '+html(x.year):''} ↗</a>`).join(' ');
+}
+function directory(reset=true){
+  if(reset)limit=8;
+  const q=$('query').value.trim().replaceAll('台','臺').toLowerCase(),slot=$('dirArea').value;
+  const found=selectedSites.filter(f=>(slot==='all'||f.region===state[slot])&&f.name.replaceAll('台','臺').toLowerCase().includes(q));
+  $('hits').textContent=found.length?'符合 '+found.length+' 家':'無符合的院所';
+  $('dirList').innerHTML=found.slice(0,limit).map(f=>{
+    const s=f.region===state.a?'a':'b';
+    return `<li><div><span class="badge ${s}">${s.toUpperCase()}</span> ${f.region}</div><div><b>${html(f.name)}</b><small>${types[f.type]} · ${html(f.address)} · ${html(f.code)}</small></div><div class="dir-action">${network(f)}${f.located?`<button class="outline" data-site="${html(f.code)}">地圖定位</button>`:'待定位'}</div></li>`;
+  }).join('');
+  $('more').hidden=found.length<=limit;
+}
+
+const palette=[[184,88,44],[232,164,112],[247,238,215],[132,188,170],[20,114,102]];
+function color(delta){
+  if(!Number.isFinite(delta))return '#a9b1b1';
+  const index=Math.max(0,Math.min(4,delta/12.5+2)),i=Math.min(3,Math.floor(index));
+  return 'rgb('+palette[i].map((c,k)=>Math.round(c+(palette[i+1][k]-c)*(index-i))).join(',')+')';
+}
+function initMap(){
+  map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25,zoomDelta:0.75,minZoom:5,maxZoom:19,attributionControl:true,zoomAnimation:false,fadeAnimation:false}).setView([23.8,120.7],7);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  map.attributionControl.addAttribution('<a rel="noopener" href="https://maps.nlsc.gov.tw/S09SOA/homePage.action" target="_blank">內政部國土測繪中心</a>');
+  markers=L.layerGroup().addTo(map);labels=L.layerGroup().addTo(map);
+  map.on('moveend',()=>{if(paths)drawLabels()});
+  map.on('zoomend',()=>{if(paths){drawSites();drawLabels()}});
+  if('ResizeObserver' in window){
+    resizeObserver=new ResizeObserver(()=>{
+      if($('workspace').hidden)return;
+      const size=map.getSize();
+      if(size.x===$('map').clientWidth&&size.y===$('map').clientHeight)return;
+      map.invalidateSize({pan:false});
+      if(!focusedPoint&&paths)fit();
+    });
+    resizeObserver.observe($('map'));
+  }
+}
+function setTiles(){
+  const id={plain:null,photo:'PHOTO2',street:'EMAP'}[state.base];
+  $('mapWarning').hidden=true;
+  function tile(current,source,z){
+    if(current&&current.name===source)return current;
+    if(current)current.remove();
+    if(!source)return null;
+    const layer=L.tileLayer('https://wmts.nlsc.gov.tw/wmts/'+source+'/default/GoogleMapsCompatible/{z}/{y}/{x}',{
+      zIndex:z,maxZoom:19,maxNativeZoom:source==='LUIMAP02'?16:19,opacity:z===2 ? .55 : 1,
+      bounds:[[20,116],[27,124]],noWrap:true,updateWhenIdle:true,keepBuffer:1,referrerPolicy:'no-referrer'});
+    layer.name=source;
+    layer.on('tileerror',()=>{
+      if(!map.hasLayer(layer))return;
+      $('mapWarning').textContent='部分外部圖磚無法載入，可切回簡圖並關閉森林。區域數據與院所仍可查閱。';
+      $('mapWarning').hidden=false;
+    });
+    return layer.addTo(map);
+  }
+  tiles=tile(tiles,id,1);forest=tile(forest,state.forest?'LUIMAP02':null,2);
+  groups('base',state.base);$('forest').checked=state.forest;
+}
+function featureName(f){return f.properties[country()?'county':'district']}
+function style(f){
+  const name=featureName(f),r=byName.get(name),active=name===state.a||name===state.b;
+  return {color:active?(name===state.a?'#a4481f':'#156185'):(state.base==='plain'?'#fff':'#607875'),weight:active?3:1.1,
+    opacity:active?1:.8,fillColor:color(r.delta),fillOpacity:state.opacity/100*(state.pair&&!active ? .23 : 1),smoothFactor:.55};
+}
+function refreshStyle(){
+  $('opacity').value=state.opacity;$('opacityText').textContent=state.opacity+'%';
+  polygons.setStyle(style);
+  for(const name of [state.a,state.b])paths.get(name)?.bringToFront();
+}
+let frames,centers,occupied=[];
+function drawRegions(){
+  frames=new Map();centers=new Map();
+  if(polygons)polygons.remove();
+  map.closePopup();markers.clearLayers();labels.clearLayers();paths=new Map();
+  polygons=L.geoJSON(features,{style,onEachFeature:(f,l)=>{
+    const name=featureName(f),r=byName.get(name);
+    paths.set(name,l);
+    // Fit the main islands without clipping geometry or changing area statistics.
+    const rings=f.geometry.type==='Polygon'?[f.geometry.coordinates[0]]:f.geometry.coordinates.map(p=>p[0]);
+    const frame=L.latLngBounds([]);
+    let max=-1,anchor;
+    for(const ring of rings){
+      const box=L.latLngBounds([]);
+      for(const [lon,lat] of ring)if(lat>=21.6&&lat<=26.6&&lon>=118&&lon<=122.4)box.extend([lat,lon]);
+      if(!box.isValid())continue;
+      frame.extend(box);
+      const area=(box.getEast()-box.getWest())*(box.getNorth()-box.getSouth());
+      if(area>max){max=area;anchor=box.getCenter()}
+    }
+    frames.set(name,frame.isValid()?frame:l.getBounds());
+    centers.set(name,anchor||l.getBounds().getCenter());
+    // Hover information stays separate from touch selection and the persistent A/B labels.
+    l.on('mouseover',e=>{
+      if(e.originalEvent?.pointerType==='touch')return;
+      l.bindTooltip(`<b>${name}</b><br>${fmt(r.ratio,3)} 家 · ${signed(r.delta)}<br>點選設為 ${state.target.toUpperCase()}`,{className:'hover-tip',sticky:true}).openTooltip(e.latlng);
+    });
+    l.on('mouseout',()=>l.unbindTooltip());
+    l.on('click',()=>{l.unbindTooltip();assign(state.target,name,true)});
+  }}).addTo(map);
+  refreshStyle();
+}
+function drawLabels(){
+  labels.clearLayers();
+  if(!paths||!polygons||!map.hasLayer(polygons)||map.getZoom()==null||focusedPoint)return;
+  const points=selected().map(r=>country()?centers.get(r.name):paths.get(r.name).getCenter());
+  const size=map.getSize(),used=[],dots=occupied.map(pt=>map.latLngToContainerPoint(pt));
+  const pos=points.map(p=>map.latLngToContainerPoint(p));
+  points.forEach((ll,i)=>{
+    const k=i?'b':'a',sgn=pos[i].x<pos[1-i].x?-1:1;
+    const p=pos[i];
+    if(p.x<0||p.y<0||p.x>size.x||p.y>size.y)return;
+    const offsets=[[0,-31],[0,31],[55*sgn,0],[55*sgn,-38],[55*sgn,38],[0,-69],[0,69],[-55*sgn,-38],[-55*sgn,38],[96*sgn,0],[0,-104],[0,104]];
+    const chosen=offsets.find(([dx,dy])=>{
+      const x=p.x+dx,y=p.y+dy;
+      return x>45&&x<size.x-45&&y>70&&y<size.y-30&&(y<size.y-110||x>270)&&
+        used.every(t=>Math.abs(t.x-x)>96||Math.abs(t.y-y)>38)&&
+        dots.every(t=>Math.abs(t.x-x)>61||Math.abs(t.y-y)>35);
+    });
+    if(!chosen)return;
+    const goal=p.add(chosen);
+    used.push(goal);
+    L.polyline([ll,map.containerPointToLatLng(goal)],{color:i?'#156185':'#a4481f',weight:1.5,interactive:false}).addTo(labels);
+    const label=L.tooltip({className:'place-label '+k,permanent:true,direction:'center',opacity:1,offset:chosen})
+        .setContent(k.toUpperCase()+' '+state[k]).setLatLng(ll);
+    label.addTo(labels);
+  });
+}
+function fit(){
+  focusedPoint=null;
+  const bounds=L.latLngBounds([]);
+  for(const r of state.pair?selected():rows)bounds.extend(frames.get(r.name));
+  map.fitBounds(bounds,{paddingTopLeft:[20,76],paddingBottomRight:[22,country()&&!state.pair?40:86],maxZoom:15,animate:false});
+  drawSites();drawLabels();
+}
+function showMembers(list,point){
+  const body=list.map(f=>`<p><strong>${html(f.name)}</strong><br>${html(f.region)} · ${types[f.type]}<br>${html(f.address)}<br>健保方案 · ${html(f.code)} ${network(f)}</p>`).join('');
+  map.closePopup();
+  focusedPoint=point;
+  labels.clearLayers();
+  const popup=L.popup({minWidth:170,maxWidth:Math.max(175,Math.min(270,map.getSize().x-92)),autoPanPaddingTopLeft:[25,72],autoPanPaddingBottomRight:[20,96]})
+    .setLatLng(point).setContent((list.length>1?'<b>'+(list.every(f=>coord(f)===coord(list[0]))?'同一參考座標':'鄰近位置')+' · '+list.length+' 家</b>':'')+body);
+  popup.on('remove',()=>{focusedPoint=null;drawLabels()});popup.openOn(map);
+}
+function drawSites(){
+  occupied=[];
+  markers.clearLayers();
+  const shown=selectedSites.filter(f=>f.located&&state.visible.has(f.type));
+  const summary=new Set(shown.map(coord)).size;
+  $('pointNote').textContent=`地圖顯示 ${shown.length} 家，對應 ${summary} 個位置。勾選不影響比較數字。`;
+  for(const box of many('[data-type]')){
+    box.checked=state.visible.has(box.dataset.type);
+    box.nextElementSibling.nextElementSibling.textContent=selectedSites.filter(f=>f.type===box.dataset.type&&f.located).length;
+  }
+  if(!state.visible.size)$('pointNote').textContent='勾選類型顯示已定位點位，或按「看兩地」一次查看。';
+  if(!shown.length||map.getZoom()==null)return;
+  const buckets=new Map();
+  for(const f of shown){
+    const p=map.project([f.lat,f.lon]);
+    const key=map.getZoom()>=16?coord(f):Math.floor(p.x/32)+'/'+Math.floor(p.y/32);
+    if(!buckets.has(key))buckets.set(key,[]);
+    buckets.get(key).push(f);
+  }
+  const clusters=[];
+  for(const list of buckets.values()){
+    let bounds=L.latLngBounds(list.map(f=>[f.lat,f.lon]));
+    // Join adjacent cells that would still obscure one another.
+    for(let k=0;k<clusters.length;){
+      const old=clusters[k];
+      const dist=map.project(old.bounds.getCenter()).distanceTo(map.project(bounds.getCenter()));
+      if(dist<36){
+        list.push(...old.list);bounds.extend(old.bounds);clusters.splice(k,1);k=0;
+      }else k++;
+    }
+    clusters.push({list,bounds});
+  }
+  for(const {list,bounds} of clusters){
+    const first=list[0],multi=list.length>1;
+    const singleXY=list.every(f=>coord(f)===coord(first));
+    occupied.push(bounds.getCenter());
+    const label=multi?(singleXY?'同位置 ':'附近 ')+list.length+' 家':first.name;
+    const size=multi?32:20;
+    const icon=L.divIcon({className:multi?'pin group':'pin',iconSize:[size,size],html:multi?String(list.length):'<i class="'+first.type+'"></i>'});
+    const m=L.marker(bounds.getCenter(),{icon,title:label,alt:label,riseOnHover:true});
+    m.on('click',()=>{
+      if(singleXY||map.getZoom()>=18)showMembers(list,m.getLatLng());
+      else map.fitBounds(bounds,{maxZoom:18,paddingTopLeft:[48,87],paddingBottomRight:[48,104],animate:false});
+    });
+    m.addTo(markers);
+    const el=m.getElement();el.setAttribute('aria-label',label);
+  }
+}
+function setView(pair,focus=false){
+  state.pair=pair;pressed($('all'),!pair);pressed($('pair'),pair);
+  if(!pair)state.visible.clear();
+  if(pair&&focus&&!state.visible.size)state.visible=new Set(Object.keys(types));
+  map.closePopup();refreshStyle();fit();sync();
+}
+function render(refit){
+  selectedSites=facilities.filter(f=>f.region===state.a||f.region===state.b);
+  pairs[state.scope]=[state.a,state.b];
+  compare();rank();directory();
+  groups('target',state.target);
+  pressed($('all'),!state.pair);pressed($('pair'),state.pair);
+  drawRegions();
+  if(refit||map.getZoom()==null)fit();else{drawSites();drawLabels()}
+  setTiles();sync();
+}
+function assign(slot,name,fromMap=false){
+  if(!byName.has(name))return;
+  const other=slot==='a'?'b':'a';
+  if(name===state[other])state[other]=state[slot];
+  state[slot]=name;
+  if(fromMap)state.target=other;
+  $('query').value='';$('dirArea').value='all';
+  render(state.pair);
+}
+function showOnMap(code){
+  const f=selectedSites.find(f=>f.code===code);
+  if(!f?.located)return;
+  const same=selectedSites.filter(s=>s.located&&coord(s)===coord(f));
+  for(const s of same)state.visible.add(s.type);
+  map.closePopup();state.pair=true;pressed($('all'),false);pressed($('pair'),true);
+  refreshStyle();map.setView([f.lat,f.lon],17,{animate:false});drawSites();
+  $('map').scrollIntoView({block:'center'});showMembers(same,[f.lat,f.lon]);sync();
+}
+
+function exportTable(){
+  const label=unit()+'對應院所數（家）',crude=state.crude?'粗':'WHO 2000 標準化';
+  const header=['比較範圍',level(),'選取組別',label,'同範圍基準（家）','相對差異（%）','低於基準','健保方案院所（2026-11-29）','醫院','診所與基層門診','方案衛生所','已定位','待定位','2024 戶籍糖尿病就醫人數','2025 年底戶籍人口','每萬人口院所','2025 年底高齡人口占比（%）','2025 糖尿病'+crude+'死亡率（每十萬人口）','死亡率狀態','解讀與限制','來源'];
+  const precise=x=>Number.isFinite(x)?x.toFixed(6):'';
+  const body=getRows().map(r=>[country()?'22 縣市（就醫排除戶籍不詳）':'台中 29 區',r.name,r.name===state.a?'A':r.name===state.b?'B':'',precise(r.ratio),precise(base),precise(r.delta),Number.isFinite(r.delta)?r.delta<0?'是':'否':'未列',r.careInstitutions,r.careHospitals,r.careClinics,r.careHealthCenters,r.locatedCount,unlocated(r),r.visitPatients,r.population2025,precise(r.carePer10k),precise(r.olderPct),r.deathStatus==='reported'?precise(state.crude?r.deathCrude:r.deathAsmr):'',r.deathStatus==='suppressed'?'隱匿':r.deathStatus==='reported'?'已公布':'未列','跨年比較，院所所在地與就醫者戶籍可能不同。低於基準只供查核，不代表實際不足或品質。',$('definitions').href]);
+  const lines=[header,...body].map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',lines],{type:'text/csv;charset=utf-8'}));
+  link.download='糖尿病照護資源_'+(country()?'全國':'台中')+'_'+unit()+(state.below?'_低於基準':'')+'.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+for(const button of many('[data-scope]'))button.onclick=()=>{
+  const scope=button.dataset.scope;if(scope===state.scope)return;
+  if(!state.pair)state.visible.clear();
+  [state.a,state.b]=pairs[scope]||defaults[scope];$('query').value='';$('dirArea').value='all';
+  load(scope);
+};
+for(const button of many('[data-mode]'))button.onclick=()=>{
+  state.mode=button.dataset.mode;compute();render(false);
+};
+for(const slot of ['a','b'])$(slot).onchange=()=>assign(slot,$(slot).value);
+$('swap').onclick=()=>assign('a',state.b);
+for(const button of many('[data-target]'))button.onclick=()=>{
+  state.target=button.dataset.target;groups('target',state.target);sync();
+};
+for(const button of many('[data-base]'))button.onclick=()=>{
+  state.base=button.dataset.base;state.opacity=state.base==='plain'?90:state.base==='photo'?25:45;
+  setTiles();refreshStyle();sync();
+};
+$('forest').onchange=()=>{
+  state.forest=$('forest').checked;
+  if(state.forest&&state.opacity>45)state.opacity=40;
+  setTiles();refreshStyle();sync();
+};
+$('opacity').oninput=()=>{state.opacity=Number($('opacity').value);refreshStyle();sync()};
+for(const box of many('[data-type]'))box.onchange=()=>{
+  state.visible[box.checked?'add':'delete'](box.dataset.type);map.closePopup();drawSites();drawLabels();sync();
+};
+$('all').onclick=()=>setView(false);$('pair').onclick=()=>setView(true,true);
+$('dirList').onclick=e=>{const link=e.target.closest('[data-site]');if(link)showOnMap(link.dataset.site)};
+$('rankRows').onclick=e=>{
+  const b=e.target.closest('[data-assign]');if(!b)return;
+  assign(b.dataset.assign,b.dataset.name);$('workspace').scrollIntoView({block:'start'});
+  $(b.dataset.assign).focus({preventScroll:true});toast('已將'+b.dataset.name+'設為 '+b.dataset.assign.toUpperCase());
+};
+$('query').oninput=()=>directory();$('dirArea').onchange=()=>directory();
+$('more').onclick=()=>{limit+=15;directory(false)};
+function filterRows(){
+  state.below=$('below').checked;state.order=$('order').value;
+  rank();$('rankRows').closest('.scroll').scrollTop=0;sync();
+}
+$('order').onchange=$('below').onchange=filterRows;
+$('low').onclick=()=>{
+  $('below').checked=true;$('order').value='ratio';filterRows();$('ranking').scrollIntoView({block:'start'});
+};
+$('share').onclick=async()=>{
+  const url=sync();
+  try{await navigator.clipboard.writeText(url);toast('已複製兩地比較連結')}
+  catch{ $('linkText').value=url;$('manual').showModal();$('linkText').select() }
+};
+$('csv').onclick=exportTable;
+$('print').onclick=()=>window.print();
+function paper(){
+  if(!map||$('workspace').hidden)return;
+  map.closePopup();map.invalidateSize({pan:false});fit();
+}
+window.addEventListener('beforeprint',paper);
+window.addEventListener('afterprint',paper);
+const narrow=matchMedia('(max-width:1100px)');
+function adapt(){
+  $('layers').open=!narrow.matches;
+  $('layers').querySelector('summary').tabIndex=narrow.matches?0:-1;
+}
+narrow.addEventListener('change',adapt);adapt();
+load(state.scope);
+})();
