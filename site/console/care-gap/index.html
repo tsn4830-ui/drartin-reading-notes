@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>糖尿病照護資源缺口地圖｜台灣健康圖譜</title>
-<meta name="description" content="在全國 22 縣市與臺中 29 區，比較每千名糖尿病就醫者或每萬居民的方案院所數。查看兩地地圖、名冊、資料限制與匯出。">
+<meta name="description" content="全國 22 縣市及臺中 29 區的照護資源比較。篩選院所密度、死亡率和高齡占比，圈選方案院所，並排查看疾病與環境地圖。">
 <link rel="icon" href="../branding/dr-tseng-avatar.png" type="image/png">
 <link rel="apple-touch-icon" href="../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../accessibility/vendor/leaflet.css">
-<link rel="stylesheet" href="gap.css?v=20261216">
+<link rel="stylesheet" href="gap.css?v=plan-1217a">
 <script defer src="../accessibility/vendor/leaflet.js"></script>
-<script defer src="gap.js?v=20261216"></script>
+<script defer src="downloads.js?v=plan-1217a"></script>
+<script defer src="gap.js?v=plan-1217a"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到比較</a>
@@ -22,24 +23,49 @@
 <main id="main" class="wrap">
  <div class="lead">
   <div><h1>糖尿病照護資源缺口地圖</h1><p id="period">2026 年方案院所 × 2024 年就醫人數 · 依戶籍地比較</p></div>
-  <div class="seg scope" role="group" aria-label="地圖範圍"><button data-scope="taiwan">全國 22 縣市</button><button data-scope="taichung">台中 29 區</button></div>
+  <div class="seg scope" role="group" aria-label="地圖範圍"><button data-scope="taiwan">全國 22 縣市</button><button data-scope="taichung">臺中 29 區</button></div>
  </div>
  <p id="loading" role="status">正在讀取公開院所與地區統計…</p><noscript>請開啟 JavaScript 以操作地圖，或<a href="../accessibility/">前往台中院所資料頁</a>。</noscript>
  <div id="workspace" hidden>
- <div class="bench">
-  <div class="choice"><span class="eyebrow">比較指標</span><div class="seg" role="group" aria-label="院所數的分母"><button data-mode="visit">每千名就醫者</button><button data-mode="pop">每萬名居民</button></div></div>
-  <div class="measure"><span id="baseLabel"></span><div><strong id="baseValue"></strong> 家 <small id="baseNote"></small></div></div>
-  <button id="low" class="measure"><span>低於基準</span><div><strong id="lowCount"></strong> <small id="lowLabel"></small> <span aria-hidden="true">↘</span></div></button>
-  <p class="caution">基準取所選範圍的院所總數與人口或就醫總人數計算。<strong>相對偏低只提示優先查核</strong>，實際量能需再看診次、收案與跨區就醫。</p>
+ <div class="modebar">
+ <div class="lenses" role="group" aria-label="分析模式">
+  <button data-lens="gap"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>資源缺口</button>
+  <button data-lens="reach"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>服務圈</button>
+  <button data-lens="env"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16M5 15l4-5m6 5 4-5"/></svg>健康環境</button>
  </div>
- <section class="work" aria-label="缺口分布與兩地比較">
+ <span id="periodInfo" class="small"></span>
+ <div class="shortcuts"><a href="#comparisonArea">比較兩地</a><a href="#ranking">統計表 ↓</a></div>
+ </div>
+ <div class="bench">
+   <div class="choice"><span class="eyebrow">方案院所密度</span><div class="seg" role="group" aria-label="院所數的分母"><button data-mode="visit">每千名就醫者</button><button data-mode="pop">每萬名居民</button></div></div>
+   <div class="measure"><span id="baseLabel"></span><div><strong id="baseValue"></strong> 家 <small id="baseNote"></small></div></div>
+   <button id="low" class="measure"><span>院所密度低於基準</span><div><strong id="lowCount"></strong> <small id="lowLabel"></small><span class="arrow">↘</span></div></button>
+   <button id="triple" class="measure"><span>三項條件均符合</span><div><strong id="tripleCount"></strong> <small id="tripleUnit"></small><span class="arrow">↘</span></div></button>
+   <div class="caution" id="rules"></div>
+ </div>
+  <section class="work" aria-label="缺口分布與兩地比較">
   <details open id="layers">
    <summary><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 1 8l11 6 11-6zM1 12l11 6 11-6M1 16l11 6 11-6"/></svg>圖層設定</summary>
    <div class="layer-body">
+    <div class="analysis-filter">
+    <div class="section-head"><h3>地區篩選</h3><button class="link" id="reset">清除</button></div>
+    <label class="check"><input type="checkbox" id="below">院所密度低於基準</label>
+    <label class="check"><input type="checkbox" id="higher">糖尿病標準化死亡率較高</label>
+    <label class="check"><input type="checkbox" id="aged">高齡人口占比較高</label>
+    <div id="matches" role="status"></div>
+    <p id="excluded" class="small"></p></div>
+    <fieldset class="atlas-options"><legend>地圖指標</legend>
+    <label class="row-option">死亡率年度<select id="year"><option>2025</option><option>2024</option><option>2023</option></select></label>
+    <label class="row-option">死亡率類型<select id="mort"><option value="asmr">標準化</option><option value="crude">粗率</option></select></label>
+    <label class="check"><input type="checkbox" id="split">雙圖同步比較</label>
+    <p class="small">年度與類型只切換死因圖層。篩選條件固定採 2025 年標準化死亡率。</p>
+    </fieldset>
     <fieldset><legend>底圖</legend><div class="seg" id="bases"><button data-base="plain">簡圖</button><button data-base="street">街道</button><button data-base="photo">航照</button></div>
     <label class="opac" for="opacity">分區顏色 <output id="opacityText"></output></label><input id="opacity" type="range" min="0" max="100" step="5">
-    <label class="check"><input type="checkbox" id="forest"><i class="forest"></i> 森林用地</label></fieldset>
-    <fieldset><legend>兩地院所點位</legend>
+    <label class="check"><input type="checkbox" id="forest"><i class="forest"></i> 森林用地</label>
+    <label for="land" class="row-option">周邊圖層<select id="land"><option value="none">不疊加</option><option value="ROAD">道路路網</option><option value="LUIMAP03">交通用地</option><option value="LUIMAP06">公共用地</option><option value="LUIMAP07">遊憩用地</option><option value="SCHOOL">學校範圍</option></select></label>
+    <p class="small">開啟外部圖層時，國土測繪中心會收到圖磚範圍。圖層只供辨識環境。</p></fieldset>
+    <fieldset id="typegroup"><legend>兩地院所點位</legend>
     <label class="check"><input type="checkbox" data-type="hospital"><i class="hospital"></i>醫院 <span></span></label>
     <label class="check"><input type="checkbox" data-type="clinic"><i class="clinic"></i>診所 <span></span></label>
     <label class="check"><input type="checkbox" data-type="health_center"><i class="health_center"></i>方案衛生所 <span></span></label>
@@ -48,28 +74,53 @@
    </div>
   </details>
   <div class="geo">
-   <div class="map-tools"><div class="seg"><button id="all">全區</button><button id="pair">看兩地</button></div><div class="target">點圖選<div class="seg"><button data-target="a">A</button><button data-target="b">B</button></div></div></div>
-   <div id="map" aria-label="資源相對差異地圖，可使用下拉選單或下方總覽選區"></div>
+   <div class="service-control" id="serviceControls" hidden>
+    <div class="seg" aria-label="圈選方式"><button data-tool="radius">定距圓</button><button data-tool="box">矩形</button><button data-tool="polygon">自由圈選</button></div>
+    <select id="radius" aria-label="直線半徑"><option value="500">500 公尺</option><option value="1000">1 公里</option><option value="3000">3 公里</option><option value="5000">5 公里</option></select>
+    <button id="undo" class="outline">復原</button><button id="finish" class="solid">完成</button><button id="clear" class="ghost">清除</button>
+    <label class="site-choice"><input id="sitePick" list="siteChoices" type="search" placeholder="輸入院所名稱或代碼" aria-label="用院所當圓心" autocomplete="off" maxlength="80"><datalist id="siteChoices"></datalist><button id="goSite" class="solid">以院所為中心</button></label>
+    <p class="small" id="guide" role="status"></p>
+   </div>
+   <div class="map-tools"><div class="seg"><button id="all">全區</button><button id="pair">看兩地</button></div>
+    <button id="fitShape" hidden>回到圈選範圍</button>
+    <div class="target">點圖選<div class="seg"><button data-target="a">A</button><button data-target="b">B</button></div></div>
+    <button id="expand" class="link" aria-pressed="false">放大地圖</button>
+   </div>
+   <div class="maps" id="maps">
+    <div class="view"><label class="metric-box"><select id="primary" aria-label="主地圖指標"></select><small id="firstScope"></small></label>
+    <div id="map" aria-label="主地圖，可使用選單或統計表選區"></div><div class="scale" id="scale1"></div></div>
+    <div class="view" id="secondaryView" hidden><label class="metric-box"><select id="secondary" aria-label="對照地圖指標"></select><small id="secondScope"></small></label>
+    <div id="map2" aria-label="同步對照地圖"></div><div class="scale" id="scale2"></div></div>
+   </div>
    <div id="mapWarning" role="status" hidden></div>
-   <div class="key"><div><span>低於基準</span><b id="keyUnit">相對差異</b><span>高於基準</span></div><div class="ramp"></div><div class="marks"><span>−25%</span><span>0%</span><span>+25%</span></div><small id="legendNote"></small></div>
+   <div class="map-note" id="mapNote"></div>
   </div>
-  <div class="compare">
+  <div class="compare" id="comparisonArea">
+   <div id="serviceResults" hidden>
+    <div class="section-head"><h2>範圍內方案院所</h2><button id="points" class="link" disabled>匯出點位</button></div>
+    <div id="coverage" aria-live="polite"></div>
+    <div id="siteList"></div>
+    <p id="coverageNote"></p>
+   </div>
+   <div id="regionResults">
    <div class="section-head"><h2>兩地比較</h2><button id="swap" class="link">⇄ 交換</button></div>
    <div class="pickers"><label><span class="badge a">A</span><select aria-label="比較地區 A" id="a"></select></label><label><span class="badge b">B</span><select aria-label="比較地區 B" id="b"></select></label></div>
    <div id="result" aria-live="polite"></div>
    <div id="comparison"></div>
    <p id="comparisonNote" class="small"></p>
-   <a id="toDirectory" href="#directory">查閱兩地院所名單 ↓</a>
+   <a id="toDirectory" href="#directory">查閱兩地院所名單 ↓</a></div>
   </div>
  </section>
  <div id="mapCaption" class="footnote"></div>
  <section class="panel" id="ranking">
-  <div class="section-head"><div><h2 id="rankHeading">區域總覽</h2><p id="rankDesc"></p></div><button id="csv" class="outline">↓ 匯出 CSV</button></div>
-  <div class="filters"><label class="check"><input type="checkbox" id="below">只看低於基準</label>
-  <label>排列 <select id="order"><option value="ratio">院所比值由低到高</option><option value="demand">就醫人數由多到少</option><option value="older">高齡比例由高到低</option><option value="located">待定位家數由多到少</option></select></label>
+  <div class="section-head"><div><h2><button id="fold" class="link" aria-controls="rankBody" aria-expanded="true"><span id="rankHeading"></span>統計表 <span id="arrow">⌃</span></button></h2><p id="rankDesc"></p></div>
+  <div class="export"><button id="xlsx" class="solid">匯出 Excel</button><button id="csv" class="outline">CSV</button><button id="json" class="outline">GeoJSON</button></div></div>
+  <div id="rankBody"><div class="filters">
+  <div class="seg" aria-label="快速篩選"><button data-filter="all">全部</button><button data-filter="below">密度較低</button><button data-filter="all3">符合三項</button></div>
+  <label>排列 <select id="order"><option value="ratio">院所比值由低到高</option><option value="demand">就醫人數由多到少</option><option value="older">高齡比例由高到低</option><option value="located">待定位家數由多到少</option><option value="death">糖尿病標準化死亡率由高到低</option><option value="main">主圖數值由高到低</option></select></label>
   <span id="showing" role="status"></span></div>
   <div class="scroll" tabindex="0" role="region" aria-label="各區指標，可橫向捲動"><table><thead id="rankHead"></thead><tbody id="rankRows"></tbody></table></div>
-  <p class="small">數值用原始精度計算後再四捨五入。跨年度比值供區域資源規劃參考。點選 A 或 B 可帶回地圖。</p>
+  <p class="small">數值用原始精度計算後再四捨五入。跨年度比值供區域資源規劃參考。點選 A 或 B 可帶回地圖。表內死亡率以每十萬人口計。匯出依地區篩選，不套用圈選形狀。</p></div>
  </section>
  <section class="panel" id="directory">
   <div class="section-head"><div><h2>兩地院所名單</h2><p id="dirNote"></p></div><a id="network" href="../endocrinology/">查詢資格來源 ↗</a></div>
@@ -88,7 +139,16 @@
    <p><a href="https://dep.mohw.gov.tw/dos/lp-5103-113.html">衛福部 2024 年健保醫療統計</a>採本國籍、按戶籍地歸戶的糖尿病門住診合計人數（含急診，ICD-10-CM E08–E13）。每人同病年度內去重，與盛行率或方案收案量定義不同。22 縣市加總排除戶籍縣市不詳 840 人，未分攤。人口及 65 歲以上比率為 2025 年底戶籍統計。</p>
    <p><a href="https://dep.mohw.gov.tw/DOS/lp-5069-113.html">衛福部 2025 年死因統計</a>為糖尿病原死因 ICD-10 E10–E14，全體人口每十萬人，年齡標準化採 WHO 2000。死亡率只作背景。隱匿及未列的率保留原狀，不補零、不反推。<a id="definitions" href="../taichung/care-outcomes.json">原表來源與欄位定義</a></p>
   </details>
-  <details><summary>地圖來源與隱私</summary><p><a href="https://data.gov.tw/dataset/7441">國土測繪中心區界</a>與<a href="https://maps.nlsc.gov.tw/S09SOA/homePage.action">圖資服務雲</a>供區位判讀。街道、正射影像與森林用地依服務當下供圖，拍攝和調查時間因地而異。森林用地不代表開放公園或可步行範圍。開啟外部圖層時，服務端可見圖磚範圍。分享包含地區、比較與圖層設定，不包含搜尋字詞或定位。</p></details>
+  <details><summary>交叉篩選與地圖顏色</summary>
+  <p>地區篩選以目前密度分母計算，比較 2025 年全體人口糖尿病標準化死亡率與 2025 年底 65 歲以上占比。縣市與全國比，行政區與臺中市比。三項都符合代表密度較低、死亡率和高齡占比均較高。隱匿或未列無法判斷，不列入需要該值的篩選。篩選不會改變基準。</p>
+  <p>兩張地圖同步平移與縮放。資源差異以基準為中心，其他指標由淺至深，採全部地區的有效範圍，同年度同單位的兩個死因共用色階。灰色是無資料，淡化的地區不符合篩選。2023–2025 年死因採衛福部全性別原死因率，分母為全體人口，標準化採 WHO 2000。<span id="icds"></span></p></details>
+  <details><summary>環境指標的年份及限制</summary>
+   <p><a href="https://data.gov.tw/dataset/178038">森林利用土地</a>採 2024–2025 版國土利用調查，同表分類總面積含水域。臺中<a href="https://data.gov.tw/dataset/88288">公園與綠地</a>用 2026 年 V1 清冊兩類列載面積之和除以 2025 年底人口，含未開闢用地，可能重疊。大里、新社面積待核。兩者都無法直接推估可步行到達的綠地。</p>
+   <p>2025 年 PM2.5 用<a href="../context-2025/air-2025-original.pdf">環境部年報</a>。臺中只呈現有一般測站的區，為站點觀測，不能當作全區平均。全國採主計總處<a href="../context-2025/household-income-2025-original.ods">2025 家庭收支調查</a>的每戶可支配所得中位數，金門及連江未納入。臺中另採<a href="../taichung/income-2023-original.pdf">2023 年綜所稅申報所得</a>中位數，兩種所得定義不同。</p>
+   <p>縣市過重或肥胖與規律運動採<a href="../nutrition/">2025 年運動現況調查</a>，限 13 歲以上、自陳。花蓮體位原表有矛盾，保留缺值。地區資料只能描述差異，無法判定因果或個人風險。</p>
+  </details>
+  <details><summary>服務圈涵蓋哪些院所？</summary><p>以直線半徑、矩形或自訂多邊形選取此範圍內已定位的方案院所，包含邊界及相同位置的不同機構代碼。臺中模式只查市內，查跨縣市請改用全國。未定位院所無法判定是否在圈內。圈選結果不等於交通時間或實際服務人口。病人戶籍人數、死亡率及高齡占比只有行政區統計，不按面積分攤。自訂範圍及搜尋字詞僅在當前頁面使用，分享不含圈選位置。</p></details>
+  <details><summary>地圖來源與隱私</summary><p><a href="https://data.gov.tw/dataset/7441">國土測繪中心區界</a>與<a href="https://maps.nlsc.gov.tw/S09SOA/homePage.action">圖資服務雲</a>供區位判讀。街道、正射影像與<a href="https://maps.nlsc.gov.tw/S09SOA/pro/Wmts_ajax_main.jsp">道路、學校及各類用地</a>依服務當下供圖，拍攝和調查時間因地而異。用地分類不代表設施開放狀態或步行範圍。圖層不參與家數計算。開啟外部圖層時，服務端可見圖磚範圍。分享包含地區、比較與圖層設定，不包含搜尋字詞或定位。</p></details>
  </section>
 </main>
 <div id="toast" role="status" hidden></div>
