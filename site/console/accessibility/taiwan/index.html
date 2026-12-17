@@ -6,7 +6,7 @@
   <title>全國糖尿病照護院所分布｜台灣健康圖譜</title>
   <meta name="description" content="供醫師與醫療管理者檢視全國糖尿病照護醫院、診所與方案衛生所分布，連結區域資源比較，並以參考地址探索約略直線距離。">
   <link rel="stylesheet" href="../vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=clinical-workspace-20261211">
-  <script defer src="../vendor/leaflet.js"></script><script defer src="address-lookup.js?v=20261207"></script><script defer src="app.js?v=clinical-workspace-20261211"></script>
+  <script defer src="../vendor/leaflet.js"></script><script defer src="address-lookup.js?v=20261207"></script><script defer src="app.js?v=geo-rev2"></script>
 <link rel="stylesheet" href="../../branding/doctor-brand.css?v=20261214-tabs" data-doctor-brand="20261214"><link rel="icon" type="image/png" sizes="512x512" href="../../branding/dr-tseng-avatar.png?v=20261214-tabs"><link rel="apple-touch-icon" href="../../branding/dr-tseng-avatar.png?v=20261214-tabs"><script defer src="../../branding/doctor-brand.js?v=20261214-tabs" data-doctor-tabs="20261214-tabs"></script></head>
 <body>
 <a class="skip" href="#addressForm">跳到地址查詢</a>
@@ -43,7 +43,7 @@
    <p id="originStatus" class="origin-status" role="status">尚未選定查詢點。</p><button id="clearOrigin" class="quiet" hidden>清除選點</button>
    <label class="radius-label">直線距離參考圈<select id="radius"><option value="1">1 公里</option><option value="3" selected>3 公里</option><option value="5">5 公里</option><option value="10">10 公里</option><option value="20">20 公里</option></select></label>
    <div id="distanceSummary" class="distance-summary"></div><h3 id="nearestTitle" class="nearest-title" hidden>全國最近 5 家</h3><ol id="nearest" class="nearest"></ol>
-   <p class="fine distance-definition">最近院所從<strong>全國已定位、符合類型的方案院所</strong>排序，可跨縣市，不受縣市與名稱搜尋篩選限制。尚待座標核對者不參與距離排序；每機構只採一個參考點。</p>
+   <p class="fine distance-definition">最近院所從<strong>全國已定位、符合類型的方案院所</strong>排序，可跨縣市，不受縣市與名稱搜尋篩選限制。名單內 1,987 家均有定位，每個機構代碼只採一個參考點。<a href="../../care-gap/?scope=taiwan&amp;lens=reach">畫全國服務圈 ↗</a></p>
    <p class="fine">分享連結會包含所選參考點的座標；請先確認適合公開。</p><button id="share">分享目前地圖與選點</button><p id="shareStatus" class="fine" role="status"></p>
   </aside>
   <section class="map-panel" aria-label="全國院所與查詢點">
@@ -54,14 +54,14 @@
   </section>
  </div>
  <section class="district-context" aria-labelledby="contextTitle"><div class="section-heading"><div><p class="eyebrow">PEOPLE &amp; HEALTH</p><h2 id="contextTitle">全國人口與健康背景</h2><p>人口2025年底 · 院所名單2026-11-29 · 就醫2024年 · 死亡2025年</p></div><a id="compareLink" class="button" href="../../taiwan/#diabetesCare">開啟雙縣市健康比較</a></div><div id="contextCards" class="context-cards"></div><p class="fine">院所密度以符合方案的唯一機構代碼計數，包含尚待座標核對者；資料跨年度，只作地區對照，不據此判定照護品質或因果關係。</p></section>
- <section id="listing" class="listing" aria-labelledby="listTitle"><div class="section-heading"><div><p class="eyebrow">VERIFIED CARE DIRECTORY</p><h2 id="listTitle">區域院所名單</h2><p id="listSummary" role="status"></p><a class="back-filter" href="#explore">調整縣市、類型與名稱篩選</a></div><div class="download-actions"><button id="downloadCsv">匯出篩選名單 CSV</button><a class="button" href="facilities.geojson" download>全部已定位院所 GeoJSON</a></div></div><div class="table-wrap"><table><thead><tr><th>院所／資格來源</th><th>縣市與地址</th><th>點位來源</th><th>操作</th></tr></thead><tbody id="facilityRows"></tbody></table></div><div class="more"><button id="more">再顯示30家</button><span id="pagination"></span></div></section>
- <section id="coverage" class="method"><p class="eyebrow">ADDRESS COVERAGE</p><h2>地址支援與資料完整度</h2><p>院所查詢涵蓋22縣市；地址定位依各地方政府可取得且通過核對的門牌資料提供。尚無門牌索引的縣市可用裝置定位或地圖選點，不會把道路或縣市中心當作你的地址。</p><details class="coverage-detail"><summary>檢視22縣市地址版本與定位完整度</summary><div class="table-wrap"><table><thead><tr><th>縣市</th><th>地址資料版本／範圍</th><th>已定位／方案院所</th><th>官方來源</th></tr></thead><tbody id="coverageRows"></tbody></table></div></details></section>
+ <section id="listing" class="listing" aria-labelledby="listTitle"><div class="section-heading"><div><p class="eyebrow">VERIFIED CARE DIRECTORY</p><h2 id="listTitle">區域院所名單</h2><p id="listSummary" role="status"></p><a class="back-filter" href="#explore">調整縣市、類型與名稱篩選</a></div><div class="download-actions"><button id="downloadCsv">匯出篩選名單 CSV</button><a class="button" href="facilities.geojson?v=geo-rev2" download>全部已定位院所 GeoJSON</a></div></div><div class="table-wrap"><table><thead><tr><th>院所／資格來源</th><th>縣市與地址</th><th>點位來源</th><th>操作</th></tr></thead><tbody id="facilityRows"></tbody></table></div><div class="more"><button id="more">再顯示30家</button><span id="pagination"></span></div></section>
+ <section id="coverage" class="method"><p class="eyebrow">ADDRESS COVERAGE</p><h2>地址支援與資料完整度</h2><p>院所已定位 1,987／1,987 家，涵蓋 22 縣市。地址定位依各地方政府可取得且通過核對的門牌資料提供。尚無門牌索引的縣市可用裝置定位或地圖選點，不會把道路或縣市中心當作你的地址。</p><details class="coverage-detail"><summary>檢視22縣市地址版本與定位完整度</summary><div class="table-wrap"><table><thead><tr><th>縣市</th><th>地址資料版本／範圍</th><th>已定位／方案院所</th><th>官方來源</th></tr></thead><tbody id="coverageRows"></tbody></table></div></details></section>
  <section id="method" class="method"><p class="eyebrow">SOURCES &amp; METHODS</p><h2>來源、距離與隱私。</h2><div class="method-grid">
   <article><h3>哪些院所會納入？</h3><p>採已核對2026-11-29健保糖尿病方案的有效唯一機構代碼；醫院、診所與方案衛生所各自標示。一般衛生所不自動納入。地方共照網證據另列，不與健保分子重複相加，也不推定個人專科資格。</p><a href="https://data.gov.tw/dataset/39263" target="_blank" rel="noopener">健保署方案原始資料</a></article>
-  <article><h3>點位如何取得？</h3><p id="coordinateMethod"></p><p>同址不同機構保留各自代碼；有多門牌的機構只採一個有證據的參考位置。來源未提供的測量日期與精度不推測。</p><a href="sources.json" download>來源與處理方法</a></article>
+  <article><h3>點位如何取得？</h3><p id="coordinateMethod"></p><p>同址不同機構保留各自代碼；有多門牌的機構只採一個有證據的參考位置。來源未提供的測量日期與精度不推測。</p><a href="sources.json?v=geo-rev2" download>來源與處理方法</a></article>
   <article><h3>距離怎麼讀？</h3><p>以經緯度的球面大圓距離排序，約略顯示至0.1公里。未計入道路、山地、河川、船班、交通及門診時段；參考圈不是實際服務範圍，也不計算照護涵蓋率。</p><p>跨院合作或轉介前，仍應向院所確認服務內容與門診安排。</p></article>
   <article><h3>人口與健康背景</h3><p>人口為2025年底戶籍人口；糖尿病就醫人數為2024本國籍戶籍縣市年度歸戶人數、E08–E13，含門住急診。死亡為2025原死因E10–E14、WHO 2000標準化率，全體人口為分母。隱匿值不補零、不回推。</p><a href="../../taiwan/care-outcomes.json">官方數值與定義</a></article>
  </div><details><summary>地址輸入與定位的隱私</summary><p>完整地址只在瀏覽器記憶體中與政府公開門牌索引比對，不送往地理編碼服務，不寫入網址、查詢紀錄或瀏覽器儲存。主機仍可看見所下載的鄉鎮市區檔案，國土測繪中心底圖服務也可看見檢視的圖磚範圍。</p><p>「使用目前位置」只在你按下並同意瀏覽器權限後取得一次定位；位置精度由裝置回報，可能有誤差。本站不保存選點，只有明確按「分享」才複製含座標的連結；收到連結的人可看到該位置。</p></details><details><summary>門牌與行政區界的處理方式</summary><p>門牌採各地方政府公開檔，版本與授權逐縣市標示；依政府資料開放授權條款第1版整理。完整門牌相符才使用，多個相符點由你選擇。座標系統的直接宣告與依官方規格判讀分開記錄，轉換不代表已現勘。</p><p>區界採內政部國土測繪中心官方經緯度幾何，為參考顯示及合理性核對，非精密測量。門牌整編、來源異動或邊界誤差均可能影響查詢。</p><a href="addresses/manifest.json">地址版本與處理紀錄</a> · <a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款</a></details></section>
  <footer><a href="../../taiwan/">全國健康圖譜</a><a href="../">台中29區距離地圖</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記Hub</a></footer>
- <noscript>本頁互動需要JavaScript，可下載<a href="facilities.geojson">全部已定位院所 GeoJSON</a>。</noscript>
+ <noscript>本頁互動需要JavaScript，可下載<a href="facilities.geojson?v=geo-rev2">全部已定位院所 GeoJSON</a>。</noscript>
 </main><script src="../../care-gap/entry.js?v=20261216" defer></script></body></html>

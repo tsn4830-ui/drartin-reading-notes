@@ -11,13 +11,13 @@
 <link rel="stylesheet" href="gap.css?v=plan-1217a">
 <script defer src="../accessibility/vendor/leaflet.js"></script>
 <script defer src="downloads.js?v=plan-1217a"></script>
-<script defer src="gap.js?v=plan-1217a"></script>
+<script defer src="gap.js?v=geo-rev2"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到比較</a>
 <header class="bar"><div class="wrap bar-inner">
  <a class="brand" href="../#taiwanEpi"><img src="../branding/dr-tseng-mark.png" width="42" height="42" alt="Dr.曾"><span>台灣健康圖譜<small>光田綜合醫院 · 曾士婷醫師</small></span></a>
- <nav aria-label="頁面導覽"><a href="#ranking">區域總覽</a><a href="#directory">院所名單</a><a href="#method">資料與算法</a></nav>
+ <nav aria-label="頁面導覽"><a href="../stroke/">中風地圖</a><a href="#ranking">區域總覽</a><a href="#directory">院所名單</a><a href="#method">資料與算法</a></nav>
  <div class="actions"><button id="print" class="ghost" disabled>列印報告</button><button id="share" class="solid" disabled><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 8h-3a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3h-3M12 15V2m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>分享</button></div>
 </div></header>
 <main id="main" class="wrap">
@@ -135,7 +135,7 @@
   <p>每千名就醫者的院所數 ＝ 地區內方案院所家數 ÷ 設籍該區的糖尿病就醫人數 × 1,000。改看每萬名居民時，以年底戶籍人口為分母，乘以 10,000。比較基準使用 29 區或 22 縣市的合計數。相對差異 ＝（地區比值 ÷ 基準 − 1）× 100%。負值表示低於基準，色階在 ±25% 飽和，僅供辨色。分母缺漏或為零時不計算。</p>
   <p>2024 年就醫者用來參照當地可能的照護需求。計算中每家機構權重相同，無法反映醫師人數、專科、診次、跨區就醫或實際收案。請搭配人口密度、交通及實際服務量評估。低於基準無法直接推算應增設幾家院所，亦無法判斷醫療品質或個人風險。</p></details>
   <details><summary>資料年份、資格與隱匿規則</summary>
-   <p><a href="https://data.gov.tw/dataset/39263">健保署糖尿病醫療給付改善方案</a>採圖譜 2026-11-29 核對名冊，按機構代碼計數，僅納入有方案紀錄的衛生所。地方共同照護網另列來源，無重複加總。未列地方紀錄無法推定資格。台中座標核對於 2026-12-06，全國為 2026-12-07。每家只取一個參考點，可能與入口不同。待定位院所保留計數及名單。</p>
+   <p><a href="https://data.gov.tw/dataset/39263">健保署糖尿病醫療給付改善方案</a>採圖譜 2026-11-29 核對名冊，按機構代碼計數，僅納入有方案紀錄的衛生所。地方共同照護網另列來源，無重複加總。未列地方紀錄無法推定資格。全國 1,987 家均有座標，分批核對日期與來源見<a href="../accessibility/taiwan/sources.json?v=geo-rev2">點位說明</a>及院所匯出檔。每個機構代碼採一個參考位置。</p>
    <p><a href="https://dep.mohw.gov.tw/dos/lp-5103-113.html">衛福部 2024 年健保醫療統計</a>採本國籍、按戶籍地歸戶的糖尿病門住診合計人數（含急診，ICD-10-CM E08–E13）。每人同病年度內去重，與盛行率或方案收案量定義不同。22 縣市加總排除戶籍縣市不詳 840 人，未分攤。人口及 65 歲以上比率為 2025 年底戶籍統計。</p>
    <p><a href="https://dep.mohw.gov.tw/DOS/lp-5069-113.html">衛福部 2025 年死因統計</a>為糖尿病原死因 ICD-10 E10–E14，全體人口每十萬人，年齡標準化採 WHO 2000。死亡率只作背景。隱匿及未列的率保留原狀，不補零、不反推。<a id="definitions" href="../taichung/care-outcomes.json">原表來源與欄位定義</a></p>
   </details>
@@ -147,7 +147,7 @@
    <p>2025 年 PM2.5 用<a href="../context-2025/air-2025-original.pdf">環境部年報</a>。臺中只呈現有一般測站的區，為站點觀測，不能當作全區平均。全國採主計總處<a href="../context-2025/household-income-2025-original.ods">2025 家庭收支調查</a>的每戶可支配所得中位數，金門及連江未納入。臺中另採<a href="../taichung/income-2023-original.pdf">2023 年綜所稅申報所得</a>中位數，兩種所得定義不同。</p>
    <p>縣市過重或肥胖與規律運動採<a href="../nutrition/">2025 年運動現況調查</a>，限 13 歲以上、自陳。花蓮體位原表有矛盾，保留缺值。地區資料只能描述差異，無法判定因果或個人風險。</p>
   </details>
-  <details><summary>服務圈涵蓋哪些院所？</summary><p>以直線半徑、矩形或自訂多邊形選取此範圍內已定位的方案院所，包含邊界及相同位置的不同機構代碼。臺中模式只查市內，查跨縣市請改用全國。未定位院所無法判定是否在圈內。圈選結果不等於交通時間或實際服務人口。病人戶籍人數、死亡率及高齡占比只有行政區統計，不按面積分攤。自訂範圍及搜尋字詞僅在當前頁面使用，分享不含圈選位置。</p></details>
+  <details><summary>服務圈涵蓋哪些院所？</summary><p>以直線半徑、矩形或自訂多邊形選取此範圍內已定位的方案院所，包含邊界及相同位置的不同機構代碼。臺中模式只查市內，查跨縣市請改用全國。屏東 5 筆登記鄉鎮與圖界不同，依縣府原始門牌點位圈選，個別院所附有註記。圈選結果不等於交通時間或實際服務人口。病人戶籍人數、死亡率及高齡占比只有行政區統計，不按面積分攤。自訂範圍及搜尋字詞僅在當前頁面使用，分享不含圈選位置。</p></details>
   <details><summary>地圖來源與隱私</summary><p><a href="https://data.gov.tw/dataset/7441">國土測繪中心區界</a>與<a href="https://maps.nlsc.gov.tw/S09SOA/homePage.action">圖資服務雲</a>供區位判讀。街道、正射影像與<a href="https://maps.nlsc.gov.tw/S09SOA/pro/Wmts_ajax_main.jsp">道路、學校及各類用地</a>依服務當下供圖，拍攝和調查時間因地而異。用地分類不代表設施開放狀態或步行範圍。圖層不參與家數計算。開啟外部圖層時，服務端可見圖磚範圍。分享包含地區、比較與圖層設定，不包含搜尋字詞或定位。</p></details>
  </section>
 </main>

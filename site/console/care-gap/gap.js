@@ -79,7 +79,7 @@ async function load(scope){
   try{
     if(!cache.has(scope)){
       const path=distanceLink(),kind=country()?'counties':'districts';
-      const [data,geometry,layerData]=await Promise.all([get(path+'data.json'),get(path+kind+'.geojson'),layerSource||get('layers.json?v=plan-1217a')]);
+      const [data,geometry,layerData]=await Promise.all([get(path+'data.json'+(country()?'?v=geo-rev2':'')),get(path+kind+'.geojson'+(country()?'?v=geo-rev2':'')),layerSource||get('layers.json?v=plan-1217a')]);
       layerSource=layerData;
       const ctx=layerData[scope],summary=data[kind][kind==='counties'?'全國':'臺中市'];
       if(!valid(summary.deathAsmr)||!valid(summary.olderPct))throw Error('缺參照率');
@@ -92,7 +92,7 @@ async function load(scope){
         return {...r,...ext,name};
       });
       const fs=data.facilities.map(f=>({...f,region:f[field]}));
-      if(list.length!==(kind==='counties'?22:29)||new Set(list.map(r=>r.name)).size!==list.length||
+      if((country()&&(data.metadata?.locatedCount!==1987||data.metadata?.addressReview?.added!==179))||list.length!==(kind==='counties'?22:29)||new Set(list.map(r=>r.name)).size!==list.length||
         new Set(fs.map(f=>f.code)).size!==fs.length||fs.some(f=>!(f.type in types)||f.located&&(!valid(f.lat)||!valid(f.lon)))||
         total(list,'careInstitutions')!==fs.length||list.some(r=>{
           const sites=fs.filter(f=>f.region===r.name);
@@ -271,7 +271,7 @@ function compare(){
  $('comparisonNote').textContent=(two.every(match)?'':'保留所選兩地，部分不符合篩選。')+'死亡率為全體人口每十萬人，標準化採 WHO 2000。院所數未反映診次或跨區就醫。';
  const n=selectedSites.filter(f=>f.located),u=new Set(n.map(coord)).size;
  $('mapCaption').textContent=reach()?'服務圈限定目前範圍的已定位方案院所。':`院所按所在地、就醫者按戶籍。兩地共 ${selectedSites.length} 家，已定位 ${n.length} 家（${u} 個位置），待核 ${selectedSites.length-n.length} 家。相對差異只供查核，無法推算實際缺額。`;
- $('dirNote').textContent=state.a+' 與 '+state.b+' · 共 '+selectedSites.length+' 家，含待定位機構。名單獨立於圖層與圈選。';
+ $('dirNote').textContent=state.a+' 與 '+state.b+' · 共 '+selectedSites.length+' 家。名單獨立於圖層與圈選。';
  $('dirArea').options[1].text='A '+state.a;$('dirArea').options[2].text='B '+state.b;
 }
 
@@ -475,7 +475,7 @@ function serviceUI(){
  siteOptions=facilities.filter(f=>f.located);
  const options=siteOptions.map(f=>new Option(f.region,f.name+'（'+f.code+'）'));
  $('siteChoices').replaceChildren(...options);
- $('coverageNote').textContent=(country()?'全國':'臺中市內')+' '+fmt(siteOptions.length)+' 家已定位，'+fmt(facilities.length-siteOptions.length)+' 家待定位未計。不同代碼分開計算，直線距離不代表交通時間。分享不含圓心或自訂範圍。';
+ $('coverageNote').textContent=(country()?'全國':'臺中市內')+' '+fmt(siteOptions.length)+' 家已定位。'+(country()?'本次補入 179 家，含 30 家醫院、87 家診所與 62 家方案衛生所。':'')+'同址不同代碼各計一家。直線距離不代表交通時間。分享不含圓心或自訂範圍。';
  if(!siteDots)siteDots=L.layerGroup().addTo(map);
  siteDots.clearLayers();
  const canvas=L.canvas({padding:.2});siteDots.addLayer(canvas);
@@ -503,7 +503,7 @@ function drawShape(){
  if(circle&&finished)inside.sort((a,b)=>selection[0].distanceTo([a.lat,a.lon])-selection[0].distanceTo([b.lat,b.lon]));
  $('points').disabled=!inside.length;
  $('coverage').innerHTML=finished?`<div class="summary-count"><strong>${inside.length}</strong> 家 <small>${what}</small></div><div class="breakdown">${Object.keys(types).map(t=>'<span>'+types[t]+' <b>'+inside.filter(f=>f.type===t).length+'</b></span>').join('')}</div>`:'<p>灰綠色圓點代表可定位的方案院所。選定範圍後，這裡會列出醫院、診所和方案衛生所。</p>';
- $('siteList').innerHTML=inside.map((f,i)=>`<button data-found="${i}">${html(f.name)}<small>${types[f.type]}　${html(f.region)}${circle?'　'+fmt(selection[0].distanceTo([f.lat,f.lon]))+' 公尺':''}</small></button>`).join('')||(finished?'<p>範圍內查無已定位院所。可調整範圍或切換全國。</p>':'');
+ $('siteList').innerHTML=inside.map((f,i)=>`<button data-found="${i}">${html(f.name)}<small>${types[f.type]}　${html(f.region)}${f.boundaryReview?' · 鄉鎮界差異':''}${circle?'　'+fmt(selection[0].distanceTo([f.lat,f.lon]))+' 公尺':''}</small></button>`).join('')||(finished?'<p>範圍內查無已定位院所。可調整範圍或切換全國。</p>':'');
  drawSites();
 }
 function startAt(f){
@@ -530,7 +530,7 @@ $('clear').onclick=()=>{clearShape();drawShape()};
 $('undo').onclick=()=>{if(!finished||state.tool==='box')selection.pop();finished=false;drawShape()};
 $('finish').onclick=finishShape;
 $('fitShape').onclick=fitSelection;
-$('points').onclick=()=>saveFile('服務圈內已定位方案院所.geojson','application/geo+json',JSON.stringify({type:'FeatureCollection',features:inside.map(f=>({type:'Feature',geometry:{type:'Point',coordinates:[f.lon,f.lat]},properties:{code:f.code,name:f.name,region:f.region,category:types[f.type],source:'https://data.gov.tw/dataset/39263',date:'2026-11-29'}}))}));
+$('points').onclick=()=>saveFile('服務圈內已定位方案院所.geojson','application/geo+json',JSON.stringify({type:'FeatureCollection',features:inside.map(f=>({type:'Feature',geometry:{type:'Point',coordinates:[f.lon,f.lat]},properties:{code:f.code,name:f.name,region:f.region,category:types[f.type],source:'https://data.gov.tw/dataset/39263',date:'2026-11-29',address:f.address,referenceAddress:f.referenceAddress,pointSource:f.coordinateSource,pointChecked:f.coordinateChecked,pointNotes:f.reviewNotes||[]}}))}));
 
 let frames,centers,occupied=[];
 function drawRegions(){
@@ -587,7 +587,7 @@ function drawLabels(){
 }
 
 function showMembers(list,point){
-  const body=list.map(f=>`<p><strong>${html(f.name)}</strong><br>${html(f.region)} · ${types[f.type]}<br>${html(f.address)}<br>健保方案 · ${html(f.code)} ${network(f)}</p>`).join('');
+  const body=list.map(f=>`<p><strong>${html(f.name)}</strong><br>${html(f.region)} · ${types[f.type]}<br>${html(f.address)}<br>健保方案 · ${html(f.code)} ${network(f)}${f.coordinateBatch?'<br><small>'+html(f.coordinateTitle)+' · '+html(f.referenceAddress)+'<br>'+html(f.reviewNotes.join(' '))+'</small>':''}</p>`).join('');
   map.closePopup();
   focusedPoint=point;
   labels.clearLayers();
