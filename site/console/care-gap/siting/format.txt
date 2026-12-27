@@ -1,0 +1,37 @@
+臺中 29 區糖尿病照護設點試算資料　2026-12-27
+路網及圖形取用 Geofabrik 臺灣 2026-12-13 快照。© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+道路、河川及衍生車行路網依 ODbL 1.0 提供 https://opendatacommons.org/licenses/odbl/1-0/
+各獨立圖層的機關、出處、修改與授權見同目錄 index.html「計算方式與資料來源」。
+模型只保留檢視基準路線與重算候選點效益所需的路網。勿作導航使用。
+同目錄的 siting.js 為完整的讀取、最短路徑及繪圖範例。
+
+兩個 bin 檔均為 gzip。places-20261227.bin 解壓後為 UTF-8 JSON。
+districts、villages、roads、rivers 為圖形。v 為里清單，c 為候選點，f 為院所。
+times 為換算後門檻分鐘，對應車程增加 25% 及一般車程交錯排列。
+cols 各欄按 JSON 原始鍵序列出型別、長度、差分編碼旗標。
+network-20261227.bin 是小端序連續陣列，每欄尾端補零到 8 位元組對齊。
+i4 為 32 位元有號整數，f8 為 64 位元浮點數。差分欄需按 32 位元整數累加。
+以下 Python 程式可讀取所有資料。
+
+import gzip, json
+import numpy as np
+with gzip.open('places-20261227.bin') as f:
+    meta = json.load(f)
+with gzip.open('network-20261227.bin') as f:
+    buf = f.read()
+offset, cols = 0, {}
+for name, (dtype, size, delta) in meta['cols'].items():
+    a = np.frombuffer(buf, dtype='<'+dtype, count=size, offset=offset)
+    cols[name] = np.cumsum(a, dtype=a.dtype) if delta else a
+    offset += ((a.nbytes+7)//8)*8
+assert offset == len(buf)
+
+索引從 0 起算。n0、n1 是路網節點的 WGS84 經、緯度乘 10^6。
+ptr、to、cost 為反向 CSR 路網。對節點 i，從 ptr[i] 到 ptr[i+1]（不含）每一筆 k
+代表從 to[k] 駛往 i 的有向邊，耗時 cost[k] 秒。via 是往既有院所的下一節點。
+x0、x1 為格心經緯度乘 10^6，w0、w1 為全體、年滿 65 歲的居民權重。
+gridVillage、gridNode、siteNode 為格心所屬里、接路節點、候選點節點。
+baseline 為到既有院所最短車程秒數。未估格心以 gridNode=-1、baseline=NaN 表示。
+a0、a1 是街道繪圖線段的起點經緯度乘 10^5，d0、d1 為終點相對起點的差。
+scores 重排為 [候選點, times 索引, 4]，末軸依序為 100 公尺全體、長者與 300 公尺全體、長者。

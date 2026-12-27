@@ -56,6 +56,8 @@ function sync(){
   const compare={a:state.a,b:state.b,careRate:state.crude?'crude':'asmr'};
   const path='../'+state.scope+'/';
   $('return').href=query(path,compare)+'#diabetesCare';
+  const siting=$('sitingEntry');
+  if(siting)siting.href=query('siting/',{scope:state.scope,mode:state.mode,lens:state.lens,...(country()?{}:compare)});
   $('return').textContent=(country()?'雙縣市':'雙區')+'健康比較 ↗';
   $('green').href=query(path,compare)+'#parks';
   $('nearby').href=query(distanceLink(),country()?{county:state.a,compareA:state.a,compareB:state.b,compareRate:compare.careRate}:{district:state.a})+'#explore';
