@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://radar.drtsengshihting.com/console/care-gap/siting/">
 <link rel="icon" href="../../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../../accessibility/vendor/leaflet.css">
-<link rel="stylesheet" href="siting.css?v=dm2024-1">
+<link rel="stylesheet" href="siting.css?v=dm2024-2">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="dl" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
@@ -35,9 +35,21 @@
 <main class="wrap">
 <div id="load" role="status"><h1>臺中 29 區糖尿病照護最佳設點模擬</h1>
 <p>如果多一家糖尿病方案院所，設在哪裡能讓最多人受惠？</p>
+<section id="quickPanel" aria-label="地圖載入期間的設點排名" hidden>
+  <div id="quickForm">
+   <label>車程門檻<select id="quickMinute"><option value="5">5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="20">20 分鐘</option><option value="30">30 分鐘</option></select></label>
+   <label>優先涵蓋<select id="quickGroup"><option value="0">全體居民</option><option value="1">65 歲以上</option><option value="2">糖尿病就醫者</option></select></label>
+   <label>車程情境<select id="quickTraffic"><option value="0">一般</option><option value="1">增加 25%</option></select></label>
+  </div>
+  <h2>29 區各自的最佳路口</h2>
+  <div id="quickScroll" tabindex="0">
+  <table><thead><tr><th>名次</th><th>設點區里</th><th>道路</th><th id="quickWho">新增涵蓋估計</th></tr></thead><tbody id="quickRows"></tbody></table>
+  </div>
+  <p id="quickInfo"></p>
+</section>
 <progress id="transfer" aria-label="載入模擬資料" max="100" value="0"></progress>
 <div id="progressText">正在準備臺中市 625 里的人口與道路資料…</div>
-<small>首次載入約 18 MB，所有試算都在你的瀏覽器執行。</small>
+<small>地圖約 18 MB。瀏覽器可快取公開圖資，試算在裝置內完成。</small>
 <button class="mint" id="retry" hidden>重新載入</button><noscript>請啟用 JavaScript 後重新整理。</noscript></div>
 <div id="app" hidden>
 <div class="between intro"><div><h1>糖尿病照護最佳設點模擬</h1><p>臺中 29 區多一家糖尿病方案院所，哪裡能讓最多居民在指定車程內抵達？</p></div>
@@ -132,5 +144,6 @@
 <p>道路、河川及車行路網 © <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。本版擷取、簡化路線並建立車行路網。衍生路網依<a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/"> ODbL 1.0 </a>提供，其他獨立資料及程式各依其授權。</p>
 <p class="files"><a href="places-20261227.bin" download>地圖及欄位定義</a><a href="network-20261227.bin" download>路網與試算資料</a><a href="diabetes-2024.bin" download>就醫者試算資料</a><a target="_blank" rel="noopener noreferrer" href="format.txt">資料讀取說明</a><a target="_blank" rel="noopener noreferrer" href="../../accessibility/vendor/LICENSE-leaflet.txt">Leaflet 授權</a></p>
 </article></dialog>
+<script src="rankings.js?v=dm2024-2"></script>
 <script src="../../accessibility/vendor/leaflet.js"></script>
-<script src="siting.js?v=dm2024-1"></script></body></html>
+<script src="siting.js?v=dm2024-2"></script></body></html>

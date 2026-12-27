@@ -47,13 +47,19 @@ function sync(q,key,n){
 }
 /* Public edition. Only same-origin data, no user coordinates or free-form searches in links. */
 const sourceParams = new URLSearchParams(location.search);
+// Persist only the three static, versioned public tables. Neither queries nor user inputs enter this cache.
+const graphCache=(async()=>{try{return await caches.open('taichung-public-grid-df5ce38d8b87a4')}catch{return null}})();
 const links = {region:'../../taichung/',gap:'../'};
 let pairNames=[], received=0, totalBytes=18229507;
 const buttonsLoading=['export','copyScenario'];
 buttonsLoading.forEach(id=>$(id).disabled=true);
 async function readTable(path, expected) {
-  const response=await fetch(path,{credentials:'omit'});
+  const cache=await graphCache;
+  const key=new URL(path,location.href).href;
+  const hit=cache?await cache.match(key).catch(()=>null):null;
+  const response=hit||await fetch(key,{credentials:'omit'});
   if(!response.ok)throw Error('資料暫時無法使用 '+response.status);
+  const copy=(!hit&&cache)?response.clone():null;
   let mark=-1;
   const stream=response.body.pipeThrough(new TransformStream({
     transform(chunk,controller){
@@ -62,16 +68,24 @@ async function readTable(path, expected) {
       if(p!==mark){
         mark=p;
         $('transfer').value=p;
-        show('progressText',p<100?'正在下載人口格網與道路資料　'+p+'%':'正在計算新增涵蓋人口…');
+        show('progressText',p<100?'正在讀取人口格網與道路資料　'+p+'%':'正在計算新增涵蓋人口…');
       }
       controller.enqueue(chunk);
     }
   }));
   const payload=await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   if(payload.byteLength!==expected)throw Error('資料長度不一致');
+  if(copy)await cache.put(key,copy).catch(()=>{});
   return payload;
 }
 function initContext(){
+  if($('quickForm').dataset.edited==='yes'){
+    sourceParams.set('m',$('quickMinute').value);
+    sourceParams.set('age',$('quickGroup').value==='1'?'65':'all');
+    sourceParams.set('focus',$('quickGroup').value==='2'?'diabetes':'');
+    sourceParams.set('delay',$('quickTraffic').value==='1'?'25':'0');
+    for(const field of ['site','layer','view','grid'])sourceParams.delete(field);
+  }
   const qs=sourceParams, districtSet=new Set(V.map(d=>d.t));
   let a=qs.get('a'),b=qs.get('b');
   if(districtSet.has(a)&&districtSet.has(b)&&a!==b) pairNames=[a,b];
