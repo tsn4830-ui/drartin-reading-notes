@@ -35,3 +35,15 @@ gridVillage、gridNode、siteNode 為格心所屬里、接路節點、候選點�
 baseline 為到既有院所最短車程秒數。未估格心以 gridNode=-1、baseline=NaN 表示。
 a0、a1 是街道繪圖線段的起點經緯度乘 10^5，d0、d1 為終點相對起點的差。
 scores 重排為 [候選點, times 索引, 4]，末軸依序為 100 公尺全體、長者與 300 公尺全體、長者。
+
+2024 年糖尿病就醫者擴充資料
+diabetes-2024.bin 為 gzip 壓縮的連續小端序 f8 陣列。讀取方式如下。
+
+with gzip.open('diabetes-2024.bin') as f:
+    diabetes = np.frombuffer(f.read(), dtype='<f8').reshape(len(meta['c']),len(meta['times']),3)
+
+末軸依序為 100 公尺分齡、300 公尺分齡、100 公尺不分齡，皆為該情境新增涵蓋的就醫人數估計。
+siting.js 的 VISITS 依戶籍區列出 n 全體居民、e 年滿 65 歲居民、p 糖尿病就醫者、h 年滿 65 歲糖尿病就醫者與 row 原始列號。
+資料取自衛福部 113 年全民健康保險醫療統計年報，表 25 的 B 與 N 欄。按 2025 年底同區同齡組居民分布加權。
+格心分齡權重 = (w0 − w1) × (p − h) ÷ (n − e) + w1 × h ÷ e。不分齡權重 = w0 × p ÷ n。
+所有數值為戶籍區統計或模型估計，不包含個別就醫者位置或病歷。

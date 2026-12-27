@@ -4,9 +4,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>臺中 29 區糖尿病照護最佳設點模擬｜台灣健康圖譜</title>
-<meta name="description" content="臺中市多一家糖尿病方案院所，設在哪裡能讓最多居民在指定車程內抵達？比較 29 區候選路口、長者受惠人數和增設前後路線。">
+<meta name="description" content="臺中市多一家糖尿病方案院所，設在哪裡能讓最多居民在指定車程內抵達？比較 29 區的居民、長者與糖尿病就醫者新增涵蓋人數，以及增設前後路線。">
 <meta property="og:title" content="臺中 29 區糖尿病照護最佳設點模擬｜台灣健康圖譜">
-<meta property="og:description" content="從 22,613 個候選路口，找出新增一家院所後能讓最多人及時抵達的位置。調整車程門檻、比較兩區，也能分享你選的方案。">
+<meta property="og:description" content="從 22,613 個候選路口，找出新增一家院所後能讓最多人及時抵達的位置。整合 29 區糖尿病就醫人數，可比較兩區及分享設點情境。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://radar.drtsengshihting.com/console/care-gap/siting/preview.png">
 <meta property="og:image:alt" content="臺中市糖尿病照護設點模擬，示範達觀里周邊的車程變化">
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://radar.drtsengshihting.com/console/care-gap/siting/">
 <link rel="icon" href="../../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../../accessibility/vendor/leaflet.css">
-<link rel="stylesheet" href="siting.css?v=20261227">
+<link rel="stylesheet" href="siting.css?v=dm2024-1">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="dl" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
@@ -37,7 +37,7 @@
 <p>如果多一家糖尿病方案院所，設在哪裡能讓最多人受惠？</p>
 <progress id="transfer" aria-label="載入模擬資料" max="100" value="0"></progress>
 <div id="progressText">正在準備臺中市 625 里的人口與道路資料…</div>
-<small>首次載入約 17 MB，所有試算都在你的瀏覽器執行。</small>
+<small>首次載入約 18 MB，所有試算都在你的瀏覽器執行。</small>
 <button class="mint" id="retry" hidden>重新載入</button><noscript>請啟用 JavaScript 後重新整理。</noscript></div>
 <div id="app" hidden>
 <div class="between intro"><div><h1>糖尿病照護最佳設點模擬</h1><p>臺中 29 區多一家糖尿病方案院所，哪裡能讓最多居民在指定車程內抵達？</p></div>
@@ -45,9 +45,10 @@
 <div class="filters">
 <div class="param"><strong><svg><use href="#clock"/></svg>車程門檻</strong>
 <div class="seg" id="time" role="group" aria-label="車程門檻（分鐘）"><button data-m="5">5</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="20">20</button><button data-m="30">30</button></div><span class="unit">分鐘</span></div>
-<div class="param"><strong><svg><use href="#people"/></svg>優先涵蓋</strong><div class="seg" role="group" aria-label="優先涵蓋"><button data-age="0">全體居民</button><button data-age="1">65 歲以上</button></div></div>
+<div class="param"><strong><svg><use href="#people"/></svg>優先涵蓋</strong><div class="seg" role="group" aria-label="優先涵蓋"><button data-age="0">全體居民</button><button data-age="1">65 歲以上</button><button data-age="2">糖尿病就醫者</button></div></div>
 <div class="param"><strong><svg><use href="#car"/></svg>車程情境</strong><div class="seg" role="group" aria-label="車程情境"><button data-delay="0">一般</button><button data-delay="1">增加 25%</button></div></div>
 </div>
+<div id="patientHint" hidden><div><strong>2024 年糖尿病健保就醫者</strong>　臺中 29 區共 285,858 人。依戶籍區和年齡分配到人口格網，未使用個人地址。</div><button class="text" id="seeOrigins">查看各區人數 ↓</button></div>
 <div id="pairCompare" role="group" aria-label="比較原先選擇的兩區" hidden></div>
 <section class="feature">
 <div class="panel chart">
@@ -69,13 +70,13 @@
 <div class="hero"><div id="hlabel"></div><div class="big"><b id="gain"></b> 人</div><div id="complement"></div></div>
 <div class="meter" id="meter"></div>
 <div class="pairs" id="pairs"></div>
-<div class="village"><h3>新增涵蓋來自哪些里？</h3><div id="who"></div></div>
+<div class="village"><h3 id="originTitle">新增涵蓋來自哪些里？</h3><div id="who"></div></div>
 <div class="note" id="caveat"></div>
 </aside>
 </section>
 <div class="lower">
 <section class="panel shortlist">
-<div class="between stack"><div><h2>29 區各自的最佳路口</h2><p class="small">每區只取一處，計入跨區受惠的臺中居民。點選任一列查看地圖。</p></div>
+<div class="between stack"><div><h2>29 區各自的最佳路口</h2><p class="small" id="listDesc">每區只取一處，計入跨區受惠的臺中居民。點選任一列查看地圖。</p></div>
 <label class="search"><svg><use href="#search"/></svg><input id="find" placeholder="搜尋區、里或路名" aria-label="搜尋所有候選路口" type="search" autocomplete="off"></label></div>
 <div class="between toolbar"><div class="seg"><button data-list="district">每區最佳</button><button data-list="all">全部候選</button></div><span id="num" class="small"></span></div>
 <div id="list" tabindex="0"></div><button id="more">載入更多候選路口</button>
@@ -83,25 +84,37 @@
 <div class="side">
 <section class="panel alt">
 <h2>門檻不同，選址會變嗎？</h2>
-<p class="small">固定優先族群和車程情境，分別尋找全市第一名。</p>
+<p id="scenarioDesc" class="small">固定優先族群和車程情境，分別尋找全市第一名。</p>
 <div id="scenarios"></div>
 </section>
 <section class="panel before">
-<h2>全市涵蓋變化</h2><div id="summary"></div>
+<h2 id="summaryTitle">全市涵蓋變化</h2><div id="summary"></div>
 <p class="small" id="exclusions"></p>
 <button class="text" id="breakdown"><svg><use href="#dl"/></svg>下載本案各里明細</button>
 </section>
 </div>
 </div>
+<details id="origins">
+<summary>29 區糖尿病就醫人數與本案新增涵蓋</summary>
+<div class="between originTop"><p id="originDesc"></p><button class="text" id="originCsv"><svg><use href="#dl"/></svg>下載戶籍區明細</button></div>
+<div class="originScroll" tabindex="0" role="region" aria-label="依就醫者戶籍區排列的統計與模擬結果">
+<table><thead><tr><th scope="col">戶籍區</th><th scope="col">2024 就醫者</th><th scope="col">其中 65 歲以上</th><th scope="col">原超時</th><th scope="col">新增涵蓋</th><th scope="col">仍超時</th><th scope="col">未估</th></tr></thead><tbody id="originRows"></tbody></table></div>
+<p class="small">就醫人數與其中的長者人數取自衛福部年報。車程相關欄位皆為推估，分別四捨五入。未估者不計入超時或新增涵蓋。</p>
+</details>
 <details id="sensitive"><summary>讀懂估計值與選址限制</summary><div id="sensitiveBody"></div></details>
-<footer><span>台灣健康圖譜 · 設點試算　2025 年底人口 ／ 2026-11-29 方案名冊 ／ 2026-12-13 道路</span><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></footer>
+<footer><span>台灣健康圖譜 · 設點試算　2024 年就醫 ／ 2025 年底人口 ／ 2026-11-29 方案名冊 ／ 2026-12-13 道路</span><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></footer>
 </div>
 </main>
 <div id="toast" role="status" hidden></div>
 <dialog id="method"><div class="between dialoghead"><h2>計算方式與資料來源</h2><button aria-label="關閉" id="close">×</button></div><article>
 <h3>只計入第一次進入門檻的人口</h3>
-<p>每個 100 公尺格心各算兩條最短汽車車程。一條通往原有院所中最快能抵達的一家，另一條通往選定的新址。如果原本超過門檻、增設後在門檻內（含等於），就計入該格的戶籍人口權重。原本就能抵達的人不重複計算。兩種族群分開排名，65 歲以上是全體的一部分。</p>
+<p>每個 100 公尺格心各算兩條最短汽車車程。一條通往原有院所中最快能抵達的一家，另一條通往選定的新址。如果原本超過門檻、增設後在門檻內（含等於），就計入該格的戶籍人口權重。原本就能抵達的人不重複計算。三種族群分開排名，長者和糖尿病就醫者都包含在全體居民內，兩者可能重疊。</p>
 <p>若以 15 分鐘為門檻，原要 22 分鐘、現在 12 分鐘，計入新增涵蓋。原要 14 分鐘、現在 5 分鐘，雖然省時，仍不計入。全市指臺中市，新增效益可跨行政區。5、10、15、20、30 分鐘均為可調的規劃假設。</p>
+<h3>糖尿病就醫者如何估算？</h3>
+<p>採用與臺中雙區圖譜相同的 <a target="_blank" rel="noopener noreferrer" href="https://dep.mohw.gov.tw/dos/lp-5103-113.html">衛福部 113 年全民健康保險醫療統計年報</a>（<a target="_blank" rel="noopener noreferrer" href="https://www.mohw.gov.tw/dl-98350-9e88b779-7618-4bed-a359-b1d1af838048.html">2024 年原始資料 ZIP</a>，第十三份統計表的表 25）。統計本國籍民眾在 2024 年因糖尿病相關診斷（ICD-10-CM E08–E13）就醫的人數，按病人戶籍區歸戶，涵蓋門診、住院與急診，不限主診斷。同一人同一疾病全年只計一次。</p>
+<p>臺中 29 區合計 285,858 人，含 149,508 位年滿 65 歲者。表 25 第 65 至 93 列，取 B 欄總計及 N 欄 65 歲以上，依第 6 列中文與第 8 列英文年齡分組，並以男女及全市合計交叉核對。</p>
+<p>就醫統計只到行政區。每區分成未滿 65 歲與 65 歲以上兩組。各組就醫人數乘以「格內同齡居民 ÷ 該區同齡居民」，再合計兩組。例如某區有 1,000 位年滿 65 歲的糖尿病就醫者，某里占該區同齡居民的 10%，就分配約 100 人。此假設保留各區就醫總數，也反映各里年齡結構。同區同齡者的就醫比例假設相同。</p>
+<p>只加總從超時變為門檻內的格網，跨區受惠依各格戶籍區分配。2024 年就醫人數、2025 年人口與 2026 年院所及路網分屬不同年份。戶籍地可能與居住地不同。模型未使用個人住址，無法推估實際看診、方案收案、全體確診人數或盛行率。「65 歲以上」選項涵蓋全體年長居民。</p>
 <h3>人口是估計分布</h3>
 <p>依<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/dataset/77132">內政部戶政司 2025 年 12 月村里戶數、單一年齡人口（新增區域代碼）</a>與<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/dataset/130549">內政部地政司 2025 年 10 月村里界歷史圖資（國土測繪中心）</a>，核對臺中 625 里、2,868,465 名居民，其中 499,029 名年滿 65 歲。採用歐盟 JRC <a target="_blank" rel="noopener noreferrer" href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php">GHS-POP R2023A</a> 2025 年投影格網，將里人口依格網權重分配至 86,782 個有權重格心。假設同里長者的空間分布與全體一致。格心不代表住家位置。</p>
 <h3>現有服務與候選地點</h3>
@@ -111,13 +124,13 @@
 <p>採<a target="_blank" rel="noopener noreferrer" href="https://download.geofabrik.de/asia/taiwan.html">Geofabrik 臺灣道路快照</a>（2026-12-13，© OpenStreetMap contributors，ODbL）。沿可行車方向計算最短時間，保留單行道。起點及既有院所投影至可往返路網的一般道路，250 公尺內無法接路者列為未估，不計入超時或受惠，仍保留在總人口。未計格心接到道路前的時間。</p>
 <p>模型時速依道路類別設定。高速公路 90、快速幹道 65、主要道路 44、次要道路 40、三級道路 35、未分類道路 28、住宅道路 24、服務道路 15、生活街道 12 公里。若標示速限較低則採較低者。抵達有號誌的節點加 12 秒，停車再開節點加 3 秒。「增加 25%」將所有車程乘以 1.25，現有與新增一併調整。未完整模擬禁轉、僅供目的地通行、即時壅塞、山路中斷或停車。地圖路線僅作教學示例。</p>
 <h3>排名怎麼看</h3>
-<p>每個候選路口都單獨增設一家。以未取整的人口估計排序，計至百萬分之一人消除浮點尾差。同分時參考另一族群，再依固定路口順序選代表。畫面人數取整，各列可能有尾差。所有情境獨立，無法把兩地數字相加。300 公尺重算使用同里分組的代表格心，僅用來測試空間尺度影響。</p>
-<p>只比較戶籍居民的汽車可近性。無法推算糖尿病患者數、預期來診量、醫療成效或營運收益。頁面不要求定位。試算在瀏覽器內執行，分享連結僅包含公開候選地點、行政區、情境與示例格網，不包含搜尋文字。</p>
+<p>每個候選路口都單獨增設一家。以未取整的人口估計排序，計至百萬分之一人消除浮點尾差。同分時，全體居民排序再看長者人數，其他排序再看全體居民人數，最後依固定路口順序選代表。畫面人數取整，各列可能有尾差。所有情境獨立，無法把兩地數字相加。300 公尺重算使用同里分組的代表格心，僅用來測試空間尺度影響。</p>
+<p>模型只評估汽車可近性，無法推算預期來診量、醫療成效或營運收益。頁面不要求定位。試算在瀏覽器內執行，分享連結僅包含公開候選地點、行政區、情境與示例格網，不包含搜尋文字。</p>
 <h3>資料下載與授權</h3>
 <p>人口、村里界與方案名冊依<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>釋出，使用者遵守條款即可利用。<a target="_blank" rel="noopener noreferrer" href="../../accessibility/taiwan/sources.json">院所參考座標的來源與核對方式</a>沿用圖譜資料。選址與模型結果由本站試算。</p>
 <p>Schiavina、Freire、Carioli 與 MacManus（2023），歐盟執委會 JRC <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a>，依<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a>使用，已按戶籍人口重新分配權重。</p>
 <p>道路、河川及車行路網 © <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。本版擷取、簡化路線並建立車行路網。衍生路網依<a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/"> ODbL 1.0 </a>提供，其他獨立資料及程式各依其授權。</p>
-<p class="files"><a href="places-20261227.bin" download>地圖及欄位定義</a><a href="network-20261227.bin" download>路網與試算資料</a><a target="_blank" rel="noopener noreferrer" href="format.txt">資料讀取說明</a><a target="_blank" rel="noopener noreferrer" href="../../accessibility/vendor/LICENSE-leaflet.txt">Leaflet 授權</a></p>
+<p class="files"><a href="places-20261227.bin" download>地圖及欄位定義</a><a href="network-20261227.bin" download>路網與試算資料</a><a href="diabetes-2024.bin" download>就醫者試算資料</a><a target="_blank" rel="noopener noreferrer" href="format.txt">資料讀取說明</a><a target="_blank" rel="noopener noreferrer" href="../../accessibility/vendor/LICENSE-leaflet.txt">Leaflet 授權</a></p>
 </article></dialog>
 <script src="../../accessibility/vendor/leaflet.js"></script>
-<script src="siting.js?v=20261227"></script></body></html>
+<script src="siting.js?v=dm2024-1"></script></body></html>

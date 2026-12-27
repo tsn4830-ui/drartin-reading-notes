@@ -48,6 +48,72 @@ dialog{padding:0;width:min(94%,680px);max-height:85dvh;border:0;border-radius:16
  .param:not(:first-child) .seg button{font-size:11px;padding-inline:4px}
  .mapbadge{font-size:11px}
 }
+/* Three comparable objectives. Highlight the ranking measure independently of the row being inspected. */
+#list button,.listhead{grid-template-columns:34px minmax(0,1fr) minmax(60px,18%) 70px 73px 85px}
+.listhead span:nth-last-child(-n+3){text-align:right}
+#list[data-focus="0"] :is(button,.listhead)>:nth-child(4),#list[data-focus="1"] :is(button,.listhead)>:nth-child(5),#list[data-focus="2"] :is(button,.listhead)>:nth-child(6){color:#00675a;font-weight:750}
+#list .listhead span{white-space:nowrap}
+#patientHint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 0;padding:0 5px;color:#415f69;font-size:14px}
+#patientHint strong{color:#126254}
+#patientHint button{padding:3px 0}
+#origins{scroll-margin-top:10px}
+.originTop{flex-wrap:wrap;gap:5px 12px;margin:8px 0 10px}
+.originTop p{margin:0}
+.originScroll{max-height:386px;overflow:auto;border:1px solid var(--rule);border-radius:10px}
+.originScroll table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.originScroll :is(th,td){padding:10px 15px;border-bottom:1px solid var(--rule)}
+.originScroll thead th{position:sticky;top:0;color:var(--muted);background:#f2f7f7;z-index:1}
+.originScroll tr>:first-child{position:sticky;left:0;background:white;text-align:left}
+.originScroll thead tr>:first-child{z-index:2;background:#f2f7f7}
+.originScroll tbody tr:first-child>*{background:#e9f6f1;font-weight:700}
+.originScroll tr>:nth-child(5){color:#006657;font-weight:700}
+.originScroll tbody tr:hover>*{background:#f0f9f7}
+#originCsv{padding:4px 0}
+@media(max-width:1320px){
+ .filters{padding-inline:14px}
+ .filters .seg button{padding-inline:9px}
+ .param strong svg{display:none}
+ .param{gap:6px}
+ #time button{min-width:34px}
+}
+@media(max-width:1180px){
+ #list button,.listhead{grid-template-columns:24px minmax(0,1fr) 13% 64px 64px 74px;gap:5px;padding-inline:4px}
+}
+@media(min-width:751px) and (max-width:1080px){
+ .filters{display:grid;grid-template-columns:auto auto auto;align-items:end}
+ .filters .param{display:grid;grid-template-columns:auto auto;justify-content:start;gap:5px}
+ .filters .param strong{grid-column:1/-1}
+ .filters .seg button{font-size:13px;padding-inline:7px}
+ #time button{min-width:30px}
+}
+@media(max-width:750px){
+ .filters{display:grid;grid-template-columns:1fr;gap:6px}
+ .filters .param{flex-wrap:nowrap;gap:6px;width:100%}
+ .filters .param strong{width:auto;min-width:56px}
+ .filters .param strong svg{display:none}
+ .filters .param .seg{flex:1;min-width:0}
+ .filters .param:not(:first-child) .seg button{padding-inline:6px;flex:1 1 auto}
+ #patientHint{font-size:13px;display:block;padding-inline:2px;margin-top:10px}
+ #patientHint button{font-size:13px}
+ #origins{padding:14px 12px}
+ .originScroll :is(th,td){padding:9px 10px}
+ #list button,.listhead{grid-template-columns:22px minmax(0,1fr) 58px 62px 65px;gap:3px;font-size:12px}
+ #list .vbar,.listhead span:nth-child(3){display:none}
+}
+@media(max-width:400px){
+ #list button,.listhead{grid-template-columns:19px minmax(0,1fr) 49px 55px 59px;font-size:11.5px;padding-inline:1px}
+ .filters .param strong{min-width:48px;font-size:12px}
+ .filters .param:not(:first-child) .seg button{padding-inline:4px}
+ .filters .seg button{font-size:12px}
+ #time button{min-width:24px;padding-inline:4px}
+}
+@media(max-width:355px){
+ #list button,.listhead{grid-template-columns:18px minmax(0,1fr) 46px 50px 54px;font-size:10.5px;gap:2px}
+ .filters .param:not(:first-child) .seg button{font-size:11px;padding-inline:2px}
+}
+.barrow{grid-template-columns:minmax(0,1.1fr) 1fr 68px}
+.barrow b{white-space:nowrap}
+#complement{font-size:13px;text-wrap:balance}
 
 header{background:#123f39}
 header a{color:#fff;text-decoration:none}
