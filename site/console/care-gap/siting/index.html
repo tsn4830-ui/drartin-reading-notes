@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://radar.drtsengshihting.com/console/care-gap/siting/">
 <link rel="icon" href="../../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../../accessibility/vendor/leaflet.css">
-<link rel="stylesheet" href="siting.css?v=dm2024-2">
+<link rel="stylesheet" href="siting.css?v=xiangshang-1">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="dl" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
@@ -74,7 +74,7 @@
 <div class="scale" id="scale"></div>
 </div>
 <div class="legend" id="legend"></div>
-<div class="mapactions between"><button id="choose" aria-pressed="false"><svg><use href="#pin"/></svg>在地圖上選址</button><div id="tip"></div></div>
+<div class="mapactions between"><div class="row"><button id="choose" aria-pressed="false"><svg><use href="#pin"/></svg>在地圖上選址</button><button id="campus" aria-pressed="false" aria-controls="map" title="查看原有院所，保留目前的新址選擇">光田向上院區</button></div><div id="tip" aria-live="polite"></div></div>
 </div>
 <aside class="panel mainresult" aria-live="polite">
 <div class="between"><span class="tag" id="rank"></span><button id="best" class="text">回到全市最佳</button></div>
@@ -130,7 +130,8 @@
 <h3>人口是估計分布</h3>
 <p>依<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/dataset/77132">內政部戶政司 2025 年 12 月村里戶數、單一年齡人口（新增區域代碼）</a>與<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/dataset/130549">內政部地政司 2025 年 10 月村里界歷史圖資（國土測繪中心）</a>，核對臺中 625 里、2,868,465 名居民，其中 499,029 名年滿 65 歲。採用歐盟 JRC <a target="_blank" rel="noopener noreferrer" href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php">GHS-POP R2023A</a> 2025 年投影格網，將里人口依格網權重分配至 86,782 個有權重格心。假設同里長者的空間分布與全體一致。格心不代表住家位置。</p>
 <h3>現有服務與候選地點</h3>
-<p>採用原圖譜已定位的<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/dataset/39263">衛生福利部中央健康保險署醫療給付改善方案院所－糖尿病</a>（2026-11-29 快照）。市內 237 個機構代碼、232 個不同座標，另納入距臺中人口格網約 46 公里內的 295 筆外縣市紀錄。每機構只採一個參考點，包括光田等有多個登記門牌的機構。28 筆市內多門牌院所可能使部分地區缺口被高估。未計入即時門診、收案量及其他糖尿病服務。</p>
+<p>採用原圖譜已定位的<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/dataset/39263">衛生福利部中央健康保險署醫療給付改善方案院所－糖尿病</a>（2026-11-29 快照）。市內 237 個機構代碼、232 個不同座標，另納入距臺中人口格網約 46 公里內的 295 筆外縣市紀錄。市內有 28 家院所登記多個門牌，每個機構只採一個參考點，可能高估部分地區的缺口。未計入即時門診、收案量及其他糖尿病服務。</p>
+<p><strong>光田綜合醫院以<a target="_blank" rel="noopener noreferrer" href="https://www.ktgh.com.tw/ktgh/About/Traffic">向上院區</a>為主</strong>（臺中市沙鹿區向上路七段 127 號）。本模擬採用向上路七段的院前道路點估算車程，同一健保代碼下的沙田路院址不另計。此點未經現場勘查，無法代表特定門診入口。原圖譜的院所查詢與資源缺口地圖仍顯示健保登記參考點。</p>
 <p>從市內 29 區的道路節點取 22,613 個候選路口，分布於 623 里。至少三條合格路段相接，至少一條有名稱或編號，距有人口權重的格心不超過 500 公尺。候選路段排除高速公路、快速道路類別、匝道、橋上與隧道等。以原始里界判斷所屬地區。地圖點選會吸附至附近候選路口。未審查土地使用、現場進出、醫事人力與院所意願。</p>
 <h3>道路與時間假設</h3>
 <p>採<a target="_blank" rel="noopener noreferrer" href="https://download.geofabrik.de/asia/taiwan.html">Geofabrik 臺灣道路快照</a>（2026-12-13，© OpenStreetMap contributors，ODbL）。沿可行車方向計算最短時間，保留單行道。起點及既有院所投影至可往返路網的一般道路，250 公尺內無法接路者列為未估，不計入超時或受惠，仍保留在總人口。未計格心接到道路前的時間。</p>
@@ -139,11 +140,11 @@
 <p>每個候選路口都單獨增設一家。以未取整的人口估計排序，計至百萬分之一人消除浮點尾差。同分時，全體居民排序再看長者人數，其他排序再看全體居民人數，最後依固定路口順序選代表。畫面人數取整，各列可能有尾差。所有情境獨立，無法把兩地數字相加。300 公尺重算使用同里分組的代表格心，僅用來測試空間尺度影響。</p>
 <p>模型只評估汽車可近性，無法推算預期來診量、醫療成效或營運收益。頁面不要求定位。試算在瀏覽器內執行，分享連結僅包含公開候選地點、行政區、情境與示例格網，不包含搜尋文字。</p>
 <h3>資料下載與授權</h3>
-<p>人口、村里界與方案名冊依<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>釋出，使用者遵守條款即可利用。<a target="_blank" rel="noopener noreferrer" href="../../accessibility/taiwan/sources.json">院所參考座標的來源與核對方式</a>沿用圖譜資料。選址與模型結果由本站試算。</p>
+<p>人口、村里界與方案名冊依<a target="_blank" rel="noopener noreferrer" href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>釋出，使用者遵守條款即可利用。<a target="_blank" rel="noopener noreferrer" href="../../accessibility/taiwan/sources.json">院所參考座標的來源與核對方式</a>沿用圖譜資料，光田改用向上院區院前道路點。選址與模型結果由本站試算。</p>
 <p>Schiavina、Freire、Carioli 與 MacManus（2023），歐盟執委會 JRC <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a>，依<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a>使用，已按戶籍人口重新分配權重。</p>
 <p>道路、河川及車行路網 © <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。本版擷取、簡化路線並建立車行路網。衍生路網依<a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/"> ODbL 1.0 </a>提供，其他獨立資料及程式各依其授權。</p>
-<p class="files"><a href="places-20261227.bin" download>地圖及欄位定義</a><a href="network-20261227.bin" download>路網與試算資料</a><a href="diabetes-2024.bin" download>就醫者試算資料</a><a target="_blank" rel="noopener noreferrer" href="format.txt">資料讀取說明</a><a target="_blank" rel="noopener noreferrer" href="../../accessibility/vendor/LICENSE-leaflet.txt">Leaflet 授權</a></p>
+<p class="files"><a href="places-20261227.bin?v=70f530ed6a0e88" download>地圖及欄位定義</a><a href="network-20261227.bin?v=70f530ed6a0e88" download>路網與試算資料</a><a href="diabetes-2024.bin?v=70f530ed6a0e88" download>就醫者試算資料</a><a target="_blank" rel="noopener noreferrer" href="format.txt?v=70f530ed6a0e88">資料讀取說明</a><a target="_blank" rel="noopener noreferrer" href="../../accessibility/vendor/LICENSE-leaflet.txt">Leaflet 授權</a></p>
 </article></dialog>
-<script src="rankings.js?v=dm2024-2"></script>
+<script src="rankings.js?v=xiangshang-1"></script>
 <script src="../../accessibility/vendor/leaflet.js"></script>
-<script src="siting.js?v=dm2024-2"></script></body></html>
+<script src="siting.js?v=xiangshang-1"></script></body></html>

@@ -10,7 +10,7 @@ let D,A={},map,canvas,X,weights,G,C,V,F,lookup,sites,scoreOrder,ranking,baseline
 const S={m:15,age:0,delay:0,mode:'gain',list:'district',pick:false,view:'near',size:50};
 const show=(sel,val)=>$(sel).textContent=val;
 const color={gain:'#e86021',within:'#168579',outside:'#96618c',unknown:'#828d92',old:'#355e9d',new:'#d9561a',site:'#d94c17'};
-let delayId;
+let delayId,xiangshang;
 function notify(t){show('toast',t);$('toast').hidden=false;clearTimeout(delayId);delayId=setTimeout(()=>$('toast').hidden=true,3000)}
 const minutes=[5,10,15,20,30], idx=(m=S.m)=>minutes.indexOf(m)*2+(1-S.delay);
 const dmScore=(i,j,variant=0)=>A.dm[(i*10+j)*3+variant];
@@ -48,14 +48,14 @@ function sync(q,key,n){
 /* Public edition. Only same-origin data, no user coordinates or free-form searches in links. */
 const sourceParams = new URLSearchParams(location.search);
 // Persist only the three static, versioned public tables. Neither queries nor user inputs enter this cache.
-const graphCache=(async()=>{try{return await caches.open('taichung-public-grid-df5ce38d8b87a4')}catch{return null}})();
+const graphCache=(async()=>{try{return await caches.open('taichung-public-grid-70f530ed6a0e88')}catch{return null}})();
 const links = {region:'../../taichung/',gap:'../'};
-let pairNames=[], received=0, totalBytes=18229507;
+let pairNames=[], received=0, totalBytes=18217033;
 const buttonsLoading=['export','copyScenario'];
 buttonsLoading.forEach(id=>$(id).disabled=true);
 async function readTable(path, expected) {
   const cache=await graphCache;
-  const key=new URL(path,location.href).href;
+  const key=new URL(path+'?v=70f530ed6a0e88',location.href).href;
   const hit=cache?await cache.match(key).catch(()=>null):null;
   const response=hit||await fetch(key,{credentials:'omit'});
   if(!response.ok)throw Error('資料暫時無法使用 '+response.status);
@@ -118,6 +118,7 @@ function restoreSelection(){
     setMode(mode,qs.has('grid')&&cur.gain.includes(g)?g:undefined);
   }else if(mode==='now')setMode(mode);
   if(qs.get('view')==='all'){$('city').click()}
+  if(qs.get('view')==='xiangshang')setMode('now',undefined,'xiangshang');
   buttonsLoading.forEach(id=>$(id).disabled=false);
 }
 function scenarioUrl(){
@@ -125,7 +126,7 @@ function scenarioUrl(){
   u.search=new URLSearchParams({v:1,m:S.m,age:S.age===1?'65':'all',delay:S.delay?'25':'0',site:selected,layer:S.mode});
   if(S.age===2)u.searchParams.set('focus','diabetes');
   if(S.mode==='route')u.searchParams.set('grid',paths.i);
-  if(S.view==='all')u.searchParams.set('view','all');
+  if(S.view!=='near')u.searchParams.set('view',S.view);
   if(pairNames.length){u.searchParams.set('a',pairNames[0]);u.searchParams.set('b',pairNames[1])}
   return u.href;
 }
@@ -142,7 +143,7 @@ function failed(e){
 }
 
 async function boot(){
-  const [meta,buf,dm]=await Promise.all([readTable('places-20261227.bin',4696659),readTable('network-20261227.bin',36866224),readTable('diabetes-2024.bin',5427120)]);
+  const [meta,buf,dm]=await Promise.all([readTable('places-20261227.bin',4696651),readTable('network-20261227.bin',36865968),readTable('diabetes-2024.bin',5427120)]);
   D=JSON.parse(new TextDecoder().decode(meta));let off=0;
   for(const [name,[dtype,n,delta]] of Object.entries(D.cols)){
     let ctor=dtype==='f8'?Float64Array:Int32Array;
@@ -153,6 +154,8 @@ async function boot(){
   C=D.c;V=D.v;F=D.f;G=A.baseline.length;sites=C.map((c,i)=>i);
   C.forEach((c,i)=>{c.find=norm(at(i)+street(i))});
   lookup=new Map(F.map(f=>[f.node,f]));
+  xiangshang=F.find(f=>f.code==='0936050029');
+  if(!xiangshang?.n.includes('向上院區'))throw Error('光田院區資料版本不符');
   prepareVisits(dm);points=new Int32Array(G);prepareMap();
   $('load').hidden=true;$('app').hidden=false;
   initContext();initMap();refresh();restoreSelection();
@@ -327,18 +330,24 @@ function explain(){
     [[color.within,'原已涵蓋'],...(S.mode==='gain'?[[color.gain,'新增涵蓋']]:[]),[color.outside,S.mode==='now'?'超過門檻':'仍超時'],[color.unknown,'未估'],['cross','原有院所']];
   $('legend').innerHTML=keys.map(([c,t])=>`<span><i class="${c==='cross'?'cross':routeMode?'line':''}" style="background:${c==='cross'?'#3b6288':c}"></i>${t}</span>`).join('');
   show('tip',S.pick?'深藍小點是候選路口。放大後點選，系統會選用最近路口。':routeMode?`${paths.from.t}${paths.from.name}一個格心，原往${paths.facility.n}。點橙色格可更換示例。`:S.mode==='now'?'點人口格網看現況。顏色越深代表'+(S.age===2?'推估就醫者':'人口')+'越多。':'點橙色格看車程。顏色越深代表'+(S.age===2?'推估就醫者':'人口')+'越多。');
+  $('campus').setAttribute('aria-pressed',String(S.view==='xiangshang'));
+  if(S.view==='xiangshang'&&!S.pick){
+    show('mapbadge','光田向上院區 · 現有院所');
+    show('tip','沙鹿區向上路七段 127 號。以院前道路估算車程，光田只計一次。');
+  }
   show('city',S.view==='all'?'設點近景':'全市總覽');
 }
-function setMode(mode,i){
+function setMode(mode,i,view='near'){
   if(mode==='route'&&!cur.gain.length)return;
-  S.mode=mode;S.view='near';S.pick=false;$('map').classList.remove('pick');$('choose').setAttribute('aria-pressed','false');
+  S.mode=mode;S.view=view;S.pick=false;$('map').classList.remove('pick');$('choose').setAttribute('aria-pressed','false');
   sync('[data-mode]','mode',mode);document.querySelector('[data-mode=route]').disabled=!cur.gain.length;
   if(mode==='route')route(i);
   explain();frameMap();
 }
 function frameMap(){
   const p=C[selected];
-  if(S.view==='all')map.fitBounds([[23.999,120.45],[24.442,121.453]],{paddingTopLeft:[15,41],paddingBottomRight:[36,40],animate:false});
+  if(S.view==='xiangshang')map.setView([xiangshang.y,xiangshang.x],14.3,{animate:false});
+  else if(S.view==='all')map.fitBounds([[23.999,120.45],[24.442,121.453]],{paddingTopLeft:[15,41],paddingBottomRight:[36,40],animate:false});
   else{
     const box=L.latLngBounds([ll(selected)]);
     if(S.mode==='route'){for(const a of paths.old.concat(paths.new))box.extend([a[1],a[0]])}
@@ -463,7 +472,12 @@ function draw(){
   }
   for(const f of F){
     const x=px(f.x),y=py(f.y);if(x<0||x>w||y<0||y>h)continue;
-    const size=z<11?3.5:7.5;
+    const mainCampus=f===xiangshang&&S.view==='xiangshang'&&!S.pick;
+    const size=mainCampus?11:z<11?3.5:7.5;
+    if(mainCampus){
+      X.beginPath();X.arc(x,y,17,0,2*Math.PI);X.lineWidth=2;X.strokeStyle='#355e9d';X.stroke();
+      text('光田向上院區',x,y-36,13,'white',color.old,true)
+    }
     X.beginPath();X.arc(x,y,size,0,2*Math.PI);X.fillStyle='#375d84';X.fill();X.strokeStyle='white';X.lineWidth=1.1;X.stroke();
     if(z>=11){X.lineWidth=1.8;X.beginPath();X.moveTo(x-4,y);X.lineTo(x+4,y);X.moveTo(x,y-4);X.lineTo(x,y+4);X.stroke()}
 
@@ -494,10 +508,11 @@ function draw(){
   const mx=x=>8+(x-120.45)*290,my=y=>144-(y-24)*312;
   for(const d of D.districts){
     Y.beginPath();for(const ring of d.rings)ring.forEach(([x,y],j)=>{if(j===0)Y.moveTo(mx(x),my(y));else Y.lineTo(mx(x),my(y))});
-    Y.fillStyle=d.n===vOf(selected).t?'#addccd':'#e0eeeb';Y.fill('evenodd');Y.strokeStyle='#6b968f';Y.stroke();
+    Y.fillStyle=d.n===(S.view==='xiangshang'?xiangshang.d:vOf(selected).t)?'#addccd':'#e0eeeb';Y.fill('evenodd');Y.strokeStyle='#6b968f';Y.stroke();
   }
-  if(S.view==='near'){Y.strokeStyle='#264d65';Y.lineWidth=2.5;Y.strokeRect(mx(west),my(north),mx(east)-mx(west),my(south)-my(north))}
-  Y.beginPath();Y.arc(mx(sel.x),my(sel.y),7,0,2*Math.PI);Y.fillStyle=color.site;Y.fill();Y.strokeStyle='#fff';Y.lineWidth=2;Y.stroke();
+  if(S.view!=='all'){Y.strokeStyle='#264d65';Y.lineWidth=2.5;Y.strokeRect(mx(west),my(north),mx(east)-mx(west),my(south)-my(north))}
+  const focus=S.view==='xiangshang'?xiangshang:sel;
+  Y.beginPath();Y.arc(mx(focus.x),my(focus.y),7,0,2*Math.PI);Y.fillStyle=focus===xiangshang?color.old:color.site;Y.fill();Y.strokeStyle='#fff';Y.lineWidth=2;Y.stroke();
 }
 
 
@@ -510,7 +525,7 @@ const settings=()=>[S.m,ftime(),scaleName()];
 const titles=['門檻（分鐘）','車程倍數','排名目標'];
 function exportList(){
  const arr=[[...titles,'區級排名','設點區','里','路段','緯度','經度','新增涵蓋居民','其中65歲以上居民','新增涵蓋糖尿病就醫者估計','同區同分路口數','是否為目前選址','依據']];
- ranking.forEach(i=>arr.push([...settings(),1+ranking.filter(k=>score(k)>score(i)).length,vOf(i).t,vOf(i).name,street(i),...ll(i),value(i,idx(),0).toFixed(3),value(i,idx(),1).toFixed(3),value(i,idx(),2).toFixed(3),sites.filter(k=>vOf(k).t===vOf(i).t&&score(k)===score(i)).length,i===selected?'是':'否','2024 年糖尿病就醫人數依戶籍區分齡推估，2025 戶籍人口，2026-11-29 名冊，OSM 2026-12-13。每案各增一家，效益不可相加。']));
+ ranking.forEach(i=>arr.push([...settings(),1+ranking.filter(k=>score(k)>score(i)).length,vOf(i).t,vOf(i).name,street(i),...ll(i),value(i,idx(),0).toFixed(3),value(i,idx(),1).toFixed(3),value(i,idx(),2).toFixed(3),sites.filter(k=>vOf(k).t===vOf(i).t&&score(k)===score(i)).length,i===selected?'是':'否','2024 年糖尿病就醫人數依戶籍區分齡推估，2025 戶籍人口，2026-11-29 名冊，OSM 2026-12-13。每案各增一家，效益不可相加。光田採向上院區。']));
  csv('臺中29區最佳據點_'+S.m+'分_'+scaleName()+'_'+ftime(),arr)
 }
 function originReport(){
@@ -531,7 +546,7 @@ function originReport(){
 }
 function downloadOrigins(){
   const rows=[[...titles,'設點位置','緯度','經度','就醫者戶籍區','2024糖尿病就醫人數','其中65歲以上','原已涵蓋估計','原超時估計','新增涵蓋估計','仍超時估計','未估','說明']];
-  for(const z of originTotals)rows.push([...settings(),at(selected)+street(selected),...ll(selected),z.t,z.d.p,z.d.h,...[z.d.p-z.over-z.missing,z.over,z.gain,Math.max(0,z.over-z.gain),z.missing].map(q=>q.toFixed(6)),'2024 健保年報表25，依2025年戶籍區同齡人口比例分配，2026年院所及路網。']);
+  for(const z of originTotals)rows.push([...settings(),at(selected)+street(selected),...ll(selected),z.t,z.d.p,z.d.h,...[z.d.p-z.over-z.missing,z.over,z.gain,Math.max(0,z.over-z.gain),z.missing].map(q=>q.toFixed(6)),'2024 健保年報表25，依2025年戶籍區同齡人口比例分配，2026年院所及路網。光田採向上院區。']);
   csv('臺中糖尿病就醫者戶籍區_'+at(selected)+'_'+S.m+'分_'+ftime(),rows);
 }
 function villages(){
@@ -542,7 +557,7 @@ function villages(){
    else if(b>cut()){z[0]+=A.w0[g];z[1]+=A.w1[g];z[4]+=A.w2[g]}
  }
  const arr=[[...titles,'設點位置','緯度','經度','居民行政區','里','里居民','其中長者','原超時全齡','原超時長者','未估全齡','未估長者','新增涵蓋全齡','新增涵蓋長者','2024糖尿病就醫者分配估計','原超時就醫者估計','未估就醫者','新增涵蓋就醫者估計','資料依據']];
- V.forEach((v,i)=>arr.push([...settings(),at(selected)+street(selected),...ll(selected),v.t,v.name,v.n,v.e,...[...pre[i].slice(0,4),...cur.vpop[i].slice(0,2),dmByVillage[i].n,pre[i][4],pre[i][5],cur.vpop[i][2]].map(x=>x.toFixed(6)),'2024 年糖尿病就醫人數按戶籍區分齡推估，2025 戶籍人口，2026-11-29 方案名單。就醫者與長者皆含於全齡，兩者可能重疊。']));
+ V.forEach((v,i)=>arr.push([...settings(),at(selected)+street(selected),...ll(selected),v.t,v.name,v.n,v.e,...[...pre[i].slice(0,4),...cur.vpop[i].slice(0,2),dmByVillage[i].n,pre[i][4],pre[i][5],cur.vpop[i][2]].map(x=>x.toFixed(6)),'2024 年糖尿病就醫人數按戶籍區分齡推估，2025 戶籍人口，2026-11-29 方案名單。光田採向上院區。就醫者與長者皆含於全齡，兩者可能重疊。']));
  csv('臺中各里受惠_'+at(selected)+'_'+S.m+'分_'+ftime(),arr)
 }
 $('originCsv').onclick=downloadOrigins;
@@ -554,12 +569,18 @@ function scrollResults(){
 function reset(){Object.assign(S,{m:15,delay:0,age:0});refresh()}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- for(const k of ['m','delay','age'])if(d[k]!=null){const fromTable=!!b.closest('#scenarios');S[k]=Number(d[k]);refresh();if(fromTable)scrollResults();return}
+ for(const k of ['m','delay','age'])if(d[k]!=null){
+   const fromTable=!!b.closest('#scenarios'),keepCampus=S.view==='xiangshang'&&!fromTable;
+   S[k]=Number(d[k]);refresh();
+   if(keepCampus)setMode('now',undefined,'xiangshang');
+   if(fromTable)scrollResults();return
+ }
  if(d.i!=null){S.mode='gain';chooseSite(+d.i,false);scrollResults()}
  if(d.mode)setMode(d.mode);
  if(d.list){$('find').value='';S.list=d.list;S.size=50;$('list').scrollTop=0;makeList()}
 });
 $('city').onclick=$('inset').onclick=()=>{S.view=S.view==='all'?'near':'all';explain();frameMap()};
+$('campus').onclick=()=>S.view==='xiangshang'?setMode('gain'):setMode('now',undefined,'xiangshang');
 $('best').onclick=()=>{S.mode='gain';chooseSite(scoreOrder[0]);scrollResults()};
 $('choose').onclick=()=>setPick(!S.pick);
 $('restart').onclick=reset;

@@ -114,6 +114,12 @@ dialog{padding:0;width:min(94%,680px);max-height:85dvh;border:0;border-radius:16
 .barrow{grid-template-columns:minmax(0,1.1fr) 1fr 68px}
 .barrow b{white-space:nowrap}
 #complement{font-size:13px;text-wrap:balance}
+#campus{font-size:14px;padding:7px 11px;background:#f2f6fb;color:#31547b;border:1px solid #d3dfec}
+#campus:before{content:"+";font:bold 14px/16px Arial;width:16px;background:#375d84;color:white;border-radius:50%}
+#campus[aria-pressed=true],#campus:hover{background:#375d84;color:white}
+.mapactions{flex-wrap:wrap}
+.mapactions #tip{flex:1 1 235px}
+@media(max-width:600px){#campus{font-size:13px;padding:7px}#campus:before{display:none}}
 
 header{background:#123f39}
 header a{color:#fff;text-decoration:none}

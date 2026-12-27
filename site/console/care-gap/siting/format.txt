@@ -6,7 +6,10 @@ https://www.openstreetmap.org/copyright
 模型只保留檢視基準路線與重算候選點效益所需的路網。勿作導航使用。
 同目錄的 siting.js 為完整的讀取、最短路徑及繪圖範例。
 
-兩個 bin 檔均為 gzip。places-20261227.bin 解壓後為 UTF-8 JSON。
+三個 bin 檔均為 gzip。places-20261227.bin 解壓後為 UTF-8 JSON。
+光田綜合醫院（0936050029）只計向上院區，採用院前道路點（經度 120.563600，緯度 24.206610）。
+地址為臺中市沙鹿區向上路七段 127 號。車程終點與圖譜中風地圖相同，不代表特定門診入口。
+院方交通資訊 https://www.ktgh.com.tw/ktgh/About/Traffic
 districts、villages、roads、rivers 為圖形。v 為里清單，c 為候選點，f 為院所。
 times 為換算後門檻分鐘，對應車程增加 25% 及一般車程交錯排列。
 cols 各欄按 JSON 原始鍵序列出型別、長度、差分編碼旗標。
