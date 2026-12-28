@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>從問題找地圖與 AI 分析入口｜台灣健康圖譜</title>
+<meta name="description" content="比較 22 縣市或臺中 29 區的糖尿病照護、人口密度、高齡占比及四類死因。帶著問題打開地圖，複製可查證的公開資料給 AI。">
+<link rel="icon" href="../branding/dr-tseng-avatar.png">
+<link rel="stylesheet" href="guide.css?v=gd-20261229-575d05c120">
+<script defer src="facts.js?v=gd-20261229-575d05c120"></script>
+<script defer src="guide.js?v=gd-20261229-575d05c120"></script>
+</head>
+<body>
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+<symbol id="icon-spark" viewBox="0 0 24 24"><path d="M13 2c.6 5.9 3.1 8.4 9 9-5.9.6-8.4 3.1-9 9-.6-5.9-3.1-8.4-9-9 5.9-.6 8.4-3.1 9-9Z M5 15v7M1.5 18.5h7"/></symbol>
+<symbol id="icon-look" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="icon-swap" viewBox="0 0 24 24"><path d="M3 7h18l-5-5M21 17H3l5 5"/></symbol>
+<symbol id="icon-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="icon-link" viewBox="0 0 24 24"><path d="m8 13-2 2a4 4 0 1 0 6 6l4-4a4 4 0 0 0 0-6m0 0 2-2a4 4 0 1 0-6-6L8 7a4 4 0 0 0 0 6m1 2 6-6"/></symbol>
+<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 5a4 4 0 0 1 0 7m1 3q5 0 5 6"/></symbol>
+<symbol id="icon-care" viewBox="0 0 24 24"><path d="M3 21V6h18v15M1 21h22M8 6V3h8v3M12 9v8m-4-4h8"/></symbol>
+<symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M1 13h5l4-10 5 18 3-8h5"/></symbol>
+<symbol id="icon-scale" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">跳到內容</a>
+<header><div class="wrap mast">
+<a class="brand" href="../#taiwanEpi"><img src="../branding/dr-tseng-avatar.png" width="46" height="46" alt="Dr.曾"><span>台灣健康圖譜<small>光田綜合醫院・曾士婷醫師</small></span></a>
+<nav aria-label="工具"><a id="finderLink" href="#maps"><svg><use href="#icon-map"/></svg>從問題找地圖</a><a id="aiLink" href="#ai"><svg><use href="#icon-spark"/></svg>AI 分析入口</a></nav>
+<button id="share"><svg><use href="#icon-link"/></svg>複製連結</button>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="intro">
+<div><h1 id="title">從問題找地圖</h1><p id="lead">選擇臨床或管理問題，查看地區差異並開啟對應地圖。</p></div>
+<div class="scope" role="group" aria-label="比較範圍"><button id="tw">全國 22 縣市</button><button id="tc">臺中 29 區</button></div>
+</div>
+<noscript>請啟用 JavaScript 使用互動篩選，或直接開啟<a href="read.html">公開統計表</a>。</noscript>
+<div class="layout" id="layout">
+<div class="side">
+<section id="find" aria-label="問題選單">
+<label class="search"><svg><use href="#icon-look"/></svg><input type="search" id="search" autocomplete="off" maxlength="60" placeholder="搜尋問題，如高齡、腎臟、取栓" aria-label="搜尋地圖問題"></label>
+<div id="matches" role="status"></div>
+<div id="questions"></div>
+<details id="more" open><summary>設點、車程與更多專題</summary><div id="topics"></div></details>
+</section>
+<section id="params" hidden>
+<h2>分析設定</h2>
+<label>討論主題<select id="theme"></select></label>
+<div id="breakdown" hidden>
+<label>第一個死因<select id="d1"></select></label>
+<label>第二個死因<select id="d2"></select></label>
+<div class="duo"><label>資料年度<select id="year"></select></label><label>性別<select id="sex"></select></label></div>
+<label>死亡指標<select id="metric"></select></label>
+</div>
+<p id="scopeNote" class="hint"></p>
+<div class="privacy"><strong>只使用公開地區統計</strong><p>在本機整理資料。請先預覽，再自行貼到慣用的 AI。請勿加入病歷、姓名或住址。</p></div>
+</section>
+</div>
+<section class="sheet" aria-label="兩地比較">
+<div class="pair">
+<label><span class="sa">A</span><select id="a" aria-label="A 地區"></select></label>
+<button id="exchange" aria-label="交換 A 與 B" title="交換 A 與 B"><svg><use href="#icon-swap"/></svg></button>
+<label><span class="sb">B</span><select id="b" aria-label="B 地區"></select></label>
+</div>
+<div id="overview">
+<div id="chooser"></div>
+<div class="story">
+<div class="geoview">
+<div class="maphead"><span id="layer"></span><span class="north">N ↑</span></div>
+<div id="drawing"></div>
+<div id="legend"></div>
+</div>
+<div id="reading" aria-live="polite"></div>
+</div>
+<div class="cta">
+<a class="primary" id="openMap" href="../care-gap/">開啟完整地圖</a>
+<a id="send" href="#ai"><svg><use href="#icon-spark"/></svg>帶入 AI 分析</a>
+</div>
+<div id="compare"></div>
+<div id="picks"></div>
+</div>
+<div id="brief" hidden>
+<div class="brief-title"><div><div class="kicker">比較摘要</div><h2 id="briefHead"></h2></div><a id="analysisMap" href="../care-gap/">查看地圖 ↗</a></div>
+<div id="aiTable"></div>
+<p class="hint" id="interpret"></p>
+<div class="cta"><button class="primary" id="copy"><svg><use href="#icon-copy"/></svg>複製提問與數據</button><button id="download"><svg><use href="#icon-download"/></svg>下載 TXT</button></div>
+<details id="preview"><summary>預覽完整提問、數據與來源</summary><textarea readonly id="prompt" aria-label="完整提問與來源"></textarea></details>
+</div>
+</section>
+</div>
+<details class="source" id="sources"><summary>資料來源、年度與計算方式</summary><div id="methods"></div></details>
+</main>
+<footer class="wrap"><span>台灣健康圖譜 · 曾士婷醫師</span><div><a href="../#taiwanEpi">圖譜首頁</a><a href="read.html">AI 可讀資料表</a><a href="areas.json">公開 JSON</a></div></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="fallback"><form method="dialog"><h2>請手動複製</h2><textarea readonly aria-label="複製內容"></textarea><button>關閉</button></form></dialog>
+</body></html>

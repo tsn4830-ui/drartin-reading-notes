@@ -1,0 +1,17 @@
+/* Shared regional entry points. */
+.guide-band,.guide-links,.gd-density,.gd-density .gd-values{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}
+.guide-band{margin-top:12px;justify-content:space-between}
+.guide-band .workspace-hint{margin:0;flex:1;min-width:min(300px,100%)}
+.guide-links a,.gd-density a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;gap:7px;font-size:15px;line-height:1.4;font-weight:650;color:#14564f;text-decoration:none;padding:8px 14px;background:#fff;border:1px solid #a8c5bc;border-radius:10px}
+.guide-links a:hover,.gd-density a:hover{background:#e2ede8;text-decoration:underline}
+.guide-links a:last-child{color:#fff;background:#14584e;border-color:#14584e}
+.guide-links svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gd-density{background:#edf5f3;padding:13px 16px;border:1px solid #cbded9;border-radius:12px;margin:12px 0 17px;font-size:15px;justify-content:space-between;line-height:1.5}
+.gd-density strong{font-size:16px}.gd-density small{display:block;font-size:13px;color:#46615b}.gd-density .gd-values{gap:12px 28px;font-size:17px;font-variant-numeric:tabular-nums}
+.gd-values .a{color:#98451f}.gd-values .b{color:#116680}.gd-values b{font-weight:700}
+#resourceTable [data-resource$="-populationDensity"]{color:#104e47;font-weight:700}
+#resourceTable tr.gd-row{background:#eff7f3}
+.gd-key{display:inline-flex;margin-right:8px;gap:3px}.gd-key i{width:20px;height:13px;display:block;border-radius:3px}
+.gd-key i:nth-child(1){background:#e8edf8}.gd-key i:nth-child(2){background:#c3cee7}.gd-key i:nth-child(3){background:#95a9d4}.gd-key i:nth-child(4){background:#647eb3}.gd-key i:nth-child(5){background:#3c5284}
+@media(max-width:760px){.guide-band{display:block}.guide-band .workspace-hint{margin:4px 0 9px}.guide-links{gap:8px}.guide-links a{padding:8px 6px;flex:1;font-size:14px}.gd-density{padding:12px;display:grid;grid-template-columns:1fr auto}.gd-density .gd-values{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:15px}.gd-values b{white-space:nowrap}.gd-density a{padding:6px 9px;font-size:14px}}
+@media(max-width:390px){.gd-density .gd-values b span{display:block}.guide-links svg{width:16px}.guide-links a{gap:4px;font-size:13px}}

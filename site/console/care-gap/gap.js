@@ -10,6 +10,8 @@ const pressed=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
 const groups=(data,key)=>many('[data-'+data+']').forEach(b=>pressed(b,b.dataset[data]===key));
 const types={hospital:'醫院',clinic:'診所／基層門診',health_center:'方案衛生所'};
 const defaults={taiwan:['臺中市','臺北市'],taichung:['西屯區','北屯區']};
+/* ATLAS_GUIDE_20261229 */
+const gdAreas={"taiwan":{"新北市":[1970.6209790892544,2052.5667],"臺北市":[8975.38518254435,271.7997],"桃園市":[1928.9064125265982,1220.954],"臺中市":[1295.078398235078,2214.8968],"臺南市":[845.241886136086,2191.6531],"高雄市":[920.8780827733916,2952.1226],"基隆市":[2710.447284513505,132.7589],"新竹市":[4375.694893838464,104.1526],"嘉義市":[4358.007250239898,60.0256],"新竹縣":[418.3674691701489,1427.5369],"苗栗縣":[291.80225904869536,1820.3149],"彰化縣":[1126.4059062021825,1074.396],"南投縣":[113.93846147851811,4106.436],"雲林縣":[504.3171360872045,1290.8326],"嘉義縣":[248.56686152352495,1903.6367],"屏東縣":[281.833086702001,2775.6003],"宜蘭縣":[209.61501150550998,2143.6251],"花蓮縣":[67.58175967643062,4628.5714],"臺東縣":[59.26174409201774,3515.2526],"澎湖縣":[841.1835972509165,126.8641],"金門縣":[918.6118584164161,151.656],"連江縣":[472.9513888888889,28.8]},"taichung":{"豐原區":[3927.958333839187,41.1845],"東勢區":[395.95763437288394,117.4065],"大甲區":[1249.2993752477819,58.5192],"清水區":[1412.4782416952232,64.1709],"沙鹿區":[2506.6237605164556,40.4604],"梧棲區":[3955.760046733193,16.6049],"后里區":[894.9865889430458,58.9439],"神岡區":[1805.4473597854158,35.0445],"潭子區":[4228.830508671281,25.8497],"大雅區":[2923.1215424440543,32.4109],"新社區":[327.76676141064985,68.8874],"石岡區":[750.5559979132918,18.2105],"外埔區":[726.7878490635442,42.4099],"大安區":[638.1068802568922,27.4045],"烏日區":[1894.9754856784753,43.4032],"大肚區":[1493.281516874581,37.0024],"龍井區":[2083.222697481709,38.0377],"霧峰區":[638.5434435280526,98.0779],"太平區":[1669.0725175635398,120.7473],"大里區":[7310.412179056511,28.8758],"和平區":[10.087498863000414,1037.8192],"中區":[20480.51800522549,0.8803],"東區":[8372.731678423348,9.2855],"西區":[19860.45370078188,5.7042],"南區":[18840.986182288074,6.8101],"北區":[20689.71978782288,6.9376],"西屯區":[5974.196106578462,39.8467],"南屯區":[5953.8739130712975,31.2578],"北屯區":[5058.4497810326075,62.7034]}};
 const params=new URLSearchParams(location.search);
 const from=(k,set,fallback)=>set.includes(params.get(k))?params.get(k):fallback;
 const state={scope:from('scope',Object.keys(defaults),'taichung'),mode:from('mode',['pop','visit'],'visit'),
@@ -56,6 +58,9 @@ function sync(){
   const compare={a:state.a,b:state.b,careRate:state.crude?'crude':'asmr'};
   const path='../'+state.scope+'/';
   $('return').href=query(path,compare)+'#diabetesCare';
+  const gd=new URLSearchParams({scope:state.scope,a:state.a,b:state.b,q:state.primary==='populationDensity'?(state.secondary==='dm'&&split()&&state.year==='2025'&&!state.crude?'paired':'density'):'gap'});
+  $('gapGuide').href='../guide/?'+gd+'#maps';
+  $('gapAI').href='../guide/?'+gd+'#ai';
   const siting=$('sitingEntry');
   if(siting)siting.href=query('siting/',{scope:state.scope,mode:state.mode,lens:state.lens,...(country()?{}:compare)});
   $('return').textContent=(country()?'雙縣市':'雙區')+'健康比較 ↗';
@@ -146,12 +151,12 @@ function compute(){
 }
 const envList=['wood','pm25','income','overweight','exercise','parks','tax','station'];
 const deathKeys=['dm','kidney','heart','stroke'];
-const extras={wood:['森林利用土地占比','%',2,'2024–25 版'],pm25:['PM2.5 年平均','μg/m³',1,'2025'],income:['每戶可支配所得中位數','元／戶',0,'2025'],overweight:['過重或肥胖','%',1,'2025 · 13 歲以上自陳'],exercise:['規律運動','%',1,'2025 · 13 歲以上'],parks:['每人公園與綠地','m²／人',2,'2026 清冊 ÷ 2025 人口'],tax:['綜所稅申報所得中位數','千元',0,'2023'],station:['PM2.5 測站年均','μg/m³',1,'2025 · 5 站']};
+const extras={populationDensity:['人口密度','人／平方公里',2,'2025 年底'],wood:['森林利用土地占比','%',2,'2024–25 版'],pm25:['PM2.5 年平均','μg/m³',1,'2025'],income:['每戶可支配所得中位數','元／戶',0,'2025'],overweight:['過重或肥胖','%',1,'2025 · 13 歲以上自陳'],exercise:['規律運動','%',1,'2025 · 13 歲以上'],parks:['每人公園與綠地','m²／人',2,'2026 清冊 ÷ 2025 人口'],tax:['綜所稅申報所得中位數','千元',0,'2023'],station:['PM2.5 測站年均','μg/m³',1,'2025 · 5 站']};
 const unavailable={suppressed:'隱匿',not_listed:'未列',no_station:'無測站',review:'待核',outside_survey:'未調查',source_conflict:'原表矛盾'};
 const reach=()=>state.lens==='reach',split=()=>state.split&&!reach();
 const when=()=>state.year+' '+(state.crude?'粗死亡率':'標準化死亡率');
 const envKeys=()=>country()?['wood','pm25','income','overweight','exercise']:['wood','parks','station','tax'];
-const keys=()=>['gap','visits','older',...deathKeys,...envKeys()];
+const keys=()=>['gap','visits','older','populationDensity',...deathKeys,...envKeys()];
 const isRate=k=>deathKeys.includes(k);
 const compared=()=>[...new Set([state.primary,...(split()?[state.secondary]:[])])];
 const gapLabel=()=>state.mode==='visit'?'家／千名就醫者':'家／萬名居民';
@@ -166,6 +171,7 @@ function value(r,k){
  if(k==='gap')return r.delta;
  if(k==='visits')return r.visitPatients;
  if(k==='older')return r.olderPct;
+ if(k==='populationDensity')return gdAreas[state.scope][r.name][0];
  if(isRate(k))return r.history[state.year][k][state.crude?'crude':'asmr'];
  return r.env[k]?.v??null;
 }
@@ -241,13 +247,13 @@ function getRows(){
  return rows.filter(match).sort(order[state.order]);
 }
 function asmr(r){return valid(r.deathAsmr)?fmt(r.deathAsmr,2):unavailable[r.deathStatus]||'未列'}
-function extraKeys(){return compared().filter(k=>!['gap','visits','older'].includes(k)&&!(k==='dm'&&state.year==='2025'&&!state.crude))}
+function extraKeys(){return compared().filter(k=>!['gap','visits','older','populationDensity'].includes(k)&&!(k==='dm'&&state.year==='2025'&&!state.crude))}
 function rank(){
  const list=getRows(),x=extraKeys();
  $('showing').textContent='顯示 '+list.length+' ／ '+rows.length;
- const heads=[level(),gapLabel(),'相對差異','方案院所','待定位','2024 就醫人數','2025 糖尿病標準化死亡率','2025 高齡占比','三項條件',...x.map(k=>column(k)),'加入比較'];
+ const heads=[level(),gapLabel(),'相對差異','方案院所','待定位','2024 就醫人數','2025 糖尿病標準化死亡率','2025 高齡占比','2025 人口密度（人/km²）','三項條件',...x.map(k=>column(k)),'加入比較'];
  $('rankHead').innerHTML='<tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr>';
- $('rankRows').innerHTML=list.map(r=>`<tr><th scope="row">${r.name}</th><td><b>${fmt(r.ratio,3)}</b></td><td class="${tone(r.delta)}"><span aria-hidden="true" class="diffbar"><i style="${r.delta<0?'right':'left'}:50%;width:${Math.min(50,Math.abs(r.delta??0))}%"></i></span><span class="delta">${signed(r.delta)}</span></td><td>${r.careInstitutions}</td><td>${unlocated(r)}</td><td>${fmt(r.visitPatients)}</td><td>${asmr(r)}</td><td>${label(r,'older')}</td><td>${threeText(r)}</td>${x.map(k=>'<td>'+label(r,k)+'</td>').join('')}<td>${['a','b'].map(slot=>`<button data-assign="${slot}" data-name="${r.name}" aria-label="將${r.name}設為${slot.toUpperCase()}" aria-pressed="${state[slot]===r.name}">${slot.toUpperCase()}</button>`).join('')}</td></tr>`).join('')||'<tr><td colspan="'+heads.length+'">沒有符合的地區，請調整條件。</td></tr>';
+ $('rankRows').innerHTML=list.map(r=>`<tr><th scope="row">${r.name}</th><td><b>${fmt(r.ratio,3)}</b></td><td class="${tone(r.delta)}"><span aria-hidden="true" class="diffbar"><i style="${r.delta<0?'right':'left'}:50%;width:${Math.min(50,Math.abs(r.delta??0))}%"></i></span><span class="delta">${signed(r.delta)}</span></td><td>${r.careInstitutions}</td><td>${unlocated(r)}</td><td>${fmt(r.visitPatients)}</td><td>${asmr(r)}</td><td>${label(r,'older')}</td><td>${label(r,'populationDensity')}</td><td>${threeText(r)}</td>${x.map(k=>'<td>'+label(r,k)+'</td>').join('')}<td>${['a','b'].map(slot=>`<button data-assign="${slot}" data-name="${r.name}" aria-label="將${r.name}設為${slot.toUpperCase()}" aria-pressed="${state[slot]===r.name}">${slot.toUpperCase()}</button>`).join('')}</td></tr>`).join('')||'<tr><td colspan="'+heads.length+'">沒有符合的地區，請調整條件。</td></tr>';
  for(const id of ['xlsx','csv','json'])$(id).disabled=!list.length;
  $('rankRows').closest('.scroll').scrollTop=0;
 }
@@ -262,6 +268,7 @@ function compare(){
  ['2024 就醫人數',r=>fmt(r.visitPatients)],
  ['2025 糖尿病標準化死亡率',asmr],
  ['2025 高齡占比',r=>label(r,'older')],
+ ['2025 人口密度（人/km²）',r=>label(r,'populationDensity')],
  ['三項條件',threeText],
  ...extraKeys().map(k=>[meta(k)[0]+' '+meta(k)[3]+' '+meta(k)[1],r=>label(r,k)]),
  ...state.crude&&!extraKeys().includes('dm')?[['2025 糖尿病粗死亡率',r=>valid(r.deathCrude)?fmt(r.deathCrude,2):asmr(r)]]:[],
@@ -692,7 +699,7 @@ const count=country()?'全國':'臺中';
   const list=getRows();
   const name='糖尿病照護資源_'+count+'_'+unit()+'_'+filterName();
   header.push('篩選用 2025 糖尿病標準化死亡率（每十萬人口）','同範圍糖尿病標準化死亡率','同範圍高齡占比（%）','三項條件','篩選','圖層與方法');
-  const xx=compared().filter(k=>!['visits','older','gap'].includes(k));
+  const xx=compared().filter(k=>!['visits','older','gap','populationDensity'].includes(k));
   for(const k of xx)header.push(column(k),meta(k)[0]+'狀態');
   for(const [i,r] of list.entries()){
    const a=body[i];
@@ -702,6 +709,8 @@ const count=country()?'全國':'臺中';
   }
   header.push('死因資料來源','圖層定義與限制');
   for(const row of body)row.push(context.sources[state.year],new URL('./#method',location.href).href);
+  header.push('2025 年底人口密度（人／平方公里）','2025 土地面積（平方公里）','人口密度來源');
+  for(const [i,r] of list.entries())body[i].push(...gdAreas[state.scope][r.name],'https://data.gov.tw/dataset/8410');
   if(kind==='geojson'){
     const geo=new Map(features.features.map(f=>[featureName(f),f.geometry]));
     const fs=body.map(a=>({type:'Feature',geometry:geo.get(a[1]),properties:Object.fromEntries(header.map((h,i)=>[h,a[i]]))}));

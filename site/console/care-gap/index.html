@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="gap.css?v=plan-1217a">
 <script defer src="../accessibility/vendor/leaflet.js"></script>
 <script defer src="downloads.js?v=plan-1217a"></script>
-<script defer src="gap.js?v=siting-20261227"></script>
+<script defer src="gap.js?v=gd-20261229-67fa96666b"></script>
 <style>
 #sitingEntry{display:inline-flex;align-items:center;gap:6px;color:var(--pine);text-decoration:none;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent;padding:8px 2px 11px;margin-bottom:-1px}
 #sitingEntry:hover,#sitingEntry:focus-visible{border-color:currentColor}
@@ -116,7 +116,7 @@
    <div class="pickers"><label><span class="badge a">A</span><select aria-label="比較地區 A" id="a"></select></label><label><span class="badge b">B</span><select aria-label="比較地區 B" id="b"></select></label></div>
    <div id="result" aria-live="polite"></div>
    <div id="comparison"></div>
-   <p id="comparisonNote" class="small"></p>
+   <p id="comparisonNote" class="small"></p><div class="related"><a id="gapGuide" href="../guide/">從問題找地圖</a><a id="gapAI" href="../guide/#ai">AI 分析入口 ↗</a></div>
    <a id="toDirectory" href="#directory">查閱兩地院所名單 ↓</a></div>
   </div>
  </section>
@@ -146,7 +146,7 @@
   <details><summary>資料年份、資格與隱匿規則</summary>
    <p><a href="https://data.gov.tw/dataset/39263">健保署糖尿病醫療給付改善方案</a>採圖譜 2026-11-29 核對名冊，按機構代碼計數，僅納入有方案紀錄的衛生所。地方共同照護網另列來源，無重複加總。未列地方紀錄無法推定資格。全國 1,987 家均有座標，分批核對日期與來源見<a href="../accessibility/taiwan/sources.json?v=geo-rev2">點位說明</a>及院所匯出檔。每個機構代碼採一個參考位置。</p>
    <p><a href="https://dep.mohw.gov.tw/dos/lp-5103-113.html">衛福部 2024 年健保醫療統計</a>採本國籍、按戶籍地歸戶的糖尿病門住診合計人數（含急診，ICD-10-CM E08–E13）。每人同病年度內去重，與盛行率或方案收案量定義不同。22 縣市加總排除戶籍縣市不詳 840 人，未分攤。人口及 65 歲以上比率為 2025 年底戶籍統計。</p>
-   <p><a href="https://dep.mohw.gov.tw/DOS/lp-5069-113.html">衛福部 2025 年死因統計</a>為糖尿病原死因 ICD-10 E10–E14，全體人口每十萬人，年齡標準化採 WHO 2000。死亡率只作背景。隱匿及未列的率保留原狀，不補零、不反推。<a id="definitions" href="../taichung/care-outcomes.json">原表來源與欄位定義</a></p>
+   <p><a href="https://dep.mohw.gov.tw/DOS/lp-5069-113.html">衛福部 2025 年死因統計</a>為糖尿病原死因 ICD-10 E10–E14，全體人口每十萬人，年齡標準化採 WHO 2000。死亡率只作背景。隱匿及未列的率保留原狀，不補零、不反推。人口密度採 <a href="https://data.gov.tw/dataset/8410">戶政司 2025 年底人口與面積</a>，以人口合計除以平方公里合計，無人口資料的東沙、南沙未納入。<a id="definitions" href="../taichung/care-outcomes.json">原表來源與欄位定義</a></p>
   </details>
   <details><summary>交叉篩選與地圖顏色</summary>
   <p>地區篩選以目前密度分母計算，比較 2025 年全體人口糖尿病標準化死亡率與 2025 年底 65 歲以上占比。縣市與全國比，行政區與臺中市比。三項都符合代表密度較低、死亡率和高齡占比均較高。隱匿或未列無法判斷，不列入需要該值的篩選。篩選不會改變基準。</p>
