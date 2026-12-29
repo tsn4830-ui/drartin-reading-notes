@@ -106,9 +106,20 @@ box.innerHTML=`<style>
 </style>
 <div class="actions"><strong>2025 中醫費用</strong><button data-view="points">申報點數</button><button class="primary" data-view="cash">自費推估</button></div>
 <output id="estimate"></output><p id="modelNote"></p>
+<details id="evidence"><summary>2024 年中醫診所家庭自付占 25.88% · 與加購率有何不同？</summary>
+<p>衛福部統計顯示，2024 年全臺中醫診所支出 316.22 億元，其中健保 234.38 億元、家庭自付 81.84 億元。家庭自付占支出的比例從 2022 年的 24.65%、2023 年的 25.31% 增至 2024 年的 25.88%。</p>
+<p>家庭自付包含掛號費及部分負擔。這裡的分母是中醫診所支出，未包含醫院中醫門診。網站試算涵蓋醫院與診所，排除掛號費和部分負擔。不能用 25.88% 當作購買自費服務的人次比例，也無法用這筆總額推算每筆自費金額。</p>
+<p><a href="https://dep.mohw.gov.tw/DOS/cp-5071-85844-113.html" target="_blank" rel="noopener">衛福部 113 年國民醫療保健支出表 4</a> · <a href="https://www.mohw.gov.tw/dl-99631-cfe880cf-a90b-4eba-b240-351bf8abfd75.html" target="_blank" rel="noopener">年報第 56–57 頁與家庭部門定義</a></p>
+<p><a href="https://doi.org/10.1007/s00038-012-0428-z" target="_blank" rel="noopener">臺灣家庭支出研究（13,765 戶）</a>及<a href="https://doi.org/10.1089/acm.2007.7111" target="_blank" rel="noopener">中部兩家醫院中醫門診調查（641 份問卷）</a>探討支出與購買行為。尚未找到全國代表性的門診加購率、純自費人次比與客單價。預設值僅為試算示例。</p>
+</details>
 <details id="assumptions"><summary>調整自費與點值假設 · 預設為示例</summary>
 <p>自費合計 ＝ 健保人次 × 加購比例 × 每次加購金額 ＋ 推估純自費人次 × 純自費客單價。純自費人次以健保人次乘上設定比例推估，不含掛號費、部分負擔。兩種人次分開計算。</p>
-<form id="simulation">
+<details id="receipts"><summary>用院所實收資料換算比例和客單價</summary>
+<p>請填同一期間的合計數，排除掛號費及部分負擔。同一次看診加購多項也只計一次。換算結果僅代表這批資料，請留意下方套用範圍。原始數字只在此頁計算，套用後的比例及均價會出現在網址與 CSV。</p>
+<form id="calibrate" autocomplete="off"><div class="inputs">${['健保總人次（含加購）','其中有加購的人次','加購實收總額（元）','純自費人次','純自費實收總額（元）'].map((label,i)=>`<label>${label}<input type="number" required min="${i===0?1:0}" step="1" max="9007199254740991"></label>`).join('')}</div>
+<button>換算並帶入下方欄位</button> <button type="reset">清除原始數字</button>
+<output id="receiptResult" role="status"></output></form></details>
+<form id="simulation" autocomplete="off">
 <label>設定範圍 <select id="locality"></select></label>
 <div class="inputs">${fields.map(([label,d,max],i)=>`<label>${label}<input type="number" required min="0" max="${max}" step="any" name="f${i}" value="${d}"></label>`).join('')}</div>
 <div class="actions"><button class="primary">套用試算</button><button type="button" id="restore">還原此範圍</button></div>
@@ -125,14 +136,30 @@ $('pair').before(box);
 const sourceNote=document.createElement('p');
 sourceNote.textContent='申報總點數另取兩年度表 15，含部分負擔。自費金額為情境推估，未收錄於健保原表。每家院所對應點數以戶籍地點數除以當地特約院所數，並非院所實際申報。';
 $('sources').append(sourceNote);
-const loc=$('locality'),inputs=[...box.querySelectorAll('input')];
+const loc=$('locality'),inputs=[...$('simulation').querySelectorAll('input')];
 for(const n of Object.keys(fees))loc.add(new Option(n==='全國'?'全國共用':n,n));
 function populate(){
+ receiptResult.textContent='';
  valuesFor(loc.value).forEach((x,i)=>inputs[i].value=x);
  $('statusSim').textContent='個別設定：'+([...settings.keys()].filter(n=>n!=='全國').join('、')||'無');
 }
 const sheet=$('quarters').querySelector('textarea');
-loc.onchange=()=>{sheet.value='';populate()};
+loc.onchange=()=>{sheet.value='';$('calibrate').reset();populate()};
+const receiptResult=$('receiptResult');
+$('calibrate').onreset=()=>{receiptResult.textContent=''};
+$('calibrate').onsubmit=e=>{
+ e.preventDefault();
+ const [visits,extras,added,privateVisits,amount]=[...e.currentTarget.querySelectorAll('input')].map(el=>el.valueAsNumber);
+ if(extras>visits||Boolean(extras)!==Boolean(added)||Boolean(privateVisits)!==Boolean(amount)){
+  receiptResult.textContent='加購人次不可超過健保人次。各類人次與實收金額須同時為零或同時大於零。';return;
+ }
+ const result=[100*extras/visits,extras?added/extras:0,100*privateVisits/visits,privateVisits?amount/privateVisits:0];
+ if(result.some((x,i)=>x>fields[i][2])){
+  receiptResult.textContent='換算結果超出試算欄位範圍，請檢查人次與金額單位。';return;
+ }
+ result.forEach((x,i)=>inputs[i].value=Number(x.toFixed(6)));
+ receiptResult.textContent='加購率 '+fmt(result[0],2)+'%，每次 '+(extras?fmt(result[1],2)+' 元':'無資料')+'。純自費人次相當於健保人次的 '+fmt(result[2],2)+'%，每次 '+(privateVisits?fmt(result[3],2)+' 元':'無資料')+'。請確認範圍後按「套用試算」。';
+};
 $('weight').onclick=()=>{
  const pairs=sheet.value.trim().split(/\r?\n/).map(line=>line.trim().split(/[,，\s]+/).map(Number));
  if(!pairs.every(pair=>pair.length===2&&pair.every(x=>Number.isFinite(x)&&x>0)&&pair[1]<=10)){
