@@ -8,7 +8,7 @@
 <meta name="description" content="查詢全國及22縣市全年健保中醫門診就診人數、人次、糖尿病申報與年齡分布。對照各縣市、臺中29區的中醫師密度、高齡人口與特約院所位置。">
 <link rel="icon" href="../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../accessibility/vendor/leaflet.css"><link rel="stylesheet" href="tcm.css?v=0bb2d5307dcd">
-<script defer src="../guide/facts.js?v=0bb2d5307dcd"></script><script defer src="data.js?v=0bb2d5307dcd"></script><script defer src="app.js?v=96674443e8cb"></script>
+<script defer src="../guide/facts.js?v=0bb2d5307dcd"></script><script defer src="data.js?v=0bb2d5307dcd"></script><script defer src="app.js?v=0b71f30561f1"></script>
 <style>
 .planPath,.planPath>div:last-child,.localLayers{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .planPath{border:1px solid #bcd7cc;border-radius:15px;background:#eff8f4;padding:13px 18px;justify-content:space-between;margin:16px 0}
@@ -16,6 +16,30 @@
 #planEntry,.localLayers button[aria-pressed=true]{background:#0b584c;color:white}
 .localLayers{margin:8px 0;gap:5px}.localLayers button{flex:1 1 auto;font-size:14px;padding:6px 5px;min-height:40px}
 .planPath a:hover{text-decoration:underline}@media(max-width:480px){.planPath{padding:12px}.planPath a{font-size:15px;padding:10px}.planPath>div:last-child{gap:6px}}
+.reportScope{background:#ebf5f1;display:grid;grid-template-columns:.68fr .68fr 1.35fr;gap:20px;align-items:center;padding:18px;margin:14px 0;border-radius:13px}
+.reportScope b{font:700 26px/1.25 ui-rounded,system-ui,sans-serif;display:block;letter-spacing:-.5px;color:#095845;font-variant-numeric:tabular-nums}
+.reportScope p,.rfNotes p{line-height:1.65;font-size:15px;color:#46635a}
+.reportFields{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr auto;gap:12px;align-items:end;margin:16px 0}
+.reportFields label{display:grid;gap:5px;min-width:0;font-size:15px;color:#496257;font-weight:600}
+.reportFields select,.reportFields input{width:100%;min-width:0;color:var(--ink);font-size:16px}
+#rfCount{font-size:15px;font-weight:650;padding:8px 0}
+#reports .frame{max-height:none;margin:8px 0}
+#rfTable{width:100%;font-size:15px;table-layout:auto}
+#rfTable small{display:block;color:#5b716c;font-size:13px;font-weight:450}
+#rfTable th:first-child{width:30%;white-space:normal;line-height:1.6}
+#rfTable td:not(.reportMissing){white-space:nowrap}
+.reportMissing{text-align:left;color:#52676b;background:#fafcfb}
+.rfNotes{padding:20px 0 0;margin-top:20px;border-top:1px solid var(--line)}
+.rfNotes a{text-decoration:underline;text-underline-offset:3px}
+.rfNotes p{margin:8px 0}.rfTag{display:block;font-size:14px;background:#edf6f1;color:#195548;padding:5px 8px;margin:8px 0;border-radius:7px}
+@media(max-width:960px){.reportFields{grid-template-columns:1fr 1fr}.reportFields label:first-child{grid-column:1/-1}.reportScope{grid-template-columns:1fr 1fr;gap:10px;font-size:14px}.reportScope p{grid-column:1/-1}.reportScope b{font-size:21px}
+#rfTable,#rfBody,#rfBody tr{display:block;min-width:0;width:100%}#rfTable thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#rfBody th:first-child,#rfBody td{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;padding:9px;position:static;font-size:14px}
+#rfBody th:first-child{display:block;text-align:left;background:#eaf4ee}#rfBody [data-col]::before{content:attr(data-col);color:#3b5953;text-align:left;white-space:normal}
+#rfBody td.reportMissing{white-space:normal;text-align:left}.reportFields select{padding-left:8px}.tabs{flex-wrap:wrap;gap:6px 14px}}
+@media(max-width:550px){.reportScope{padding:12px}.tabs{justify-content:space-between;gap:2px}.tabs a{font-size:14px;padding:10px 0}.reportFields{gap:8px}.reportScope b{font-size:19px}#reports h2{font-size:20px}.reportScope p{font-size:14px}.reportScope div{font-size:13px}.reportFields select{font-size:15px;padding-right:4px}}
+@media(max-width:362px){.tabs a{font-size:12px}.reportScope b{font-size:16px}.reportScope div{font-size:12px}#rfBody td{font-size:13px}}
+
 </style></head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -26,8 +50,8 @@
 <div class="segment" aria-label="選擇比較範圍" role="group"><button id="tw">全國 22 縣市</button><button id="tc">臺中 29 區</button></div></div>
 <section id="totals" aria-label="2025 年中醫門診總覽" aria-live="polite"></section>
 <div id="warning" class="notice" hidden>年報只提供縣市層級的中醫就診人數。上方為臺中全市合計，區別比較顯示中醫人力、院所、全醫療別糖尿病就醫與高齡人口，未按人口分攤。</div>
-<div class="planPath"><div><strong>中醫開業選址</strong><small>比較人口密度、測站車流與新增一家診所的涵蓋範圍</small></div><div><a href="siting/?scope=taiwan">全國測站</a><a id="planEntry" href="siting/">臺中路口試算 ↗</a></div></div>
-<nav class="tabs" aria-label="中醫地圖功能"><a href="#compare" id="mapTab">兩地比較</a><a href="#all" id="listTab">全部縣市</a><a href="#sites" id="siteTab">院所位置</a><a href="#ai" id="aiTab">AI 分析</a></nav>
+<div class="planPath"><div><strong>中醫開業選址</strong><small>比較周邊停車場、40 至 64 歲人口、村里所得與測站車流</small></div><div><a href="siting/?scope=taiwan">全國測站</a><a id="planEntry" href="siting/">臺中路口試算 ↗</a></div></div>
+<nav class="tabs" aria-label="中醫地圖功能"><a href="#compare" id="mapTab">兩地比較</a><a href="#all" id="listTab">全部縣市</a><a href="#sites" id="siteTab">院所位置</a><a href="#reports" id="reportTab">院所財報</a><a href="#ai" id="aiTab">AI 分析</a></nav>
 <div id="pair" class="row">
  <div class="pair"><label class="a"><b>A</b><select id="a" aria-label="地區 A"></select></label>
  <button id="swap" aria-label="交換地區 A 和 B" title="交換兩地">⇄</button>
@@ -38,7 +62,7 @@
 <section class="card mapCard">
  <div class="row"><h2 id="mapTitle">就診分布</h2><span class="date" id="year"></span></div>
  <label class="picker"><span>地圖指標</span><select id="metric"></select></label>
- <div class="localLayers"><button data-layer="density">人口密度</button><button data-layer="traffic">2025 車流</button><button data-layer="prevTraffic">2024 車流</button></div>
+ <div class="localLayers"><button data-layer="density">人口密度</button><button data-layer="age4064">40 至 64 歲</button><button data-layer="traffic">2025 車流</button><button data-layer="prevTraffic">2024 車流</button></div>
  <div class="row choose"><span>點選地圖更換</span><div class="segment compact"><button id="setA">A 地區</button><button id="setB">B 地區</button></div></div>
  <div id="canvas"></div><p id="hover" aria-live="polite"></p>
  <div id="legend"></div><p class="caption" id="measure"></p>
@@ -67,6 +91,31 @@
  <div><div id="results" tabindex="-1"></div><div class="row pager"><button id="prev">上頁</button><span id="page"></span><button id="next">下頁</button></div></div></div>
  <p class="caption">一個特約代碼計一筆，同址可能有多個代碼。僅地址的院所仍納入統計。名冊反映中醫一般科登記，實際服務與門診時段請洽院所。</p>
 </section>
+<section id="reports" class="card" hidden>
+ <div class="row"><div><p class="eyebrow">HOSPITAL FINANCIAL REPORTS</p><h2>中醫院所的財報查得到嗎？</h2></div><button id="reportExport">下載篩選結果 CSV</button></div>
+ <div class="reportScope">
+  <div><b>134 / 157</b>家醫院有 2024 全院財報</div>
+  <div><b>0 / 4,084</b>家中醫診所有對應財報</div>
+  <p>按健保特約代碼及全名比對。醫院金額包含各科，未單列中醫科。診所未配對時保留空值，不能用地區申報點數估計個別院所實收。</p>
+ </div>
+ <div class="reportFields">
+  <label>院名、地名或代碼<input id="rfText" type="search" autocomplete="off" placeholder="例如 光田、沙鹿" maxlength="62"></label>
+  <label>地區<select id="rfArea"></select></label>
+  <label>機構<select id="rfType"><option value="all">醫院與診所</option><option value="hospital">醫院</option><option value="clinic">診所</option></select></label>
+  <label>公開資料<select id="rfState"><option value="any">全部</option><option value="found">有全院財報</option><option value="none">未配對</option></select></label>
+  <button id="rfAll">清除篩選</button>
+ </div>
+ <div class="row"><span id="rfCount" role="status"></span><span><a id="rfExample" href="?report=0936050029#reports">看光田綜合醫院</a>　<a href="#sites">查院所位置</a></span></div>
+ <div class="frame"><table id="rfTable" aria-label="院所全院醫務財報，金額為新臺幣億元">
+ <thead><tr><th>中醫特約院所</th><th>2024 全院<br>醫務收入</th><th>2023 全院<br>醫務收入</th><th>收入年增率</th><th>2024 全院<br>醫務本業損益</th><th>2024 全院<br>醫務利益率</th></tr></thead>
+ <tbody id="rfBody"></tbody></table></div>
+ <div class="row pager"><button id="rfPrev">上一頁</button><span id="rfPage"></span><button id="rfNext">下一頁</button></div>
+ <div class="rfNotes"><b>如何核對這些數字？</b>
+ <p>在<a target="_blank" rel="noopener" href="https://med.nhi.gov.tw/rgfe0000/RGFE0030S01.aspx">健保署單一機構財務報告</a>輸入院名，選「明細」查民國 113、112 年。健康圖譜採該站公布的億元值計算年增率，可能有四捨五入差異。醫務本業損益與全院醫務收入是不同欄位。部分院區共用代碼，無法推算單一院區的收入。</p>
+ <p><a href="https://www.nhi.gov.tw/ch/cp-20266-d9e24-3255-1.html" target="_blank" rel="noopener">2024 年公告</a>涵蓋當年度領取健保費用達 2 億元且完成查核的 240 家機構。以 2026 年 12 月 29 日中醫名冊比對，兩年都有全院數字的共 131 家。查無配對可能與門檻、年份或院所異動有關。此處沒有單家中醫即時營收、自費收入或醫師所得。</p>
+ <a href="https://www.nhi.gov.tw/ch/lp-3069-1.html" target="_blank" rel="noopener">查看健保署各院所財報 PDF ↗</a></div>
+</section>
+
 <section id="ai" class="card" hidden>
  <p class="eyebrow">AI BRIEF</p><h2>準備兩地分析資料</h2><p>以下內容在本機以公開統計產生。確認後可複製到您選用的 AI 工具，請勿加入病歷或個人資料。</p>
  <textarea id="prompt" readonly aria-label="分析內容預覽"></textarea>
@@ -75,7 +124,7 @@
 <section class="card" id="profile" aria-label="全體中醫就診者年齡與性別"></section>
 <section class="detail" id="how"><h2>糖尿病患者看中醫，數字怎麼讀？</h2><div id="explain"></div></section>
 <details class="card" id="sources"><summary>資料來源、年份與計算方法</summary>
- <h3>公路交通量與開業選址</h3>
+ <h3>人口、交通與開業選址</h3><p><a href="https://data.gov.tw/dataset/77132">內政部村里單歲人口</a>採 2025 年 12 月，合計各地滿 40 至 64 歲戶籍人口。年齡分布只描述居民，不代表中醫就診者。</p>
  <p>交通部公路局 <a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=291600">2025 年</a>、<a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=267793&amp;sms=12823">2024 年</a>交通量調查。每站雙向日均量含機車，再按地區取測站中位數。2025 年採 14 縣市 461 站，北區報表調查日期與年報不符，暫不納入。2024 年採 19 縣市 575 站。兩年測站範圍不同。無站保留空值，請勿當成低車流。詳見<a href="siting/#methods">路口選址方法與限制</a>。</p>
  <h3>2025 年健保中醫門診</h3>
  <p><a href="https://dep.mohw.gov.tw/dos/lp-5103-113.html" target="_blank" rel="noopener">衛福部全民健康保險醫療統計</a> ‧ <a id="y25">114 年原表 ZIP</a>、<a id="y24">113 年原表 ZIP</a>。取「八、中醫門診」表 2、4–9。全病別就診人數取總計列，同一人在年度內看多次只計一人。人次會重複計入回診，平均人次為人次除以就診人數。縣市按戶籍地歸類，跨區看診仍算在戶籍地。年齡採年底實足年齡。</p>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b473f"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wmts.nlsc.gov.tw; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>西醫開業選址｜人口密度、車流與照護可近性・台灣健康圖譜</title>
+<meta name="description" content="比較西醫院所、人口密度和路段車流，模擬新增一家西醫診所可涵蓋的居民與長者。支援臺中 29 區候選路口與跨縣市測站。">
+<link rel="icon" href="../../branding/dr-tseng-avatar.png">
+<link rel="stylesheet" href="../../accessibility/vendor/leaflet.css">
+<link rel="stylesheet" href="../../tcm/tcm.css?v=20261229"><link rel="stylesheet" href="../../tcm/siting/plan.css?v=754581bb2326"><link rel="stylesheet" href="west.css?v=754581bb2326">
+<script defer src="../../accessibility/vendor/leaflet.js"></script>
+<script defer src="registry.js?v=754581bb2326"></script><script defer src="../../tcm/data.js?v=20261229"></script>
+<script defer src="../../tcm/siting/local.js?v=754581bb2326"></script><script defer src="../../tcm/siting/area.js?v=754581bb2326"></script><script defer src="models.js?v=754581bb2326"></script><script defer src="compare.js?v=754581bb2326"></script>
+</head>
+<body>
+<a class="skip" href="#choices">跳到選址條件</a>
+<header><div class="wrap top"><a href="../../#taiwanEpi" class="brand"><img alt="Dr.曾" width="44" height="44" src="../../branding/dr-tseng-avatar.png"><span>台灣健康圖譜<small>曾士婷醫師 ‧ 醫療資源規劃</small></span></a>
+<nav><a href="../">糖尿病缺口地圖</a><a href="./">院所財報</a><a href="#methods">資料與限制</a><button id="share">複製比較連結</button></nav></div></header>
+<main class="wrap">
+ <section class="heading"><div><p class="eyebrow">CLINIC PLANNING</p><h1>西醫開業選址</h1><p class="intro">增加一處服務據點，哪些居民能首次在附近找到照護院所？</p></div>
+ <div role="group" aria-label="分析範圍" class="segment"><button id="city">臺中 29 區路口</button><button id="national">全國公路測站</button></div></section>
+ <section class="card filters" id="choices" aria-label="選址條件">
+  <div><label class="networkLabel">現有照護據點<select id="network"><option value="dm">健保糖尿病方案</option><option value="all">全部西醫名冊</option></select></label><p id="definition" class="caption"></p></div><div class="fields">
+   <label><span id="areaLabel">地區</span><select id="area"></select></label>
+   <label>優先比較<select id="sort"><option value="gain">新增涵蓋居民</option><option value="age">圈內 40 至 64 歲</option><option value="servedAge">新增涵蓋 40 至 64 歲</option><option value="senior">新增涵蓋長者</option><option value="density">圈內人口密度</option><option value="cars">測站日車流</option></select></label>
+   <label id="flowLabel">附近 300 m 車流條件<select id="traffic"><option value="1">有測站即可</option><option value="20000">每日 2 萬輛以上</option><option value="40000">每日 4 萬輛以上</option><option value="0">不限測站</option></select></label>
+   <label id="yrLabel" hidden>車流調查年<select id="year"><option value="2025">2025 年 · 14 縣市</option><option value="2024">2024 年 · 19 縣市</option></select></label>
+   <div><span>直線服務半徑</span><div class="segment" role="group" aria-label="直線服務半徑"><button data-r="500">500 m</button><button data-r="800">800 m</button><button data-r="1000">1 km</button></div></div>
+   <button id="reset">重設</button>
+  </div>
+  <div class="parkingControls">
+   <label><span class="parkSign">P</span> 停車範圍 <select id="parkRange"><option value="300">300 m</option><option value="500" selected>500 m</option><option value="800">800 m</option></select></label>
+   <label><input type="checkbox" id="parkOnly">只看範圍內有停車場紀錄的地點</label>
+   <a id="otherService" href="../../tcm/siting/">同地看中醫 ↗</a><div id="localityExamples"><button type="button" id="qsPair">清水兩地比較</button><button type="button" id="coastPair">沙鹿與清水</button></div>
+  </div>
+  <div class="row"><span id="coverage"></span><button id="refresh">選取目前前兩名</button></div>
+ </section>
+ <aside class="notice" id="status" hidden role="status"></aside>
+ <div id="noData" class="card" hidden><h2>這組條件沒有可比較的地點</h2><p id="reason"></p><div class="row"><button id="broaden" class="primary">放寬條件</button><a href="../">前往資源缺口地圖 ↗</a></div></div>
+ <div id="scene" hidden>
+  <div class="decision" aria-live="polite"><div><p class="eyebrow">現勘建議</p><h2 id="decision"></h2></div><p id="why"></p></div>
+  <div class="split" id="workspace">
+   <section class="card mapCard">
+    <div class="row"><h2>候選地圖</h2><div id="focus" class="segment compact" aria-label="地圖焦點" role="group"><button id="focusA">A 點</button><button id="focusB">B 點</button><button id="both">兩地</button></div></div>
+    <div class="mapframe"><div id="map" role="region" aria-label="候選地點、服務半徑、人口分布與車流測站"></div><div id="mapCaption"></div></div>
+    <div class="row mapTools"><label><input type="checkbox" checked id="showDensity">人口密度</label><label><input type="checkbox" checked id="showNhi">西醫院所</label><label><input type="checkbox" checked id="showFlow">車流測站</label><label><input type="checkbox" checked id="showPark">停車場</label><label><input type="checkbox" id="base">街道底圖</label></div>
+    <div class="key"><span><b class="parkSign">P</b>停車場 · 藍虛線為查詢範圍</span><span><i class="k clinic"></i>診所</span><span><i class="k hospital"></i>醫院</span><span><i class="k" style="background:#a84410"></i>方案衛生所</span><span><i class="k station"></i>交通量測站</span><span><i class="k alt"></i>其他候選</span></div>
+    <p class="densityLegend"><i></i> &lt;1千　1千　5千　1萬　≥2萬 人/km²</p>
+    <p class="caption" id="mapNote">深綠區域的估計人口密度較高。放大看 250 公尺格網。啟用街道後才向國土測繪中心取得圖磚。</p>
+    <p class="caption" id="layers" role="status"></p>
+    <div class="lotIntro"><h3>附近停車場</h3><small id="parkSource"></small></div>
+    <div id="lots"></div><p id="lotNote" class="caption"></p>
+   </section>
+   <section class="card analysis">
+    <div class="row"><h2>兩地試算</h2><a href="#list">更換候選地點 ↓</a></div>
+    <div id="names"></div><div id="pair" class="frame"></div><p class="caption" id="incomeNote"></p>
+    <div class="row"><h3>半徑改變，結果會變嗎？</h3><span class="caption" id="senUnit"></span></div>
+    <div id="change"></div><p class="caption" id="uncertain"></p>
+   </section>
+  </div>
+  <section class="card" id="list">
+   <div class="row"><div><p class="eyebrow">SHORTLIST</p><h2>現勘候選清單</h2></div><button id="download">下載清單 CSV</button></div>
+   <div class="row listFilters"><label>搜尋地區、路名或測站<input type="search" id="find" autocomplete="off" maxlength="70" placeholder="例如 清水、六路里"></label><label class="toggle"><input id="one" type="checkbox" checked><span id="oneLabel">每區取首位</span></label><span id="count" role="status"></span></div>
+   <p class="caption" id="hint"></p>
+   <div class="frame"><table id="rank" aria-label="候選地區排名"></table></div>
+   <div class="row pager"><button id="prev">上一頁</button><span id="pages"></span><button id="next">下一頁</button></div>
+  </section>
+ </div>
+ <div class="notes">
+ <aside class="card"><h2>現勘前先核對</h2>
+  <div id="visitTimes"></div>
+  <p>尖峰時到對應路段實測，分開記錄車流、經過店面的人數、能安全停留或迴轉的位置。長者門診另看公車站、遮蔭、人行道與無障礙入口。</p>
+  <p>逐家確認周邊西醫診所、醫院門診的時段與服務。查核空店面、租金、空間用途、人力與實際客源，再計算損益。</p>
+  <a id="checkSites" href="./">核對特約西醫院所 ↗</a>
+ </aside>
+ <aside class="card"><h2>讀懂數字</h2><p>「新增涵蓋」指原本在指定直線距離內沒有符合所選條件的已定位院所，設點後首次落在圈內的估計居民。只衡量地理可近性，無法推算實際就診、營收與獲利。兩地優先指標相差在較高值的 5% 內時，建議都去現勘。5% 是方便篩選的設定，沒有統計顯著性的意義。</p>
+ <p>同一處車流站可供多個附近路口參考。雙向經過車輛含機車，不代表到店人流。不同候選方案可能覆蓋相同居民，請分別比較。</p><a href="../siting/">試算臺中車程涵蓋 ↗</a></aside>
+ </div>
+ <details id="methods" class="card">
+ <summary>資料來源、計算方式與缺值</summary>
+ <h3>人口年齡與所在地所得</h3>
+<p>40 至 64 歲人口取 2025 年底每個村里單歲戶籍人口合計，沿用下方的格網分配方式。圈內人數包括已能就近看診的人，新增人數只算原先服務半徑內沒有符合所選條件的已定位院所的居民。</p>
+<p>所得採<a href="https://www.fia.gov.tw/WEB/fia/ias/isa113s/ISA113.html">財政部 113 年度綜合所得稅申報初步核定統計專冊</a>表 165，原表單位千元。每一點使用其所在村里的全年綜合所得總額中位數，每納稅單位計算。地點跨里時仍使用中心點所在里，未將各里中位數加權或套用到單一年齡層。未含政府移轉、免稅及分離課稅等所得。點選所得數字可開啟原始縣市表。村里界與名稱不一致時留空。</p>
+<h3>停車資料與收錄範圍</h3>
+<p>臺中市採交通局 <a href="https://data.gov.tw/dataset/83931">路外停車場資料</a>及<a href="https://data.gov.tw/dataset/84195">場址與座標</a>，於 2026 年 12 月 30 日查核。1,442 筆中保留 1,346 個停車場代碼。排除未列正數汽車格、名稱含月租或專用限制、行政區和座標不符、兩表座標相差超過 25 公尺或類別矛盾的資料。同址不同樓層可能分列。汽車格採 TotalCar 登記總數，未收錄即時空位與路邊車格。共享場、附設場及民營場請先確認能否臨停。</p>
+<p>臺中以外採 2026 年 12 月 13 日 OpenStreetMap 圖資，限標為允許公眾進入的停車場，排除僅限顧客、私人及未註明可進入的地點。只顯示地點與距離，不推算車格。場址以點位或多邊形內代表點估算，資料完整度與臺中市不同。未查到紀錄仍可能有其他停車選擇。停車查詢為直線 300、500 或 800 公尺，另列 2 公里內最近一處。距離顯示取整數，篩選以未取整的距離為準。</p>
+
+ <h3>車流量與跨年比較</h3>
+ <p>交通部公路局<a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=291600">114 年</a>、<a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=267793&amp;sms=12823">113 年公路交通量調查</a>。採平均每日兩方向各車種合計，包含機車，單位為輛／日。尖峰時段依原表的方向別尖峰小時。調查日有限，並非全年連續計數。</p>
+ <p>限台 1–49 線及支線、澎湖縣道 201–205 線，不含快速公路主線，市區道路僅涵蓋上述路線。排除站名含交流道、匝道、隧道、快速道路、重複座標、方向或行政區無法確認、車種總計有異或調查日期矛盾的站。2025 年北區工作表日期列為民國 115 年，暫不採用。2025 年採 461 站，2024 年採 575 站，兩年可對照 433 站。無站地區保留缺值。跨年比較限同縣市、鄉鎮區、路線、站名與相距 100 公尺內的單一對應站。各年站點組成不同。</p>
+ <h3>位置與人口</h3>
+ <p>臺中從 22,613 個既有路口篩出 22,574 個候選點，排除名稱含交流道、匝道、高速公路等地點。交通取直線 300 公尺內最近的已核對 2025 年臺中站，兩者可能在不同道路。全國模式以測站為周邊商圈的參考中心，橋梁和道路本身不能當作可租用店面。</p>
+ <p><a href="https://data.gov.tw/dataset/77132">內政部 2025 年底村里戶籍人口</a>依<a href="https://data.gov.tw/dataset/130549">同年 10 月村里界</a>及<a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">歐盟 JRC GHS-POP R2023A</a> 2025 投影分配至 100 公尺格網，40 至 64 歲與長者各按村里年齡組占比分布。新豐鄉明新村併原松柏村範圍估算。瑪家鄉三和村缺獨立邊界，未納入格網計算。圈內人口可能跨行政區，戶籍地與居住地可能不同。250 公尺色塊只顯示候選點或測站 2 公里內的部分格網，空白處不代表無人居住。GHS-POP 依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用並重新加權。</p>
+ <p>以 TWD97 TM2 計算直線距離，統計格網中心落在圓內的估計人口，圈內密度以完整圓面積換算，包含河川與未開發地。圖上圓形為示意。未估算實際車程或步行時間。高齡指 65 歲以上。切換半徑同時重算既有與新增院所的涵蓋範圍，所以新增涵蓋可能減少。</p>
+ <p><a href="./#methods">名冊與比對規則</a>採 2026 年 12 月 29 日健保西醫特約名冊。11,386 家有 11,204 家可定位，衛生所僅納入曾列健保糖尿病方案者。選擇方案模式時只計入 2026 年 11 月 29 日名單仍可配對的 1,982 家，均已定位。原圖另有 5 個已終止合約的舊代碼。多院區只取登記代表點，光田綜合醫院採沙田路，臺中車程試算另採向上院區。距候選點兩倍半徑內有未定位機構的行政區時，新增人口可能高估。區域密度採該組名冊家數除以 2025 年底人口，包含未定位院所。未評估自費或非特約門診、開診時段及醫療容量。</p>
+ <p>候選路口、道路及水系取自圖譜 2026 年 12 月 13 日快照，© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，衍生道路資料依 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。<a href="../../care-gap/siting/places-20261227.bin" download>原路口圖資</a>、<a href="../../care-gap/siting/format.txt">檔案說明</a>、<a href="local.js" download>選址計算結果</a>。街道圖磚由<a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a>提供。</p>
+ </details>
+</main><footer class="row wrap"><a href="../">← 糖尿病照護缺口地圖</a><a href="../../#taiwanEpi">台灣健康圖譜</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a></footer>
+<div id="toast" role="status" hidden></div><dialog id="fallback"><form method="dialog"><textarea aria-label="比較連結" id="backup" readonly></textarea><button type="submit">關閉</button></form></dialog>
+</body></html>

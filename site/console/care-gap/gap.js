@@ -298,7 +298,7 @@ function directory(reset=true){
   $('hits').textContent=found.length?'符合 '+found.length+' 家':'無符合的院所';
   $('dirList').innerHTML=found.slice(0,limit).map(f=>{
     const s=f.region===state.a?'a':'b';
-    return `<li><div><span class="badge ${s}">${s.toUpperCase()}</span> ${f.region}</div><div><b>${html(f.name)}</b><small>${types[f.type]} · ${html(f.address)} · ${html(f.code)}</small></div><div class="dir-action">${network(f)}${f.located?`<button class="outline" data-site="${html(f.code)}">地圖定位</button><button data-center="${html(f.code)}" class="outline">畫服務圈</button>`:'待定位'}</div></li>`;
+    return `<li><div><span class="badge ${s}">${s.toUpperCase()}</span> ${f.region}</div><div><b>${html(f.name)}</b><small>${types[f.type]} · ${html(f.address)} · ${html(f.code)}</small></div><div class="dir-action">${network(f)}<a href="west/?report=${html(f.code)}" style="color:#086453;font-weight:650">財報與周邊</a>${f.located?`<button class="outline" data-site="${html(f.code)}">地圖定位</button><button data-center="${html(f.code)}" class="outline">畫服務圈</button>`:'待定位'}</div></li>`;
   }).join('');
   $('more').hidden=found.length<=limit;
 }
@@ -599,7 +599,7 @@ function drawLabels(){
 }
 
 function showMembers(list,point){
-  const body=list.map(f=>`<p><strong>${html(f.name)}</strong><br>${html(f.region)} · ${types[f.type]}<br>${html(f.address)}<br>健保方案 · ${html(f.code)} ${network(f)}${f.coordinateBatch?'<br><small>'+html(f.coordinateTitle)+' · '+html(f.referenceAddress)+'<br>'+html(f.reviewNotes.join(' '))+'</small>':''}</p>`).join('');
+  const body=list.map(f=>`<p><strong>${html(f.name)}</strong><br>${html(f.region)} · ${types[f.type]}<br>${html(f.address)}<br>健保方案 · ${html(f.code)} ${network(f)}<br><a href="west/?report=${html(f.code)}" style="color:#086453;font-weight:650">財報與周邊</a>${f.coordinateBatch?'<br><small>'+html(f.coordinateTitle)+' · '+html(f.referenceAddress)+'<br>'+html(f.reviewNotes.join(' '))+'</small>':''}</p>`).join('');
   map.closePopup();
   focusedPoint=point;
   labels.clearLayers();

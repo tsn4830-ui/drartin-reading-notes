@@ -63,3 +63,19 @@ body{background:linear-gradient(180deg,#eef5f1,#f6f8f6 670px)}
 }
 
 #visitTimes>div{background:#eff6f2;border-radius:9px;padding:10px 14px;margin-top:9px;line-height:1.6;font-size:15px}#visitTimes>div:first-child b{color:#993e11}#visitTimes>div+div b{color:#0b6284}
+
+.parkingControls,.parkingControls label,#localityExamples,.lotIntro{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.parkingControls{border-top:1px solid var(--line);padding-top:10px;gap:8px 25px;font-size:15px;color:#314c46}
+.parkingControls select{padding:5px 9px;min-height:38px;font-weight:650}.parkingControls label:first-child{font-weight:650}
+#localityExamples{margin-left:auto}#localityExamples button{font-weight:650;font-size:14px;min-height:38px;color:#1c5e51;padding:6px 12px}
+.parkSign,.parkIcon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#355893;color:white;font:750 13px/1 system-ui}
+.parkIcon{display:flex;border:1.5px solid white;box-shadow:0 1px 4px #1235;background:#566e97}.parkIcon.inside{background:#1d4ba8;border-width:2px;font-size:15px;box-shadow:0 0 0 2px #244f8b44}
+#lots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.lotBlock{background:#f2f6f9;border-radius:12px;padding:11px 13px;color:var(--ink);min-width:0;overflow-wrap:anywhere}.lotBlock small{display:block;font-weight:500;font-size:13px;color:#46616c;line-height:1.5}.lotBlock a{display:block;font-size:15px;font-weight:650;padding:8px 0 2px;line-height:1.6;color:#214c82}
+.lotBlock>a+a{border-top:1px solid #cfdae4;margin-top:5px}.lotIntro{margin:16px 0 4px;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+#parkSource{color:#49615c;font-size:13px}#lotNote,#incomeNote{line-height:1.65;font-size:14px}#incomeNote{margin:10px 0}
+#pair .ageLine{background:#edf6f4}#pair .taxLine{background:#f8f5ec}#pair .taxLine a{text-decoration:underline;text-underline-offset:3px}#pair .parkLine{background:#f0f5fc}#pair .parkLine td{color:#254978;font-weight:650}
+#pair td small{display:block;font-size:12px;font-weight:500;color:#48635b}
+#rank th{white-space:nowrap}#rank th:first-child{white-space:normal}.top nav{flex-wrap:wrap}
+@media(max-width:1060px){#localityExamples{margin-left:0}.mapCard{position:static}}
+@media(max-width:640px){#lots{gap:6px}.parkingControls{gap:10px}.parkingControls label{font-size:14px}.lotBlock{padding:9px;font-size:14px}.lotBlock a{font-size:14px}.lotBlock small{font-size:12px}#localityExamples{width:100%}#localityExamples button{flex:1;padding:6px;font-size:14px}.top nav{gap:9px}.top nav a,.top nav button{font-size:13px}.top nav button{padding:5px}}
+@media(max-width:360px){#lots{grid-template-columns:1fr}.top nav a,.top nav button{font-size:12px}.top nav{gap:4px}}

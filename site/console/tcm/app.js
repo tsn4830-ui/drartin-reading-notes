@@ -59,6 +59,14 @@ Object.assign(cfg,{
  prevStations:['2024 納入測站','站',0,'通過查核的公路測站數。0 站表示未取得適用資料。']
 });
 groups.push(['公路交通量',trafficKeys]);
+const population4064={"taiwan":{"全國":9149897,"新北市":1641539,"臺北市":934021,"桃園市":913909,"臺中市":1110981,"臺南市":740265,"高雄市":1085512,"基隆市":144049,"新竹市":177032,"嘉義市":99935,"新竹縣":231350,"苗栗縣":205188,"彰化縣":459540,"南投縣":179778,"雲林縣":253032,"嘉義縣":186341,"屏東縣":308022,"宜蘭縣":174042,"花蓮縣":121417,"臺東縣":81610,"澎湖縣":40792,"金門縣":56309,"連江縣":5233},"taichung":{"臺中市":1110981,"豐原區":61203,"東勢區":17519,"大甲區":26577,"清水區":34869,"沙鹿區":39184,"梧棲區":25091,"后里區":20006,"神岡區":24325,"潭子區":43171,"大雅區":36540,"新社區":8745,"石岡區":5155,"外埔區":11983,"大安區":6843,"烏日區":31519,"大肚區":21448,"龍井區":30742,"霧峰區":23827,"太平區":77384,"大里區":81228,"和平區":4141,"中區":6467,"東區":30591,"西區":43143,"南區":52830,"北區":55571,"西屯區":94311,"南屯區":73746,"北屯區":122822}};
+for(const [level,series] of Object.entries(population4064))for(const [n,v] of Object.entries(series)){
+ const row=data[level][n];row.age4064=v;row.share4064=v/row.pop*100;
+}
+cfg.age4064=['40 至 64 歲人口','人',0,'內政部 2025 年 12 月底戶籍人口，合計滿 40 歲至 64 歲。'];
+cfg.share4064=['40 至 64 歲比例','%',2,'40 至 64 歲戶籍人口 ÷ 2025 年底戶籍人口。'];
+groups[3][1].push('age4064','share4064');
+
 for(const btn of document.querySelectorAll('[data-layer]'))btn.onclick=()=>setMetric(btn.dataset.layer);
 
 const fields=[
@@ -213,7 +221,7 @@ const withUnit=(r,k)=>val(r,k)+(Number.isFinite(r[k])?' '+cfg[k][1]:'');
 const allowed=(o,n,f)=>o.includes(n)?n:f;
 const opt=(el,list,v)=>{el.replaceChildren(...list.map(n=>new Option(n,n)));el.value=v};
 const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
-const hash=()=>allowed(['compare','all','sites','ai'],location.hash.slice(1),'compare');
+const hash=()=>allowed(['compare','all','sites','reports','ai'],location.hash.slice(1),'compare');
 function setup(p) {
  scope=p.get('scope')==='taichung'?'taichung':'taiwan';
  rows=data[scope];const [x,y,z,total]=preset[scope];ref=total;
@@ -235,6 +243,7 @@ function setup(p) {
  }
  pressed('tw',!tc());pressed('tc',tc());$('listTab').textContent=tc()?'全部 29 區':'全部 22 縣市';
  $('warning').hidden=!tc();$('mapTitle').textContent=tc()?'臺中市分區':'縣市分布';before='';
+ resetReports(/^[0-9A-Za-z]{10}$/.test(p.get('report')||'')?p.get('report'):'');
  summary();show();
 }
 function summary(){
@@ -250,6 +259,7 @@ function sync(){
  const p=new URLSearchParams({scope,a,b,metric:m});
  if(tab==='sites'){p.set('area',area);p.set('kind',kind);if($('unmapped').checked)p.set('missing','1')}
  if(!tc())for(const [n,v] of settings)p.set('sim'+n,v.join(','));
+ if(tab==='reports'&&reportSelection)p.set('report',reportSelection);
  const relative='?'+p+'#'+tab;
  if(location.protocol!=='file:')history.replaceState(null,'',relative);
  $('guide').href='../guide/?'+new URLSearchParams({scope,a,b})+'#maps';
@@ -261,7 +271,7 @@ function sync(){
 }
 function show(){
  tab=hash();updateBox();
- for(const [name,id] of Object.entries({compare:'mapTab',all:'listTab',sites:'siteTab',ai:'aiTab'})){
+ for(const [name,id] of Object.entries({compare:'mapTab',all:'listTab',sites:'siteTab',reports:'reportTab',ai:'aiTab'})){
   $(name==='compare'?'panels':name).hidden=name!==tab;$(id).setAttribute('aria-current',name===tab?'page':'false');
  }
  $('profile').hidden=tab!=='compare';
@@ -269,7 +279,7 @@ function show(){
  $('a').value=a;$('b').value=b;$('metric').value=$('rankMetric').value=m;
  document.querySelectorAll('[data-layer]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layer===m)));
  pressed('setA',target==='a');pressed('setB',target==='b');sync();
- if(tab==='compare'){draw();compare()}else if(tab==='all')rank();else if(tab==='sites')directory();else ai();
+ if(tab==='compare'){draw();compare()}else if(tab==='all')rank();else if(tab==='sites')directory();else if(tab==='reports')openReports();else ai();
 }
 const ranked=()=>[...names].sort((x,y)=>(rows[y][m]??-Infinity)-(rows[x][m]??-Infinity));
 function draw(){
@@ -298,7 +308,7 @@ function compare(){
  $('readout').innerHTML=`<b>${cfg[m][0]}</b><span>${diff}</span>`;
  let table=`<thead><tr><th>指標</th><th class="a">A ${a}</th><th class="b">B ${b}</th></tr></thead>`;
  const order=tc()?[4,5,2,3]:finance.includes(m)?[6,0,2,4,3,1,5]:[0,6,2,4,3,1,5];
- const priority=index(m)===7?[7,3]:m==='density'?[3,7]:[];
+ const priority=index(m)===7?[7,3]:['density','age4064','share4064'].includes(m)?[3,7]:[];
  for(const i of new Set([...priority,...order,7])){
   const [title,list]=groups[i],show=list.filter(k=>keys.includes(k));
   table+='<tbody><tr><th colspan="3">'+title+' · '+(i===7?'2024、2025 年':i===5?'2026.12.29':i===0?'2025 年與前一年':'2025 年')+'</th></tr>';
@@ -316,7 +326,7 @@ function setMetric(k){
 }
 function change(side,n){if(!names.includes(n))return;if(side==='a'){if(n===b)b=a;a=n}else{if(n===a)a=b;b=n}show()}
 function rank(){
- const extra=m==='density'||index(m)===7?['density','traffic','stations','prevTraffic','prevStations','docRate','sites','olderPct']:finance.includes(m)?[...finance,'visits']:tc()?['docRate','sites','dm','olderPct']:['people','visits','rate','td','docRate','olderPct'];
+ const extra=['density','age4064','share4064'].includes(m)||index(m)===7?['density','age4064','share4064','traffic','stations','prevTraffic','prevStations','docRate','sites','olderPct']:finance.includes(m)?[...finance,'visits']:tc()?['docRate','sites','dm','olderPct']:['people','visits','rate','td','docRate','olderPct'];
  const cols=[m,...extra.filter(k=>k!==m)],ls=ranked();
  $('rankTitle').textContent=names.length+(tc()?' 區':' 縣市')+' · '+cfg[m][0];
  $('totalNote').textContent=year(m)+' · '+(Number.isFinite(head()[m])?ref+' '+withUnit(head(),m)+'。':'')+descr(m)+(tc()?'':' 全國人數含戶籍不詳者。')+' 選 A 或 B 即可帶入兩地比較。';
@@ -328,7 +338,7 @@ function rank(){
 }
 function ai(){
  const ks=tc()?['docRate','doctors','sites','dm','asmr','olderPct']:['people','visits','rate','senior','td','dm','dmShare','docRate','sites','olderPct','asmr'];
- ks.push('density',...trafficKeys);
+ ks.push('density','age4064','share4064',...trafficKeys);
  $('prompt').value=['請以醫療管理者的角度，比較下列兩地的中醫利用、供給與糖尿病照護需求。先說明可觀察到的差異，再提出三個值得核實的問題。請勿把區域資料推論為個人療效或因果關係。',
  finance.includes(m)?scenario+feeNote+[a,b].map(n=>n+fields.map(([f],i)=>f+valuesFor(n)[i]).join('、')).join('；'):'',
  ...[a,b].map(n=>n+'\n'+[...new Set([m,...ks])].map(k=>year(k)+' '+cfg[k][0]+' '+withUnit(rows[n],k)).join('，')),
@@ -378,7 +388,7 @@ function fit(){
  else map.fitBounds(shapesLayer.getBounds(),{padding:[15,15],animate:false});
 }
 function info(r){
- return `<div class="meta"><span class="${r.type}">${kindName(r)}</span> ${esc(r.county+r.town)} ‧ ${esc(r.code)}</div><strong>${esc(r.name)}</strong><p>${esc(r.address)}</p><a href="tel:${r.phone.split(/(?:#|轉|,|、|;)/)[0].replace(/[^0-9+]/g,'')}">${esc(r.phone)}</a> · <a target="_blank" rel="noopener noreferrer" href="${esc(mapSearch(r))}">外部地圖 ↗</a>`;
+ return `<div class="meta"><span class="${r.type}">${kindName(r)}</span> ${esc(r.county+r.town)} ‧ ${esc(r.code)}</div><strong>${esc(r.name)}</strong><p>${esc(r.address)}</p><a href="tel:${r.phone.split(/(?:#|轉|,|、|;)/)[0].replace(/[^0-9+]/g,'')}">${esc(r.phone)}</a> · <a target="_blank" rel="noopener noreferrer" href="${esc(mapSearch(r))}">外部地圖 ↗</a><a class="rfTag" href="?scope=${scope}&amp;report=${esc(r.code)}#reports">${financials[r.code]?'2024 全院醫務收入 '+fmt(financials[r.code][0],2)+' 億元 · 未分科 ↗':'2024 未配對到公開財報 · 查看說明 ↗'}</a>`;
 }
 function filter(){
  if(!map||tab!=='sites')return;
@@ -460,9 +470,71 @@ $('geoNote').textContent=`全國共 ${fmt(total.sites)} 筆（醫院 ${total.hos
 function route(){
  if(location.hash==='#sources'){$('sources').open=true;$('sources').scrollIntoView();return}
  show();
- if(['#ai','#sites','#all','#compare'].includes(location.hash))document.querySelector('.tabs').scrollIntoView({block:'start'});
+ if(['#ai','#sites','#reports','#all','#compare'].includes(location.hash))document.querySelector('.tabs').scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',route);
+// Compare NHI-published institution figures only. City-level scenarios never enter these fields.
+const financials={"0101090517":[134.32,127.71,4.94,3.68],"0102020011":[16.25,15.63,0.42,2.57],"0111070010":[17.38,16.94,0.26,1.51],"0117030010":[24.69,23.84,0.74,2.99],"0121050011":[20.85,20.64,0.53,2.53],"0122020517":[8.44,7.58,0.1,1.22],"0131020016":[22.63,21.38,0.9,3.99],"0131060010":[8.27,8.0,0.35,4.2],"0131060029":[38.82,35.57,1.76,4.53],"0132010014":[81.25,76.25,2.33,2.86],"0132110519":[81.25,76.25,2.33,2.86],"0135010016":[13.33,12.67,0.46,3.42],"0136010010":[28.93,27.8,1.06,3.67],"0137170515":[21.05,20.56,0.48,2.26],"0138010027":[18.94,18.16,0.72,3.8],"0140010028":[5.14,4.84,0.02,0.42],"0141010013":[6.39,6.08,0.09,1.37],"0141060513":[20.85,20.64,0.53,2.53],"0141270028":[6.0,5.93,0.18,2.94],"0142030019":[17.67,16.98,0.86,4.85],"0143010011":[20.96,20.49,0.56,2.69],"0143040019":[3.51,3.1,0.01,0.26],"0145010019":[5.14,4.95,-0.15,-2.93],"0146010013":[4.26,4.16,-0.1,-2.31],"0434010518":[37.52,35.21,0.19,0.5],"0501110514":[157.86,155.09,1.88,1.19],"0502030015":[21.33,19.35,0.32,1.52],"0502080015":[31.83,28.69,0.79,2.49],"0512040014":[8.68,8.89,0.13,1.46],"0517050010":[4.53,4.11,0.04,0.8],"0532090029":[29.22,27.33,0.76,2.61],"0536190011":[17.58,16.89,0.26,1.46],"0542020011":[4.48,4.29,0.06,1.4],"0543010019":[2.74,null,0.08,3.05],"0545040515":[7.86,7.42,0.05,0.66],"0601160016":[308.98,289.52,1.14,0.37],"0602030026":[121.44,115.43,3.2,2.64],"0617060018":[211.64,194.25,10.03,4.74],"0622020017":[23.48,23.25,-0.04,-0.18],"0632010014":[14.63,13.69,-0.15,-1.01],"0633030010":[11.43,11.05,-0.07,-0.58],"0634070018":[12.3,12.03,-0.18,-1.43],"0638020014":[12.36,11.57,0.0,0.0],"0640140012":[23.48,23.25,-0.04,-0.18],"0641310018":[12.04,10.81,0.14,1.15],"0643010011":[25.39,19.76,-3.69,-14.52],"0643130018":[25.39,19.76,-3.69,-14.52],"0645030011":[12.71,13.39,-0.14,-1.12],"0646010013":[4.35,4.67,-0.03,-0.77],"0701160518":[11.01,10.72,-0.5,-4.54],"0903150014":[16.86,14.9,0.17,1.01],"0905320023":[44.0,42.13,3.31,7.52],"0922020022":[4.79,4.38,0.09,1.8],"0936050029":[54.55,53.19,2.22,4.07],"0936060016":[89.12,85.3,1.7,1.91],"0937010019":[54.41,52.07,2.06,3.78],"0937050014":[17.47,17.76,0.78,4.46],"0937050032":[3.12,null,0.22,7.09],"0938040012":[12.92,12.78,0.46,3.53],"0942020019":[7.93,7.3,0.57,7.2],"1101100011":[185.88,178.97,5.55,2.99],"1101150011":[93.11,89.68,2.67,2.87],"1101160017":[91.42,91.84,3.22,3.52],"1105040016":[15.38,14.71,-0.09,-0.59],"1107120017":[32.16,34.11,0.71,2.2],"1107320017":[19.37,16.61,1.01,5.2],"1107350015":[10.38,10.29,-0.36,-3.47],"1111060015":[70.91,69.31,-1.96,-2.76],"1112010519":[50.31,48.67,6.1,12.13],"1112010537":[14.61,12.45,0.05,0.36],"1121010018":[28.87,28.36,1.44,4.98],"1122010012":[89.54,87.2,6.61,7.38],"1122010021":[39.0,37.72,2.02,5.18],"1131010011":[149.22,145.91,5.62,3.77],"1131050515":[74.08,69.03,1.6,2.16],"1131090019":[40.25,39.3,-1.07,-2.66],"1131130018":[50.41,47.25,-0.04,-0.07],"1132070011":[362.64,350.22,4.44,1.22],"1132071036":[48.11,44.82,6.79,14.11],"1134020019":[51.54,47.09,0.04,0.07],"1134020028":[24.1,25.04,0.25,1.03],"1135050020":[29.18,27.01,2.26,7.75],"1136090519":[59.67,58.15,0.62,1.05],"1136200015":[26.4,25.89,-0.21,-0.81],"1137010024":[160.92,147.93,4.65,2.89],"1137010051":[9.97,8.65,0.7,6.99],"1137020511":[35.32,34.69,0.15,0.43],"1137020520":[23.71,21.85,2.11,8.91],"1137050019":[43.27,40.02,4.63,10.71],"1137080017":[14.05,13.27,0.77,5.47],"1138010019":[8.23,7.38,0.33,4.06],"1138020015":[13.94,14.12,-0.95,-6.78],"1139010013":[3.79,3.51,0.1,2.7],"1139030015":[16.22,16.43,0.64,3.97],"1139040011":[18.34,17.02,1.73,9.43],"1139130010":[8.96,8.98,0.03,0.32],"1140010510":[90.88,88.13,0.24,0.27],"1140030012":[55.58,55.09,-2.83,-5.1],"1141090512":[57.97,56.85,2.55,4.4],"1141310019":[124.93,121.61,1.76,1.41],"1142010518":[14.64,13.52,0.41,2.8],"1142100017":[224.68,219.65,7.21,3.21],"1142120001":[70.11,75.03,-3.22,-4.59],"1143010012":[39.52,37.07,0.85,2.16],"1145010010":[83.96,81.34,-1.35,-1.6],"1145010038":[29.72,30.19,-0.79,-2.64],"1145030012":[3.24,3.08,-0.24,-7.46],"1145060029":[2.44,2.67,-0.6,-24.38],"1146010014":[36.46,34.48,3.14,8.62],"1146010032":[11.38,10.58,-0.09,-0.81],"1146030516":[2.7,2.53,-0.02,-0.65],"1231030015":[20.49,19.61,0.69,3.39],"1231050017":[54.4,53.25,1.82,3.34],"1301110511":[5.89,6.24,0.47,8.05],"1301170017":[97.09,95.52,5.31,5.47],"1301200010":[68.45,67.65,2.22,3.24],"1302050014":[168.39,161.19,13.36,7.94],"1303180011":[42.06,37.5,6.52,15.5],"1305370013":[46.04,44.28,4.45,9.66],"1307020025":[5.07,null,-6.76,-133.27],"1317020519":[5.07,4.88,0.93,18.41],"1317040011":[113.04,108.9,9.35,8.28],"1317040039":[5.66,5.4,0.89,15.69],"1317050017":[266.9,257.53,17.8,6.67],"1333050017":[43.67,41.42,3.38,7.74],"1339060017":[19.55,19.78,2.06,10.54],"1401190039":[3.51,3.15,-0.28,-8.02],"1502040021":[11.22,11.35,0.15,1.34],"1507300077":[9.76,7.29,0.16,1.66],"1532010120":[3.23,3.17,0.44,13.58],"1532040039":[9.95,9.57,0.26,2.58],"1532100049":[50.03,48.89,3.75,7.5],"1536100081":[7.24,6.86,0.06,0.81],"1538041209":[3.99,3.85,-0.02,-0.43]};
+let reportPage=0,reportRows=[],reportSelection='';
+const batchSize=10;
+function resetReports(code=''){
+ reportSelection=code;
+ opt($('rfArea'),[ref,...names],ref);
+ $('rfType').value='all';$('rfState').value='any';$('rfText').value=code;
+ reportPage=0;
+}
+function renderReports(){
+ const first=reportPage*batchSize,items=reportRows.slice(first,first+batchSize);
+ $('rfBody').innerHTML=items.map(r=>{
+  const [rev,prior,net,rate]=financials[r.code]||[];
+  const name=`<th scope="row"><a href="?scope=${scope}&amp;report=${r.code}#reports">${esc(r.name)}</a><small>${esc(r.county+r.town)} · ${esc(r.code)}</small></th>`;
+  const money=v=>v!=null?fmt(v,2)+' 億元':'未列';
+  const growth=prior>0?(rev/prior-1)*100:null;
+  const cells=rev==null?`<td class="reportMissing" colspan="5">未配對到財報，${r.type==='clinic'?'診所實收':'全院收入'}未知</td>`:
+   `<td data-col="2024 全院醫務收入"><b>${money(rev)}</b></td><td data-col="2023 全院醫務收入">${money(prior)}</td><td data-col="收入年增率">${growth==null?'無法比較':fmt(growth,1)+'%'}</td><td data-col="2024 醫務本業損益">${money(net)}</td><td data-col="2024 醫務利益率">${rate==null?'未列':fmt(rate,2)+'%'}</td>`;
+  return '<tr>'+name+cells+'</tr>';
+ }).join('')||'<tr><td colspan="6" class="reportMissing">查無符合條件的院所，請更換關鍵字或清除篩選。</td></tr>';
+ $('rfPrev').disabled=!first;$('rfNext').disabled=first+batchSize>=reportRows.length;
+ $('rfPage').textContent=reportRows.length?`${reportPage+1} / ${Math.ceil(reportRows.length/batchSize)} 頁`:'0 筆';
+}
+function filterReports(){
+ if(tab!=='reports'||!window.tcmPlaces)return;
+ const region=$('rfArea').value,category=$('rfType').value,match=$('rfState').value;
+ const terms=normalize($('rfText').value);
+ reportRows=window.tcmPlaces.records.filter(r=>
+   (tc()?r.county==='臺中市'&&(region===ref||r.town===region):region===ref||r.county===region)
+   &&(category==='all'||r.type===category)
+   &&(match==='any'||!!financials[r.code]===(match==='found'))
+   &&(!terms||normalize(r.name+r.county+r.town+r.code).includes(terms))
+ ).sort((l,r)=>Number(!!financials[r.code])-Number(!!financials[l.code]));
+ reportSelection=reportRows.length===1&&reportRows[0].code===terms?terms:'';
+ const found=reportRows.filter(r=>financials[r.code]).length;
+ $('rfCount').textContent=region+' · 符合 '+fmt(reportRows.length)+' 家，'+fmt(found)+' 家有全院財報';
+ $('reportExport').disabled=reportRows.length===0;
+ reportPage=0;renderReports();sync();
+}
+async function openReports(){
+ try{
+  if(!loading)loading=Promise.all([load('../accessibility/vendor/leaflet.js'),load('providers.js?v='+data.version)]);
+  await loading;filterReports()
+ }catch{loading=null;$('rfCount').textContent='名冊載入失敗，請重新整理。'}
+}
+for(const id of ['rfArea','rfType','rfState'])$(id).onchange=filterReports;
+$('rfText').oninput=filterReports;
+$('rfAll').onclick=()=>{resetReports();filterReports()};
+$('rfPrev').onclick=()=>{reportPage--;renderReports();$('rfCount').scrollIntoView({block:'start'})};
+$('rfNext').onclick=()=>{reportPage++;renderReports();$('rfCount').scrollIntoView({block:'start'})};
+$('reportExport').onclick=()=>{
+ const table=[['醫事機構代碼','院所名稱','縣市','行政區','機構','2024全院醫務收入_億元','2023全院醫務收入_億元','全院醫務收入年增率_pct','2024全院醫務本業損益_億元','2024全院醫務利益率_pct','資料範圍','來源']];
+ for(const r of reportRows){
+  const [rev,prior,net,rate]=financials[r.code]||[];
+  table.push([r.code,r.name,r.county,r.town,kindName(r),rev,prior,prior>0?((rev/prior-1)*100).toFixed(1):null,net,rate,rev==null?'未配對，未知':'全院合計，無中醫科別明細','https://med.nhi.gov.tw/rgfe0000/RGFE0030S01.aspx'])
+ }
+ const quote=v=>{let t=String(v??'');if(typeof v==='string'&&/^[+=@\-\t\r]/.test(t)&&!/^-\d+\.\d+$/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF'+table.map(t=>t.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ link.download='中醫院所-2024全院財報範圍.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+
 const anchor=location.hash;
 setup(new URLSearchParams(location.search));
 

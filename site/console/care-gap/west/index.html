@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b473f"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wmts.nlsc.gov.tw; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>西醫院所財報與周邊資源｜台灣健康圖譜</title>
+<meta name="description" content="查詢全國特約西醫院所、健保糖尿病方案、地方共照網與 2024 年財報，對照周邊人口、所得和停車。">
+<link rel="icon" href="../../branding/dr-tseng-avatar.png">
+<link rel="stylesheet" href="../../accessibility/vendor/leaflet.css">
+<link rel="stylesheet" href="../../tcm/tcm.css?v=20261229"><link rel="stylesheet" href="../../tcm/siting/plan.css?v=754581bb2326"><link rel="stylesheet" href="west.css?v=754581bb2326">
+<script defer src="../../accessibility/vendor/leaflet.js"></script>
+<script defer src="registry.js?v=754581bb2326"></script><script defer src="west.js?v=754581bb2326"></script>
+</head><body>
+<header><div class="wrap top"><a href="../../#taiwanEpi" class="brand"><img alt="Dr.曾" width="44" height="44" src="../../branding/dr-tseng-avatar.png"><span>台灣健康圖譜<small>曾士婷醫師 ‧ 醫療資源規劃</small></span></a>
+<nav><a href="../">糖尿病缺口地圖</a><a href="compare.html">西醫開業選址</a><a href="../../tcm/#reports">中醫財報</a><a href="#methods">資料與限制</a></nav></div></header><main class="wrap"><section class="heading"><div><p class="eyebrow">PRIMARY CARE · TAIWAN</p><h1>西醫院所與慢性病照護</h1><p class="intro">先查院所的年度醫務收入，再看附近居民、停車場與同區的照護供給。</p></div><a class="westAction" href="compare.html">比較兩個開業地點 →</a></section>
+<section id="reports" class="card">
+<div class="row"><h2>院所財報與周邊資源</h2><button id="reportExport">下載篩選結果 CSV</button></div>
+<div class="reportScope">
+ <div><b>232 / 449</b>家醫院有 2024 財報</div>
+ <div><b>3 / 10,682</b>家診所有 2024 財報</div>
+ <p>數字為全國名冊配對結果，另列 255 家方案衛生所。金額是整家機構的年度醫務收入，涵蓋各科及共用同一代碼的院區。無法拆出糖尿病門診收入或即時營業額。</p>
+</div>
+<div class="reportFields">
+<label>院名、地址或代碼<input id="rfText" type="search" placeholder="例如 光田、沙鹿" maxlength="64" autocomplete="off"></label>
+<label>縣市<select id="rfArea"></select></label>
+<label>行政區<select id="rfTown"></select></label>
+<label>機構<select id="rfType"><option value="">全部類型</option><option value="hospital">醫院</option><option value="clinic">診所</option><option value="health_center">方案衛生所</option></select></label>
+<label>糖尿病服務<select id="rfDm"><option value="">全部西醫名冊</option><option value="dm">健保糖尿病方案</option><option value="local">另列地方共照網</option></select></label>
+<label>2024 財報<select id="rfState"><option value="any">全部狀態</option><option value="found">有公開財報</option><option value="none">未配對</option></select></label></div>
+<div class="row"><span id="rfCount" role="status"></span><div class="westTools"><button id="rfAll">清除篩選</button><button id="rfExample">光田綜合醫院</button><button id="rfClinics">有財報的診所</button></div></div>
+<div class="workPair">
+<section class="wList"><div id="rfBody" aria-label="符合條件的西醫院所"></div>
+<div class="row pager"><button id="rfPrev">上一頁</button><span id="rfPage"></span><button id="rfNext">下一頁</button></div></section>
+<section id="wDetail" tabindex="-1" aria-label="院所明細">
+<div id="wHead"></div><div id="finance"></div>
+<div id="wLocation">
+<div class="row"><h3>院所參考點周邊</h3><div class="westTools"><label>人口 <select id="wRadius"><option value="500">500 m</option><option value="800" selected>800 m</option><option value="1000">1 km</option></select></label><label>停車 <select id="wPark"><option value="300">300 m</option><option value="500" selected>500 m</option><option value="800">800 m</option></select></label></div></div>
+<div id="contextData"></div>
+<div id="westMap" role="region" aria-label="選定院所、鄰近院所及停車場相對位置"></div>
+<div class="row"><small>橘色十字為所選院所　綠點為其他院所　P 為停車場</small><label><input type="checkbox" id="streetMap"> 顯示街道底圖</label></div>
+<div id="wLots"></div><p id="wSource" class="caption"></p>
+</div><div class="row westFoot"><button id="backList">回到名單 ↑</button><a id="linkSite">院所專屬連結 ↗</a><a id="planArea">查當地設點條件 →</a></div>
+</section></div></section>
+<details id="methods" class="card"><summary>名冊、財報與地理資料怎麼看？</summary>
+<h3>機構和方案採不同日期</h3>
+<p>使用健保署 2026 年 12 月 29 日的<a href="https://data.gov.tw/dataset/39280">醫學中心</a>、<a href="https://data.gov.tw/dataset/39281">區域醫院</a>、<a href="https://data.gov.tw/dataset/39282">地區醫院</a>、<a href="https://data.gov.tw/dataset/39283">診所</a>，與<a href="https://data.gov.tw/dataset/168341">特約資料</a>比對代碼、名稱、地址、合約及層級。排除已終止、牙醫或中醫專屬機構與病理中心。西醫與一般診所含醫務室，科別未列時不推定專科。名冊不含純自費院所。</p>
+<p>11,386 筆之中，有 1,982 家同時列入圖譜 2026 年 11 月 29 日的<a href="https://data.gov.tw/dataset/39263">健保糖尿病方案</a>。舊名單的 1,987 家中有 5 個代碼後續終止合約，原圖保留當期資料。衛生所只列有健保方案紀錄者，並依圖譜已收錄的衛生局地方共照網名單另加標記。未標記時請向當地衛生局確認。兩種名單不能互相代替。</p>
+<h3>財報有公開門檻</h3>
+<p><a href="https://www.nhi.gov.tw/ch/cp-20266-d9e24-3255-1.html">健保署 2024 年公告</a>涵蓋領取健保費用達 2 億元且完成查核的 240 家機構。以機構代碼和全名比對，235 家有公開數字，228 家可比較兩年。<a href="https://med.nhi.gov.tw/rgfe0000/RGFE0030S01.aspx">查健保署單一機構明細</a>或<a href="https://www.nhi.gov.tw/ch/lp-3069-1.html">下載年度報告</a>。年增率採公開的億元數計算，可能有四捨五入差異。醫務收入、醫務本業損益、健保給付和負責醫師所得各有不同定義。未配對的財報、停車、所得或座標均留空。</p>
+<h3>周邊資源</h3>
+<p>11,204 家有定位，182 家僅列地址。依原圖已核實的同址方案院所、門牌或<a href="https://info.nhi.gov.tw/INAE1000/INAE1000S00">健保署地圖</a>取一個參考點。多院區僅取其中一點，7 筆地址未列行政區時按點位判讀。遇原圖已列的門牌與圖界差異，保留原位置，無法核對村里時不列所得。</p>
+<p>依 2025 年底村里戶籍和 GHS-POP 格網估算圈內 40 至 64 歲人口。所得為財政部 2024 年所在村里每納稅單位全年綜合所得總額中位數，適用全年齡。停車取臺中市交通局及外縣市 OpenStreetMap 收錄點。灰線為部分臺中道路，開啟街道底圖可查看各地道路。距離為直線估計，車格為登記量。<a href="compare.html#methods">詳閱統計口徑、限制與圖資授權 ↗</a></p></details>
+</main><footer class="row wrap"><a href="../">糖尿病照護資源缺口</a><a href="../../tcm/#reports">中醫院所財報</a><a href="../../#taiwanEpi">台灣健康圖譜</a></footer>
+</body></html>
