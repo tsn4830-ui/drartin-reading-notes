@@ -62,11 +62,13 @@ function suggestions(){
 function menu(){
  const normalize=t=>t.toLowerCase().replaceAll('台','臺').replace(/[？?、，。的與和]/g,'');
  const search=normalize(terms).trim().split(/\s+/).filter(Boolean);
- const termsOf=q=>q.match(/人口密度|人口|高齡|65歲|年長|長者|糖尿病|照護|就醫|院所|缺口|診所|衛生所|醫院|取栓|中風|車程|海線|設點|夜班|工時|腎臟病?|腎病|心臟|心血管|腦血管|死亡率|死亡|肥胖|體重|營養|公園|綠地|所得|空污|森林|pm2\.5|bmi|ckd|evt/g);
+ const termsOf=q=>q.match(/中醫|人口密度|人口|高齡|65歲|年長|長者|糖尿病|照護|就醫|院所|缺口|診所|衛生所|醫院|取栓|中風|車程|海線|設點|夜班|工時|腎臟病?|腎病|心臟|心血管|腦血管|死亡率|死亡|肥胖|體重|營養|公園|綠地|所得|空污|森林|pm2\.5|bmi|ckd|evt/g);
  const has=t=>search.every(q=>normalize(t).includes(q)||(termsOf(q)||[q]).every(v=>normalize(t).includes(v)));
  const matches=ids.filter(k=>has(questions[k].join(' '))),links=suggestions().filter(item=>has(item[0]+item[2]));
- $('matches').textContent=search.length?(matches.length+links.length?`找到 ${matches.length+links.length} 個主題`:'沒有符合的主題。試試「高齡」「就醫」或「中風」。'):'';
+ const showTCM=has('中醫 全部中醫就診人數 中醫師 密度 院所 診所 醫院 糖尿病 高齡人口 65歲 就醫 照護 位置 分布');
+ $('matches').textContent=search.length?(matches.length+links.length+Number(showTCM)?`找到 ${matches.length+links.length+Number(showTCM)} 個主題`:'沒有符合的主題。試試「高齡」「就醫」或「中風」。'):'';
  $('questions').innerHTML=matches.map(k=>{const [title,detail,img]=questions[k];return `<button class="query${s.q===k?' active':''}" data-q="${k}" aria-pressed="${s.q===k}"><i>${icon(img)}</i><span>${title}<small>${detail}</small></span><span class="arrow" aria-hidden="true">›</span></button>`}).join('');
+ if(showTCM)$('questions').insertAdjacentHTML('beforeend',`<a id="tcmEntry" class="query" href="${make('tcm',{scope:s.scope,a:s.a,b:s.b})}"><i>${icon('people')}</i><span>有多少人看中醫？<small>縣市就診人數、糖尿病與中醫師密度</small></span><span class="arrow">↗</span></a>`);
  $('more').hidden=!links.length;
  $('topics').innerHTML=links.map(([label,url])=>`<a class="${label.endsWith('？')?'route':''}" href="${url}">${label} ↗</a>`).join('');
  if(search.length)$('more').open=true;
@@ -128,6 +130,7 @@ function explain(){
  $('picks').innerHTML=(mode==='gap'?`<strong>符合兩項條件的地區</strong><div>${gap.map(n=>`<button class="place" data-name="${n}">${n}</button>`).join('')}</div><div class="mapnote">A、B 可選全部地區。名單使用 2025 年高齡占比、2026 年方案院所與 2024 年就醫人數。</div>`:'');
 }
 function params(){
+ $('tcmPrompt').href=make('tcm',{scope:s.scope,a:s.a,b:s.b},'#ai');
  const death=s.q==='death',density=s.q==='density',care=s.q==='care';
  $('breakdown').hidden=!(death||density||care);
  for(const id of ['d1','d2','sex'])$(id).closest('label').hidden=!death;
@@ -188,7 +191,7 @@ function pickTopic(q){s.q=q;render()}
 function choose(n){if(!model.list.includes(n))return;s[target]=n;render()}
 $('tc').onclick=()=>setScope('taichung');$('tw').onclick=()=>setScope('taiwan');
 $('search').oninput=e=>{terms=e.target.value;menu()};
-$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)($('questions').querySelector('button')||$('topics').querySelector('a'))?.click()};
+$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)($('questions').querySelector('button, a')||$('topics').querySelector('a'))?.click()};
 $('exchange').onclick=()=>{[s.a,s.b]=[s.b,s.a];render()};
 for(const id of ['a','b','theme','sex','d1','d2','year','metric'])$(id).onchange=e=>{
  const v=e.target.value;

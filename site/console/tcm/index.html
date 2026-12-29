@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#103e38">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wmts.nlsc.gov.tw; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>中醫就診人數與資源地圖｜台灣健康圖譜・曾士婷醫師</title>
+<meta name="description" content="查詢全國及22縣市全年健保中醫門診就診人數、人次、糖尿病申報與年齡分布。對照各縣市、臺中29區的中醫師密度、高齡人口與特約院所位置。">
+<link rel="icon" href="../branding/dr-tseng-avatar.png">
+<link rel="stylesheet" href="../accessibility/vendor/leaflet.css"><link rel="stylesheet" href="tcm.css?v=0bb2d5307dcd">
+<script defer src="../guide/facts.js?v=0bb2d5307dcd"></script><script defer src="data.js?v=0bb2d5307dcd"></script><script defer src="app.js?v=0bb2d5307dcd"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header><div class="wrap top"><a class="brand" href="../#taiwanEpi"><img src="../branding/dr-tseng-avatar.png" alt="Dr.曾" width="44" height="44"><span>台灣健康圖譜<small>曾士婷醫師 ‧ 區域醫療觀察</small></span></a>
+<nav><a href="../guide/" id="guide">從問題找地圖</a><a href="#sources">資料與定義</a><button id="share">複製比較連結</button></nav></div></header>
+<main class="wrap" id="main">
+<div class="heading"><div><p class="eyebrow">TRADITIONAL CHINESE MEDICINE</p><h1>中醫就診與資源地圖</h1></div>
+<div class="segment" aria-label="選擇比較範圍" role="group"><button id="tw">全國 22 縣市</button><button id="tc">臺中 29 區</button></div></div>
+<section id="totals" aria-label="2025 年中醫門診總覽" aria-live="polite"></section>
+<div id="warning" class="notice" hidden>年報只提供縣市層級的中醫就診人數。上方為臺中全市合計，區別比較顯示中醫人力、院所、全醫療別糖尿病就醫與高齡人口，未按人口分攤。</div>
+<nav class="tabs" aria-label="中醫地圖功能"><a href="#compare" id="mapTab">兩地比較</a><a href="#all" id="listTab">全部縣市</a><a href="#sites" id="siteTab">院所位置</a><a href="#ai" id="aiTab">AI 分析</a></nav>
+<div id="pair" class="row">
+ <div class="pair"><label class="a"><b>A</b><select id="a" aria-label="地區 A"></select></label>
+ <button id="swap" aria-label="交換地區 A 和 B" title="交換兩地">⇄</button>
+ <label class="b"><b>B</b><select id="b" aria-label="地區 B"></select></label></div>
+ <div class="quick"><a id="gap" href="../care-gap/">雙圖對照 ↗</a><button class="soft export">下載 CSV</button></div>
+</div>
+<div id="panels" class="split">
+<section class="card mapCard">
+ <div class="row"><h2 id="mapTitle">就診分布</h2><span class="date" id="year"></span></div>
+ <label class="picker"><span>地圖指標</span><select id="metric"></select></label>
+ <div class="row choose"><span>點選地圖更換</span><div class="segment compact"><button id="setA">A 地區</button><button id="setB">B 地區</button></div></div>
+ <div id="canvas"></div><p id="hover" aria-live="polite"></p>
+ <div id="legend"></div><p class="caption" id="measure"></p>
+</section>
+<section class="card comparison">
+ <div class="row"><h2>兩地指標</h2><a id="toSites" href="#sites">查看 A  區院所 ↗</a></div>
+ <div id="readout" aria-live="polite"></div>
+ <div class="frame"><table id="metrics" aria-label="地區 A 與 B 指標比較"></table></div>
+ <div class="footlinks"><a href="#all">看完整排名 ↓</a><a href="#sources">如何解讀數字？</a></div>
+</section>
+</div>
+<section id="all" class="card" hidden>
+ <div class="row"><div><p class="eyebrow">REGIONAL INDEX</p><h2 id="rankTitle"></h2></div><button class="soft export">下載完整 CSV</button></div>
+ <label class="picker"><span>排名指標</span><select id="rankMetric"></select></label>
+ <p class="caption" id="totalNote"></p><div class="frame"><table id="ranking" aria-label="地區排名及比較選擇"></table></div>
+ <p class="caption" id="rankNote"></p><a href="#compare">返回兩地比較 ↑</a>
+</section>
+<section id="sites" class="card" hidden>
+ <div class="row"><div><p class="eyebrow">NHI NETWORK · 2026.12.29</p><h2>健保特約中醫院所</h2></div><button id="clear">清除篩選</button></div>
+ <div class="search"><label>地區<select id="area"></select></label><label>機構<select id="kind"><option value="all">醫院＋診所</option><option value="hospital">醫院</option><option value="clinic">診所</option></select></label>
+ <label>搜尋院所<input type="search" id="search" placeholder="名稱、區域、路名或代碼" maxlength="60" autocomplete="off"></label>
+ <label class="toggle"><input type="checkbox" id="unmapped">僅地址</label></div>
+ <div class="row"><p id="summary" role="status"></p><div class="keys"><span>● 診所</span><span>● 醫院</span></div></div>
+ <div class="directory"><div><div id="location" role="region" aria-label="院所點位地圖，亦可使用旁邊的文字名冊"></div>
+ <div class="row options"><label class="toggle"><input type="checkbox" id="street" disabled>顯示街道底圖</label><button id="fit" disabled>顯示全部結果</button></div><p class="caption" id="layerInfo">啟用街道後才向國土測繪中心取得圖磚。點位為門牌或院區參考位置。</p></div>
+ <div><div id="results" tabindex="-1"></div><div class="row pager"><button id="prev">上頁</button><span id="page"></span><button id="next">下頁</button></div></div></div>
+ <p class="caption">一個特約代碼計一筆，同址可能有多個代碼。僅地址的院所仍納入統計。名冊反映中醫一般科登記，實際服務與門診時段請洽院所。</p>
+</section>
+<section id="ai" class="card" hidden>
+ <p class="eyebrow">AI BRIEF</p><h2>準備兩地分析資料</h2><p>以下內容在本機以公開統計產生。確認後可複製到您選用的 AI 工具，請勿加入病歷或個人資料。</p>
+ <textarea id="prompt" readonly aria-label="分析內容預覽"></textarea>
+ <div class="row"><button id="copy" class="primary">複製分析內容</button><a href="#compare">核對兩地比較</a></div>
+</section>
+<section class="card" id="profile" aria-label="全體中醫就診者年齡與性別"></section>
+<section class="detail" id="how"><h2>糖尿病患者看中醫，數字怎麼讀？</h2><div id="explain"></div></section>
+<details class="card" id="sources"><summary>資料來源、年份與計算方法</summary>
+ <h3>2025 年健保中醫門診</h3>
+ <p><a href="https://dep.mohw.gov.tw/dos/lp-5103-113.html" target="_blank" rel="noopener">衛福部全民健康保險醫療統計</a> ‧ <a id="y25">114 年原表 ZIP</a>、<a id="y24">113 年原表 ZIP</a>。取「八、中醫門診」表 2、4–9。全病別就診人數取總計列，同一人在年度內看多次只計一人。人次會重複計入回診，平均人次為人次除以就診人數。縣市按戶籍地歸類，跨區看診仍算在戶籍地。年齡採年底實足年齡。</p>
+ <p>統計對象是具我國國籍且有健保申報者，自費未申報不在內。就診率以年中人口為分母，原表每十萬人換算成百分比。全國總數含戶籍不詳 3,380 人，其中糖尿病申報 49 人。人數變化以 2024 年為基期。人數與就診率都會受人口結構影響。</p>
+ <h3>糖尿病與高齡人口</h3>
+ <p>糖尿病採 ICD-10-CM E08–E13，門診主、次診斷均計入。全醫療別人數取門住診合計與糖尿病分區表（第一冊表 5、第十三冊表 5、25），含急診。臺中各區只呈現可確認的全醫療別資料。圖譜原糖尿病照護專區沿用各欄標示年度，請留意 2024、2025 年的差異。</p>
+ <p><a href="https://data.gov.tw/dataset/77132">內政部年底人口</a>用於 65 歲以上比例與每萬人密度。<a href="https://dep.mohw.gov.tw/DOS/lp-5069-113.html">衛福部 2025 死因統計</a>採糖尿病根本死因 E10–E14、WHO 2000 世界標準人口，每十萬人口。隱匿或未列值保留缺值。地區差異無法推論個人病因或治療效果。</p>
+ <h3>人力與院所位置</h3>
+ <p><a id="staff">衛福部醫事機構服務量年報</a>表 27、28、54 及 <a id="t4">臺中市衛生局 T4</a> 醫院、診所醫事人員數。人力為 2025 年底執業中醫師，縣市診所人數由總數扣除醫院人數。每萬人中醫師數以同年底人口換算。</p>
+ <p>2026 年 12 月 29 日下載<a href="https://data.gov.tw/dataset/168341">健保特約名冊</a>，與<a href="https://data.gov.tw/dataset/39280">醫學中心</a>、<a href="https://data.gov.tw/dataset/39281">區域醫院</a>、<a href="https://data.gov.tw/dataset/39282">地區醫院</a>、<a href="https://data.gov.tw/dataset/39283">診所</a>核對，以合約有效且明列中醫一般科的代碼去重，按醫事機構種類分類。同步顯示醫院中醫科與診所。每萬人院所數以 2025 年底人口估算，反映跨年度資源概況。</p>
+ <p id="geoNote"></p><p>位置依政府門牌、<a href="https://info.nhi.gov.tw/INAE1000/INAE1000S00">健保署院所地圖</a>或圖譜既有同碼同址座標核對。相同鄉鎮市區以唯一街路門牌比對，里名可能因改編而異。未定位的院所保留地址。未收錄代表名冊中無符合條件的代碼，仍可能有跨區、巡迴或其他服務。</p>
+</details>
+</main>
+<footer class="wrap row"><a href="../#taiwanEpi">← 台灣健康圖譜</a><a id="region">回到區域健康比較</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub ↗</a></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="fallback"><form method="dialog"><h2>請手動複製</h2><textarea id="text" aria-label="待複製內容" readonly></textarea><button type="submit">關閉</button></form></dialog>
+</body></html>
