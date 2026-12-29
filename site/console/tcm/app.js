@@ -48,6 +48,19 @@ Object.assign(cfg,{
 });
 const finance=['cash','addon','privateOnly','points','converted','visitPts','patientPts','sitePts','growth'];
 groups.push(['自費推估與申報點數',finance]);
+const countsByScope={"taiwan":{"全國":{"traffic":13502,"stations":461,"prevTraffic":14673,"prevStations":575},"新北市":{"traffic":null,"stations":0,"prevTraffic":24043.5,"prevStations":50},"臺北市":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"桃園市":{"traffic":null,"stations":0,"prevTraffic":23447,"prevStations":51},"臺中市":{"traffic":33715,"stations":49,"prevTraffic":32087,"prevStations":49},"臺南市":{"traffic":22128,"stations":55,"prevTraffic":21815.5,"prevStations":54},"高雄市":{"traffic":16174,"stations":43,"prevTraffic":16239,"prevStations":43},"基隆市":{"traffic":null,"stations":0,"prevTraffic":30644.5,"prevStations":6},"新竹市":{"traffic":null,"stations":0,"prevTraffic":39169.5,"prevStations":2},"嘉義市":{"traffic":28255,"stations":3,"prevTraffic":24630,"prevStations":3},"新竹縣":{"traffic":null,"stations":0,"prevTraffic":16361,"prevStations":13},"苗栗縣":{"traffic":11040,"stations":45,"prevTraffic":9765,"prevStations":45},"彰化縣":{"traffic":19050.5,"stations":28,"prevTraffic":18068.5,"prevStations":28},"南投縣":{"traffic":12169,"stations":45,"prevTraffic":10979,"prevStations":43},"雲林縣":{"traffic":8925,"stations":21,"prevTraffic":11942,"prevStations":21},"嘉義縣":{"traffic":8444,"stations":31,"prevTraffic":7512,"prevStations":29},"屏東縣":{"traffic":15944,"stations":41,"prevTraffic":16292,"prevStations":41},"宜蘭縣":{"traffic":9255,"stations":31,"prevTraffic":8905.5,"prevStations":30},"花蓮縣":{"traffic":6894,"stations":33,"prevTraffic":7975,"prevStations":33},"臺東縣":{"traffic":7465.0,"stations":24,"prevTraffic":7254.5,"prevStations":24},"澎湖縣":{"traffic":11806.0,"stations":12,"prevTraffic":13000.0,"prevStations":10},"金門縣":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"連江縣":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0}},"taichung":{"臺中市":{"traffic":33715,"stations":49,"prevTraffic":32087,"prevStations":49},"豐原區":{"traffic":44430.5,"stations":2,"prevTraffic":38929.0,"prevStations":2},"東勢區":{"traffic":9479,"stations":3,"prevTraffic":9080.5,"prevStations":2},"大甲區":{"traffic":23773,"stations":3,"prevTraffic":24402,"prevStations":3},"清水區":{"traffic":21542,"stations":3,"prevTraffic":17642,"prevStations":3},"沙鹿區":{"traffic":43771.5,"stations":4,"prevTraffic":39465.0,"prevStations":4},"梧棲區":{"traffic":20376.5,"stations":4,"prevTraffic":16753.5,"prevStations":4},"后里區":{"traffic":26201.5,"stations":2,"prevTraffic":22611.0,"prevStations":2},"神岡區":{"traffic":54742,"stations":1,"prevTraffic":50990,"prevStations":1},"潭子區":{"traffic":47235,"stations":1,"prevTraffic":35770,"prevStations":1},"大雅區":{"traffic":35725,"stations":3,"prevTraffic":33208,"prevStations":3},"新社區":{"traffic":724,"stations":1,"prevTraffic":967.0,"prevStations":2},"石岡區":{"traffic":37372.5,"stations":2,"prevTraffic":37072.0,"prevStations":2},"外埔區":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"大安區":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"烏日區":{"traffic":47227.5,"stations":2,"prevTraffic":47082.5,"prevStations":2},"大肚區":{"traffic":28123.0,"stations":2,"prevTraffic":27762.0,"prevStations":2},"龍井區":{"traffic":36042.0,"stations":2,"prevTraffic":31769.5,"prevStations":2},"霧峰區":{"traffic":22297,"stations":1,"prevTraffic":20002,"prevStations":1},"太平區":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"大里區":{"traffic":60463,"stations":1,"prevTraffic":54345,"prevStations":1},"和平區":{"traffic":2945,"stations":5,"prevTraffic":598,"prevStations":5},"中區":{"traffic":36433,"stations":1,"prevTraffic":34703,"prevStations":1},"東區":{"traffic":39949,"stations":1,"prevTraffic":40324,"prevStations":1},"西區":{"traffic":46261,"stations":1,"prevTraffic":43771,"prevStations":1},"南區":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"北區":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"西屯區":{"traffic":94408.0,"stations":2,"prevTraffic":84401.5,"prevStations":2},"南屯區":{"traffic":null,"stations":0,"prevTraffic":null,"prevStations":0},"北屯區":{"traffic":62047.0,"stations":2,"prevTraffic":64116.0,"prevStations":2}}};
+for(const [level,series] of Object.entries(countsByScope))for(const [area,item] of Object.entries(series))Object.assign(data[level][area],item);
+const trafficKeys=['traffic','stations','prevTraffic','prevStations'];
+const flowInfo='公路局各納入測站雙向日均車流的中位數，含機車。僅反映抽樣路段，無法代表全區車流、步行人潮或就診需求。';
+Object.assign(cfg,{
+ traffic:['2025 測站車流中位數','輛／日',1,flowInfo+'北區表頭年份待核。'],
+ stations:['2025 納入測站','站',0,'通過查核的公路測站數。0 站表示未取得適用資料。'],
+ prevTraffic:['2024 測站車流中位數','輛／日',1,flowInfo+'兩年測站範圍不同，請至選址頁對照同站。'],
+ prevStations:['2024 納入測站','站',0,'通過查核的公路測站數。0 站表示未取得適用資料。']
+});
+groups.push(['公路交通量',trafficKeys]);
+for(const btn of document.querySelectorAll('[data-layer]'))btn.onclick=()=>setMetric(btn.dataset.layer);
+
 const fields=[
  ['加購比例（%）',10,100],['每次加購（元）',300,1000000],
  ['純自費人次／健保人次（%）',2,10000],['純自費客單價（元）',1000,1000000],
@@ -73,7 +86,7 @@ function calculate(){
  for(const n of Object.keys(fees)){
   const r=data.taiwan[n], [points,prev]=fees[n], [rate,price,pure,ticket,copay,value]=valuesFor(n);
   const paid=r.visits*copay;
-  Object.assign(r,{points,visitPts:points/r.visits,patientPts:points/r.people,sitePts:points/r.sites/1e4,
+  Object.assign(r,{points,visitPts:points/r.visits,patientPts:points/r.people,sitePts:r.sites?points/r.sites/1e4:null,
    growth:100*(points/prev-1),addon:r.visits*rate*price/1e6,privateOnly:r.visits*pure*ticket/1e6,
    converted:((points-paid)*value+paid)/1e4});
   if(n!=='全國'){
@@ -192,10 +205,10 @@ function updateBox(){
 calculate();populate();
 
 const preset={taiwan:['臺中市','臺北市','people','全國'],taichung:['清水區','東區','docRate','臺中市']};
-const index=k=>groups.findIndex(([,arr])=>arr.includes(k)), year=k=>index(k)===5?'2026.12.29':k==='prevPeople'?'2024 年':k==='change'?'2024 → 2025':'2025 年';
+const index=k=>groups.findIndex(([,arr])=>arr.includes(k)), year=k=>index(k)===5?'2026.12.29':['prevPeople','prevTraffic','prevStations'].includes(k)?'2024 年':k==='change'?'2024 → 2025':'2025 年';
 const descr=k=>cfg[k][3]||(index(k)===5?'按特約代碼計數，含僅有地址的院所。':index(k)===4?'2025 年底執業人力，按執業地統計。':index(k)===3?'以年底戶籍人口計算。':'全年中醫門診依戶籍地歸戶。');
 let scope,rows,names,keys,ref,a,b,m,target='a',tab,area,kind='all',before='';
-const tc=()=>scope==='taichung', head=()=>rows[ref], val=(x,k)=>Number.isFinite(x[k])?fmt(x[k],cfg[k][2]):k==='asmr'?(x.deathStatus==='suppressed'?'隱匿':'未列'):'未分區';
+const tc=()=>scope==='taichung', head=()=>rows[ref], val=(x,k)=>Number.isFinite(x[k])?fmt(x[k],cfg[k][2]):k==='sitePts'?'無特約院所':index(k)===7?'無可用站':k==='asmr'?(x.deathStatus==='suppressed'?'隱匿':'未列'):'未分區';
 const withUnit=(r,k)=>val(r,k)+(Number.isFinite(r[k])?' '+cfg[k][1]:'');
 const allowed=(o,n,f)=>o.includes(n)?n:f;
 const opt=(el,list,v)=>{el.replaceChildren(...list.map(n=>new Option(n,n)));el.value=v};
@@ -205,7 +218,7 @@ function setup(p) {
  scope=p.get('scope')==='taichung'?'taichung':'taiwan';
  rows=data[scope];const [x,y,z,total]=preset[scope];ref=total;
  names=Object.keys(rows).filter(n=>n!==ref);
- keys=Object.keys(cfg).filter(k=>!tc()||(index(k)>=3&&index(k)<6)||['dm','asmr'].includes(k));
+ keys=Object.keys(cfg).filter(k=>!tc()||(index(k)>=3&&index(k)<6)||index(k)===7||['dm','asmr'].includes(k));
  a=allowed(names,p.get('a'),x);b=allowed(names,p.get('b'),y);
  if(a===b)b=a===y?x:y;
  m=allowed(keys,p.get('metric'),z);target='a';
@@ -254,6 +267,7 @@ function show(){
  $('profile').hidden=tab!=='compare';
  $('pair').hidden=!['ai','compare'].includes(tab);
  $('a').value=a;$('b').value=b;$('metric').value=$('rankMetric').value=m;
+ document.querySelectorAll('[data-layer]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layer===m)));
  pressed('setA',target==='a');pressed('setB',target==='b');sync();
  if(tab==='compare'){draw();compare()}else if(tab==='all')rank();else if(tab==='sites')directory();else ai();
 }
@@ -276,7 +290,7 @@ function draw(){
   p.onclick=()=>change(target,n);
   p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();change(target,n);$('canvas').querySelector('.zone[data-name="'+n+'"]').focus()}};
  }
- $('legend').innerHTML=[ds[0],...cuts].map((v,i)=>`<span><i style="background:${color(v)}"></i>${'≥ '}${fmt(v,cfg[m][2])}</span>`).join('')+'<span>'+cfg[m][1]+'</span>'+(ds.length<names.length?'<span>斜線　隱匿或未列</span>':'');
+ $('legend').innerHTML=[ds[0],...cuts].map((v,i)=>`<span><i style="background:${color(v)}"></i>${'≥ '}${fmt(v,cfg[m][2])}</span>`).join('')+'<span>'+cfg[m][1]+'</span>'+(ds.length<names.length?(index(m)===7?'<span>斜線　無可用站</span>':'<span>斜線　隱匿或未列</span>'):'');
 }
 function compare(){
  const x=rows[a],y=rows[b],u=cfg[m][1],v=x[m]-y[m];
@@ -284,9 +298,10 @@ function compare(){
  $('readout').innerHTML=`<b>${cfg[m][0]}</b><span>${diff}</span>`;
  let table=`<thead><tr><th>指標</th><th class="a">A ${a}</th><th class="b">B ${b}</th></tr></thead>`;
  const order=tc()?[4,5,2,3]:finance.includes(m)?[6,0,2,4,3,1,5]:[0,6,2,4,3,1,5];
- for(const i of order){
+ const priority=index(m)===7?[7,3]:m==='density'?[3,7]:[];
+ for(const i of new Set([...priority,...order,7])){
   const [title,list]=groups[i],show=list.filter(k=>keys.includes(k));
-  table+='<tbody><tr><th colspan="3">'+title+' · '+(i===5?'2026.12.29':i===0?'2025 年與前一年':'2025 年')+'</th></tr>';
+  table+='<tbody><tr><th colspan="3">'+title+' · '+(i===7?'2024、2025 年':i===5?'2026.12.29':i===0?'2025 年與前一年':'2025 年')+'</th></tr>';
   for(const k of show)table+=`<tr class="${k===m?'selected':''}"><th scope="row"><button data-k="${k}" title="在地圖查看這個指標">${cfg[k][0]}<small>${cfg[k][1]}</small></button></th><td>${val(x,k)}</td><td>${val(y,k)}</td></tr>`;
   table+='</tbody>';
  }
@@ -301,7 +316,7 @@ function setMetric(k){
 }
 function change(side,n){if(!names.includes(n))return;if(side==='a'){if(n===b)b=a;a=n}else{if(n===a)a=b;b=n}show()}
 function rank(){
- const extra=finance.includes(m)?[...finance,'visits']:tc()?['docRate','sites','dm','olderPct']:['people','visits','rate','td','docRate','olderPct'];
+ const extra=m==='density'||index(m)===7?['density','traffic','stations','prevTraffic','prevStations','docRate','sites','olderPct']:finance.includes(m)?[...finance,'visits']:tc()?['docRate','sites','dm','olderPct']:['people','visits','rate','td','docRate','olderPct'];
  const cols=[m,...extra.filter(k=>k!==m)],ls=ranked();
  $('rankTitle').textContent=names.length+(tc()?' 區':' 縣市')+' · '+cfg[m][0];
  $('totalNote').textContent=year(m)+' · '+(Number.isFinite(head()[m])?ref+' '+withUnit(head(),m)+'。':'')+descr(m)+(tc()?'':' 全國人數含戶籍不詳者。')+' 選 A 或 B 即可帶入兩地比較。';
@@ -313,11 +328,13 @@ function rank(){
 }
 function ai(){
  const ks=tc()?['docRate','doctors','sites','dm','asmr','olderPct']:['people','visits','rate','senior','td','dm','dmShare','docRate','sites','olderPct','asmr'];
+ ks.push('density',...trafficKeys);
  $('prompt').value=['請以醫療管理者的角度，比較下列兩地的中醫利用、供給與糖尿病照護需求。先說明可觀察到的差異，再提出三個值得核實的問題。請勿把區域資料推論為個人療效或因果關係。',
  finance.includes(m)?scenario+feeNote+[a,b].map(n=>n+fields.map(([f],i)=>f+valuesFor(n)[i]).join('、')).join('；'):'',
  ...[a,b].map(n=>n+'\n'+[...new Set([m,...ks])].map(k=>year(k)+' '+cfg[k][0]+' '+withUnit(rows[n],k)).join('，')),
  tc()?'臺中全市中醫就診 '+fmt(head().people)+' 人，未提供區別中醫就診或糖尿病中醫人數。請勿推估。':'年度中醫就診人數按戶籍地歸戶。中醫糖尿病申報含次診斷，不代表治療目的。',
  '糖尿病就醫 E08–E13 含門急診及住院。死亡率按 WHO 2000 標準化。中醫師按執業地，院所以特約代碼計，人口基準為 2025 年底，就診率採年中人口。跨年、跨區及自費未申報均須留意。',
+ '交通部公路局 2024、2025 年調查。'+flowInfo+'兩年測站不同，勿直接估算成長率。'+home+'siting/#methods',
  '來源　衛福部 114 年全民健康保險醫療統計、醫事機構服務量與死因年報、健保署、內政部、臺中市衛生局。',sync().replace(/#ai$/,'#compare'),data.links.visits].join('\n\n');
 }
 
@@ -406,7 +423,7 @@ let delay;
 $('search').oninput=()=>{clearTimeout(delay);delay=setTimeout(filter,170)};
 $('clear').onclick=()=>{$('area').value=ref;$('kind').value='all';$('search').value='';$('unmapped').checked=false;filter()};
 function csv(){
- const columns=['範圍','地區','選取',...keys.map(k=>year(k)+' '+cfg[k][0].replace(/^2024 /,'')+'（'+cfg[k][1]+'）'),'糖尿病死亡率原表狀態','中醫就診統計','中醫人力','特約名冊','說明'];
+ const columns=['範圍','地區','選取',...keys.map(k=>year(k)+' '+cfg[k][0].replace(/^202[45] /,'')+'（'+cfg[k][1]+'）'),'糖尿病死亡率原表狀態','中醫就診統計','中醫人力','特約名冊','說明'];
  if(!tc())columns.push(...fields.map(f=>'情境假設 '+f[0]),'試算說明');
  const lines=[columns];
  for(const n of [ref,...names]){

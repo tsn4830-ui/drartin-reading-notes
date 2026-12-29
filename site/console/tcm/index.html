@@ -8,8 +8,15 @@
 <meta name="description" content="查詢全國及22縣市全年健保中醫門診就診人數、人次、糖尿病申報與年齡分布。對照各縣市、臺中29區的中醫師密度、高齡人口與特約院所位置。">
 <link rel="icon" href="../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../accessibility/vendor/leaflet.css"><link rel="stylesheet" href="tcm.css?v=0bb2d5307dcd">
-<script defer src="../guide/facts.js?v=0bb2d5307dcd"></script><script defer src="data.js?v=0bb2d5307dcd"></script><script defer src="app.js?v=0bb2d5307dcd"></script>
-</head>
+<script defer src="../guide/facts.js?v=0bb2d5307dcd"></script><script defer src="data.js?v=0bb2d5307dcd"></script><script defer src="app.js?v=96674443e8cb"></script>
+<style>
+.planPath,.planPath>div:last-child,.localLayers{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.planPath{border:1px solid #bcd7cc;border-radius:15px;background:#eff8f4;padding:13px 18px;justify-content:space-between;margin:16px 0}
+.planPath strong{font-size:19px}.planPath small{display:block;font-size:15px;color:#3e635b}.planPath a{font-size:16px;padding:10px 14px;border-radius:10px;background:white;color:#164d44;text-decoration:none;font-weight:700}
+#planEntry,.localLayers button[aria-pressed=true]{background:#0b584c;color:white}
+.localLayers{margin:8px 0;gap:5px}.localLayers button{flex:1 1 auto;font-size:14px;padding:6px 5px;min-height:40px}
+.planPath a:hover{text-decoration:underline}@media(max-width:480px){.planPath{padding:12px}.planPath a{font-size:15px;padding:10px}.planPath>div:last-child{gap:6px}}
+</style></head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header><div class="wrap top"><a class="brand" href="../#taiwanEpi"><img src="../branding/dr-tseng-avatar.png" alt="Dr.曾" width="44" height="44"><span>台灣健康圖譜<small>曾士婷醫師 ‧ 區域醫療觀察</small></span></a>
@@ -19,6 +26,7 @@
 <div class="segment" aria-label="選擇比較範圍" role="group"><button id="tw">全國 22 縣市</button><button id="tc">臺中 29 區</button></div></div>
 <section id="totals" aria-label="2025 年中醫門診總覽" aria-live="polite"></section>
 <div id="warning" class="notice" hidden>年報只提供縣市層級的中醫就診人數。上方為臺中全市合計，區別比較顯示中醫人力、院所、全醫療別糖尿病就醫與高齡人口，未按人口分攤。</div>
+<div class="planPath"><div><strong>中醫開業選址</strong><small>比較人口密度、測站車流與新增一家診所的涵蓋範圍</small></div><div><a href="siting/?scope=taiwan">全國測站</a><a id="planEntry" href="siting/">臺中路口試算 ↗</a></div></div>
 <nav class="tabs" aria-label="中醫地圖功能"><a href="#compare" id="mapTab">兩地比較</a><a href="#all" id="listTab">全部縣市</a><a href="#sites" id="siteTab">院所位置</a><a href="#ai" id="aiTab">AI 分析</a></nav>
 <div id="pair" class="row">
  <div class="pair"><label class="a"><b>A</b><select id="a" aria-label="地區 A"></select></label>
@@ -30,6 +38,7 @@
 <section class="card mapCard">
  <div class="row"><h2 id="mapTitle">就診分布</h2><span class="date" id="year"></span></div>
  <label class="picker"><span>地圖指標</span><select id="metric"></select></label>
+ <div class="localLayers"><button data-layer="density">人口密度</button><button data-layer="traffic">2025 車流</button><button data-layer="prevTraffic">2024 車流</button></div>
  <div class="row choose"><span>點選地圖更換</span><div class="segment compact"><button id="setA">A 地區</button><button id="setB">B 地區</button></div></div>
  <div id="canvas"></div><p id="hover" aria-live="polite"></p>
  <div id="legend"></div><p class="caption" id="measure"></p>
@@ -66,6 +75,8 @@
 <section class="card" id="profile" aria-label="全體中醫就診者年齡與性別"></section>
 <section class="detail" id="how"><h2>糖尿病患者看中醫，數字怎麼讀？</h2><div id="explain"></div></section>
 <details class="card" id="sources"><summary>資料來源、年份與計算方法</summary>
+ <h3>公路交通量與開業選址</h3>
+ <p>交通部公路局 <a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=291600">2025 年</a>、<a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=267793&amp;sms=12823">2024 年</a>交通量調查。每站雙向日均量含機車，再按地區取測站中位數。2025 年採 14 縣市 461 站，北區報表調查日期與年報不符，暫不納入。2024 年採 19 縣市 575 站。兩年測站範圍不同。無站保留空值，請勿當成低車流。詳見<a href="siting/#methods">路口選址方法與限制</a>。</p>
  <h3>2025 年健保中醫門診</h3>
  <p><a href="https://dep.mohw.gov.tw/dos/lp-5103-113.html" target="_blank" rel="noopener">衛福部全民健康保險醫療統計</a> ‧ <a id="y25">114 年原表 ZIP</a>、<a id="y24">113 年原表 ZIP</a>。取「八、中醫門診」表 2、4–9。全病別就診人數取總計列，同一人在年度內看多次只計一人。人次會重複計入回診，平均人次為人次除以就診人數。縣市按戶籍地歸類，跨區看診仍算在戶籍地。年齡採年底實足年齡。</p>
  <p>統計對象是具我國國籍且有健保申報者，自費未申報不在內。就診率以年中人口為分母，原表每十萬人換算成百分比。全國總數含戶籍不詳 3,380 人，其中糖尿病申報 49 人。人數變化以 2024 年為基期。人數與就診率都會受人口結構影響。</p>

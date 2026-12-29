@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b473f"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wmts.nlsc.gov.tw; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>中醫開業選址｜人口密度、車流與照護可近性・台灣健康圖譜</title>
+<meta name="description" content="比較中醫院所、人口密度和路段車流，模擬新增一家中醫診所可涵蓋的居民與長者。支援臺中 29 區候選路口與跨縣市測站。">
+<link rel="icon" href="../../branding/dr-tseng-avatar.png">
+<link rel="stylesheet" href="../../accessibility/vendor/leaflet.css">
+<link rel="stylesheet" href="../tcm.css?v=20261229"><link rel="stylesheet" href="plan.css?v=192db730e1f6">
+<script defer src="../../accessibility/vendor/leaflet.js"></script>
+<script defer src="../providers.js?v=20261229"></script><script defer src="../data.js?v=20261229"></script>
+<script defer src="local.js?v=192db730e1f6"></script><script defer src="plan.js?v=192db730e1f6"></script>
+</head>
+<body>
+<a class="skip" href="#choices">跳到選址條件</a>
+<header><div class="wrap top"><a href="../../#taiwanEpi" class="brand"><img alt="Dr.曾" width="44" height="44" src="../../branding/dr-tseng-avatar.png"><span>台灣健康圖譜<small>曾士婷醫師 ‧ 醫療資源規劃</small></span></a>
+<nav><a href="../?metric=density">中醫資源地圖</a><a href="#methods">資料與限制</a><button id="share">複製比較連結</button></nav></div></header>
+<main class="wrap">
+ <section class="heading"><div><p class="eyebrow">CLINIC PLANNING</p><h1>中醫開業選址</h1><p class="intro">多開一家診所，多少居民能就近找到中醫？</p></div>
+ <div role="group" aria-label="分析範圍" class="segment"><button id="city">臺中 29 區路口</button><button id="national">全國公路測站</button></div></section>
+ <section class="card filters" id="choices" aria-label="選址條件">
+  <div class="fields">
+   <label><span id="areaLabel">地區</span><select id="area"></select></label>
+   <label>優先比較<select id="sort"><option value="gain">新增涵蓋居民</option><option value="senior">新增涵蓋長者</option><option value="density">圈內人口密度</option><option value="cars">測站日車流</option></select></label>
+   <label id="flowLabel">附近 300 m 車流條件<select id="traffic"><option value="1">有測站即可</option><option value="20000">每日 2 萬輛以上</option><option value="40000">每日 4 萬輛以上</option><option value="0">不限測站</option></select></label>
+   <label id="yrLabel" hidden>車流調查年<select id="year"><option value="2025">2025 年 · 14 縣市</option><option value="2024">2024 年 · 19 縣市</option></select></label>
+   <div><span>直線服務半徑</span><div class="segment" role="group" aria-label="直線服務半徑"><button data-r="500">500 m</button><button data-r="800">800 m</button><button data-r="1000">1 km</button></div></div>
+   <button id="reset">重設</button>
+  </div>
+  <div class="row"><span id="coverage"></span><button id="refresh">選取目前前兩名</button></div>
+ </section>
+ <aside class="notice" id="status" hidden role="status"></aside>
+ <div id="noData" class="card" hidden><h2>這組條件沒有可比較的地點</h2><p id="reason"></p><div class="row"><button id="broaden" class="primary">放寬條件</button><a href="../?metric=density">前往人口密度比較 ↗</a></div></div>
+ <div id="scene" hidden>
+  <div class="decision" aria-live="polite"><div><p class="eyebrow">現勘建議</p><h2 id="decision"></h2></div><p id="why"></p></div>
+  <div class="split" id="workspace">
+   <section class="card mapCard">
+    <div class="row"><h2>候選地圖</h2><div id="focus" class="segment compact" aria-label="地圖焦點" role="group"><button id="focusA">A 點</button><button id="focusB">B 點</button><button id="both">兩地</button></div></div>
+    <div class="mapframe"><div id="map" role="region" aria-label="候選地點、服務半徑、人口分布與車流測站"></div><div id="mapCaption"></div></div>
+    <div class="row mapTools"><label><input type="checkbox" checked id="showDensity">人口密度</label><label><input type="checkbox" checked id="showNhi">中醫院所</label><label><input type="checkbox" checked id="showFlow">車流測站</label><label><input type="checkbox" id="base">街道底圖</label></div>
+    <div class="key"><span><i class="k clinic"></i>診所</span><span><i class="k hospital"></i>醫院</span><span><i class="k station"></i>交通量測站</span><span><i class="k alt"></i>其他候選</span></div>
+    <p class="densityLegend"><i></i> &lt;1千　1千　5千　1萬　≥2萬 人/km²</p>
+    <p class="caption" id="mapNote">深綠區域的估計人口密度較高。放大看 250 公尺格網。啟用街道後才向國土測繪中心取得圖磚。</p>
+    <p class="caption" id="layers" role="status"></p>
+   </section>
+   <section class="card analysis">
+    <div class="row"><h2>兩地試算</h2><a href="#list">更換候選地點 ↓</a></div>
+    <div id="names"></div><div id="pair" class="frame"></div>
+    <div class="row"><h3>半徑改變，結果會變嗎？</h3><span class="caption" id="senUnit"></span></div>
+    <div id="change"></div><p class="caption" id="uncertain"></p>
+   </section>
+  </div>
+  <section class="card" id="list">
+   <div class="row"><div><p class="eyebrow">SHORTLIST</p><h2>現勘候選清單</h2></div><button id="download">下載清單 CSV</button></div>
+   <div class="row listFilters"><label>搜尋地區、路名或測站<input type="search" id="find" autocomplete="off" maxlength="70" placeholder="例如 清水、六路里"></label><label class="toggle"><input id="one" type="checkbox" checked><span id="oneLabel">每區取首位</span></label><span id="count" role="status"></span></div>
+   <p class="caption" id="hint"></p>
+   <div class="frame"><table id="rank" aria-label="候選地區排名"></table></div>
+   <div class="row pager"><button id="prev">上一頁</button><span id="pages"></span><button id="next">下一頁</button></div>
+  </section>
+ </div>
+ <div class="notes">
+ <aside class="card"><h2>現勘前先核對</h2>
+  <div id="visitTimes"></div>
+  <p>尖峰時到對應路段實測，分開記錄車流、經過店面的人數、能安全停留或迴轉的位置。長者門診另看公車站、遮蔭、人行道與無障礙入口。</p>
+  <p>逐家確認周邊中醫診所、醫院中醫科的時段與服務。查核空店面、租金、空間用途、人力與實際客源，再計算損益。</p>
+  <a id="checkSites" href="../#sites">核對特約中醫院所 ↗</a>
+ </aside>
+ <aside class="card"><h2>讀懂數字</h2><p>「新增涵蓋」指原本在指定直線距離內沒有已定位中醫院所，設點後首次落在圈內的估計居民。只衡量地理可近性，無法推算實際就診、營收與獲利。兩地優先指標相差在較高值的 5% 內時，建議都去現勘。5% 是方便篩選的設定，沒有統計顯著性的意義。</p>
+ <p>同一處車流站可供多個附近路口參考。雙向經過車輛含機車，不代表到店人流。不同候選方案可能覆蓋相同居民，請分別比較。</p><a href="../?metric=traffic">查各地車流中位數 ↗</a></aside>
+ </div>
+ <details id="methods" class="card">
+ <summary>資料來源、計算方式與缺值</summary>
+ <h3>車流量與跨年比較</h3>
+ <p>交通部公路局<a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=291600">114 年</a>、<a href="https://www.thb.gov.tw/News_Content.aspx?n=273&amp;s=267793&amp;sms=12823">113 年公路交通量調查</a>。採平均每日兩方向各車種合計，包含機車，單位為輛／日。尖峰時段依原表的方向別尖峰小時。調查日有限，並非全年連續計數。</p>
+ <p>限台 1–49 線及支線、澎湖縣道 201–205 線，不含快速公路主線，市區道路僅涵蓋上述路線。排除站名含交流道、匝道、隧道、快速道路、重複座標、方向或行政區無法確認、車種總計有異或調查日期矛盾的站。2025 年北區工作表日期列為民國 115 年，暫不採用。2025 年採 461 站，2024 年採 575 站，兩年可對照 433 站。無站地區保留缺值。跨年比較限同縣市、鄉鎮區、路線、站名與相距 100 公尺內的單一對應站。各年站點組成不同。</p>
+ <h3>位置與人口</h3>
+ <p>臺中從 22,613 個既有路口篩出 22,574 個候選點，排除名稱含交流道、匝道、高速公路等地點。交通取直線 300 公尺內最近的已核對 2025 年臺中站，兩者可能在不同道路。全國模式以測站為周邊商圈的參考中心，橋梁和道路本身不能當作可租用店面。</p>
+ <p><a href="https://data.gov.tw/dataset/77132">內政部 2025 年底村里戶籍人口</a>依<a href="https://data.gov.tw/dataset/130549">同年 10 月村里界</a>及<a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">歐盟 JRC GHS-POP R2023A</a> 2025 投影分配至 100 公尺格網，長者按村里人口比例分布。新豐鄉明新村併原松柏村範圍估算。瑪家鄉三和村缺獨立邊界，未納入格網計算。圈內人口可能跨行政區，戶籍地與居住地可能不同。250 公尺色塊只顯示候選點或測站 2 公里內的部分格網，空白處不代表無人居住。GHS-POP 依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用並重新加權。</p>
+ <p>以 TWD97 TM2 計算直線距離，統計格網中心落在圓內的估計人口，圈內密度以完整圓面積換算，包含河川與未開發地。圖上圓形為示意。未估算實際車程或步行時間。高齡指 65 歲以上。切換半徑同時重算既有與新增院所的涵蓋範圍，所以新增涵蓋可能減少。</p>
+ <p><a href="../#sources">健保中醫名冊與原始來源</a>採 2026 年 12 月 29 日的 4,241 個代碼，含醫院與診所。試算使用已定位的 4,218 筆，另 23 筆僅有地址。若距候選點兩倍半徑內的行政區有未定位院所，會標示可能高估。評估未納入自費院所、容量、療程與競爭院所服務差異。</p>
+ <p>候選路口、道路及水系取自圖譜 2026 年 12 月 13 日快照，© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，衍生道路資料依 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。<a href="../../care-gap/siting/places-20261227.bin" download>原路口圖資</a>、<a href="../../care-gap/siting/format.txt">檔案說明</a>、<a href="local.js" download>選址計算結果</a>。街道圖磚由<a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a>提供。</p>
+ </details>
+</main><footer class="row wrap"><a href="../">← 中醫就診與資源地圖</a><a href="../../#taiwanEpi">台灣健康圖譜</a><a href="https://tsn4830-ui.github.io/reading-notes-hub/">讀書筆記 Hub</a></footer>
+<div id="toast" role="status" hidden></div><dialog id="fallback"><form method="dialog"><textarea aria-label="比較連結" id="backup" readonly></textarea><button type="submit">關閉</button></form></dialog>
+</body></html>
