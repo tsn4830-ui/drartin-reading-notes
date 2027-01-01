@@ -208,3 +208,119 @@ footer a{flex:none}
 .difference small{display:inline-block;color:var(--sub);font-weight:540;margin-left:9px}
 .leaflet-container .leaflet-popup-content a{color:#085850}
 @media(max-width:510px){.difference small{margin-left:0;display:block}}
+/* 服務圈及糖尿病比較 */
+nav{gap:clamp(12px,1.45vw,23px)}
+nav a{white-space:nowrap}
+.rx-jumps,.rx-directory,#rxKeys,.rxAim,.rxOverlay,.rxTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rx-jumps{margin-bottom:18px}
+.rx-jumps a{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 15px;text-decoration:none;font-size:15px;font-weight:650;border:1px solid #c9dfd6;background:#ebf4ee;border-radius:12px}
+.rx-jumps a:hover{border-color:var(--teal)}
+.rx-directory{margin:15px 0;font-size:14px}
+.rx-directory a{margin-left:auto}
+#list .actions{flex-wrap:wrap}
+.rx-proof{font-size:13px;margin-top:8px;color:var(--sub);overflow-wrap:anywhere}
+.rx-proof summary{cursor:pointer;color:var(--teal);font-weight:650;width:fit-content}
+.rx-proof[open] summary{margin-bottom:4px}
+#list small.rx-warn,.rx-proof[open] summary{color:#9f4618}
+.rxTools{justify-content:space-between;padding-block:16px;gap:14px 22px}
+.rxTools label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;color:var(--sub)}
+.rxTools label:not(.rxOverlay){flex:1;white-space:nowrap}
+.rxTools select{font-size:15px;flex:1;min-width:0;padding-inline:9px}
+.rxTools label.rxOverlay{border-radius:10px;padding:8px 10px;background:var(--sea);cursor:pointer;color:var(--teal)}
+.rxOverlay input{accent-color:var(--teal);width:18px;height:18px;min-height:0;margin:0}
+.rxMed label:not(.rxOverlay){flex:0 1 auto}
+.rxMed .tag{margin-bottom:5px}
+.rxMed b{color:var(--a);font-size:15px}
+#rxKPI{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+#rxKPI>div{display:grid;grid-template-rows:auto auto 1fr;background:white;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+#rxKPI strong{font-size:clamp(25px,2.1vw,33px);letter-spacing:-.025em;margin:3px 0}
+#rxKPI span{font-weight:650;font-size:15px}
+#rxKPI small{font-size:13px;color:var(--sub)}
+#rxKPI>div:first-child{background:#134c48;color:white;border-color:#134c48}
+#rxKPI>div:first-child small{color:#daeee7}
+#rxKPI>div:last-child{background:#e4f2eb}
+.rxDuo{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:15px}
+.rxMapPanel .head{margin-bottom:16px;flex-wrap:wrap}
+.rxMapPanel .note,#rxSummary .note,#rxSort{margin-top:9px}
+#rxCanvas{height:445px;width:100%;border-radius:14px;background:#e2f0f2;isolation:isolate;z-index:0}
+#rxCanvas .leaflet-control-layers{border:1px solid #bacec9;padding:7px 10px}
+#rxCanvas input{min-height:0}
+#rxKeys{gap:3px 18px;font-size:14px;margin-top:13px}
+#rxKeys span:before{content:"";display:inline-block;background:var(--tone);height:10px;width:10px;border-radius:100%;margin-right:6px}
+#rxKeys span:last-child:before{width:12px;height:12px;border:2px solid #6e8986;background:white;vertical-align:-3px}
+#rxHome{font-size:13px;min-height:30px;padding:4px 8px}
+#rxSwap{background:transparent;border:0;padding:0;width:33px}
+#rxSwap svg{margin:0}
+#rxSummary td{font-weight:540}
+.rxPairTable th{white-space:normal}
+.rxPairTable thead th:nth-child(n+2){width:30%}
+.rxCall{background:#f1f6f3;border-radius:14px;padding:13px 17px;margin-top:15px;font-size:15px;line-height:1.65}
+.rxCall p{margin-top:7px}
+.rxCall div{display:flex;justify-content:space-between;gap:5px;color:var(--sub)}
+.rxCall div.active{color:var(--teal);font-weight:700}
+#extension .listing,#extension .story{margin-top:16px}
+#extension .head a{font-size:14px}
+#rxTable thead th{position:sticky;top:0;z-index:1}
+#rxTable tbody th{position:sticky;left:0;background:#fff}
+#rxTable .selected>*{background:#eef7f3}
+#rxTable button,.rxAim button{font-size:14px;min-width:35px;min-height:35px;line-height:1.3;padding:4px;margin-left:5px;border-radius:9px;color:var(--tone)}
+#rxTable button[aria-pressed=true],.rxAim button[aria-pressed=true]{color:white;background:var(--tone);border-color:var(--tone)}
+.rxAim{font-size:14px;gap:3px;color:var(--sub)}
+#rxDotA{--tone:var(--a)}#rxDotB{--tone:var(--b)}
+#rxScatter svg{width:100%;display:block;font-size:14px;fill:var(--sub)}
+#rxScatter .pinText{font-weight:760;font-size:16px;stroke:#fff;stroke-width:4px;paint-order:stroke;pointer-events:none}
+#rxScatter .axis{font-size:15px;font-weight:640;fill:var(--ink)}
+#rxScatter path{stroke:#dee9e6}
+#rxScatter path.guide{stroke:#74928e;stroke-dasharray:5 5;stroke-width:1.6}
+#rxScatter g{cursor:pointer}
+#rxScatter g:hover circle:last-of-type,#rxScatter g:focus circle:last-of-type{stroke:#152a2f;stroke-width:2.5}
+#rxRead{background:#e9f4f1;color:var(--teal);border-radius:11px;font-size:15px;font-weight:640;line-height:1.65;padding:10px 12px;margin-top:16px}
+.rxStudies{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
+.rxStudies article{border-top:2px solid #c3dbd0;padding-top:14px}
+.rxStudies a{display:inline-block;font-size:15px;margin-top:10px}
+.rxStudies b{color:var(--teal)}
+#extension .story{font-size:16px}
+@media (max-width:1150px){
+ .top{flex-wrap:wrap;gap:8px;padding:12px 0 0}
+ nav{order:3;flex:1 1 100%;justify-content:space-between;gap:6px}
+ nav a{min-height:44px}
+ .rxTools label:not(.rxOverlay){display:grid;gap:4px}
+ .rxTools .rxOverlay{align-self:end}
+ #rxKPI>div{padding:12px}
+ .rxPairTable{font-size:14px}
+ .rxPairTable td,.rxPairTable th{padding:8px 4px}
+}
+@media (max-width:960px){
+ .rxDuo{grid-template-columns:1fr}
+ #rxKPI{grid-template-columns:repeat(2,1fr);gap:9px}
+ .rxTools:not(.rxMed){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rxStudies{grid-template-columns:1fr}
+ #rxScatter{max-width:605px;margin:auto}
+}
+@media (max-width:650px){
+ nav a{padding-inline:0;font-size:14px}nav a svg{display:none}
+ .rxTools{gap:10px}.rxTools label.rxOverlay{font-size:13px;gap:5px;padding:5px;min-height:42px}
+ .rxTools select{font-size:14px;padding:5px 3px;width:100%}
+ .rxMed label:not(.rxOverlay){display:flex;width:100%}
+ #rxKPI{margin:10px 0}
+ #rxKPI>div{padding:10px;border-radius:13px}
+ #rxKPI span{font-size:13px}#rxKPI strong{font-size:23px}#rxKPI small{font-size:12px}
+ #rxCanvas{height:330px}.rxMapPanel .head{gap:6px;margin-bottom:10px}
+ .rx-jumps{gap:6px}.rx-jumps a{width:100%;font-size:14px}
+ .rxPairTable th,.rxPairTable td{font-size:13px;padding-inline:3px;white-space:normal}
+ #rxScatter svg{font-size:17px}#rxScatter .axis,#rxScatter .pinText{font-size:18px}
+ #rxRead,.rxCall{font-size:14px}
+ #extension .listing .head{flex-wrap:wrap;gap:6px}
+ .rx-directory{gap:6px;font-size:13px}
+ .rx-directory select{padding-inline:4px}
+}
+@media (max-width:510px){
+ nav a{font-size:clamp(11px,3.5vw,14px);letter-spacing:-.035em}nav{gap:3px}
+}
+@media(max-width:370px){
+ .rxPairTable th,.rxPairTable td{font-size:12px}
+ .rxDuo .panel,.rxTools{padding:10px}
+ .rxTools label.rxOverlay{font-size:12px}
+ #rxKPI strong{font-size:20px}
+}
+@media print{#rxCanvas{break-inside:avoid}.rx-jumps,#rxSwap,.rxTools,.rxAim{display:none}}

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>失智症照護地圖｜台灣健康圖譜・曾士婷醫師</title>
-<meta name="description" content="比較全國 22 縣市失智症診斷比率與服務量，檢視臺中 29 區的年齡推估、共照中心和社區據點。">
+<meta name="description" content="比較 2025 年糖尿病與失智症就醫率，檢視全國 22 縣市及臺中 29 區人口與失智照護資源、糖尿病院所共同服務圈。">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../branding/dr-tseng-avatar.png">
 <link rel="stylesheet" href="../accessibility/vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=e7611d2e7211">
+<link rel="stylesheet" href="style.css?v=effd5e5db33a">
 <script defer src="../guide/facts.js"></script>
 <script defer src="../accessibility/vendor/leaflet.js"></script>
-<script defer src="data.js?v=e7611d2e7211"></script>
-<script defer src="map.js?v=e7611d2e7211"></script>
+<script defer src="data.js?v=effd5e5db33a"></script>
+<script defer src="map.js?v=effd5e5db33a"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到主要內容</a>
@@ -29,6 +29,8 @@
 <nav aria-label="失智症地圖功能">
 <a href="#compare"><svg><use href="#atlas"/></svg>區域比較</a>
 <a href="#sites"><svg><use href="#pin"/></svg>照護據點</a>
+<a href="#reach"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>服務圈</a>
+<a href="#diabetes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18"/><circle cx="8" cy="14" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="19" cy="11" r="2"/></svg>糖尿病與失智</a>
 <a href="#methods"><svg><use href="#book"/></svg>資料與登錄</a>
 </nav>
 <div class="tools"><button id="share"><svg><use href="#link"/></svg>分享</button><button id="export"><svg><use href="#down"/></svg>匯出 CSV</button></div></div></header>
@@ -40,7 +42,9 @@
 <div class="switch" role="group" aria-label="地理範圍"><button id="national">全國 22 縣市</button><button id="city">臺中 29 區</button></div>
 </div>
 <noscript>請啟用 JavaScript 以使用地圖。可直接查閱<a href="https://1966.gov.tw/Ltc/cp-6456-69825-207.html">衛福部失智症照護資源</a>。</noscript>
+<div id="extension" hidden></div>
 <div id="comparison">
+<div class="rx-jumps"><a href="#reach">看失智與糖尿病的共同服務圈 <b>↗</b></a><a href="#diabetes">比較糖尿病與失智症 <b>↗</b></a></div>
 <div class="duo">
 <section class="panel picture" aria-label="指標地圖">
 <div class="maptools">
@@ -68,6 +72,7 @@
 <div id="directory" hidden>
 <div class="panel dirpanel">
 <div class="filter"><label>區域<select id="district"></select></label><label>服務類型<select id="kind"></select></label><label>搜尋名冊<input id="query" placeholder="機構、鄉鎮市區或路名" type="search" autocomplete="off" maxlength="70"></label><button id="clear">清除篩選</button></div>
+<div class="rx-directory"><label for="posFilter">定位紀錄</label><select id="posFilter"><option value="every">所有名冊</option><option value="new">本次補點</option><option value="check">位置待複核</option></select> <a href="#reach">查看服務圈 ↗</a></div>
 <div id="counts" aria-live="polite"></div>
 <div class="duo roster">
 <div class="geomap"><div id="markers" aria-label="照護服務位置地圖"></div><div class="underMap"><div id="mapkey"></div><button id="fit">顯示篩選範圍</button></div>
