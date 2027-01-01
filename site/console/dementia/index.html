@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失智症照護地圖｜台灣健康圖譜・曾士婷醫師</title>
+<meta name="description" content="比較全國 22 縣市失智症診斷比率與服務量，檢視臺中 29 區的年齡推估、共照中心和社區據點。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../branding/dr-tseng-avatar.png">
+<link rel="stylesheet" href="../accessibility/vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=e7611d2e7211">
+<script defer src="../guide/facts.js"></script>
+<script defer src="../accessibility/vendor/leaflet.js"></script>
+<script defer src="data.js?v=e7611d2e7211"></script>
+<script defer src="map.js?v=e7611d2e7211"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳到主要內容</a>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M11 6l2-2a5 5 0 0 1 7 7l-3 3M13 18l-2 2a5 5 0 0 1-7-7l3-3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/></symbol>
+<symbol id="atlas" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6 2V5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></symbol>
+</svg>
+<header><div class="wrap top">
+<a class="brand" href="../#taiwanEpi"><img src="../branding/dr-tseng-avatar.png" width="44" height="44" alt="Dr.曾"><span>台灣健康圖譜<small>曾士婷醫師</small></span></a>
+<nav aria-label="失智症地圖功能">
+<a href="#compare"><svg><use href="#atlas"/></svg>區域比較</a>
+<a href="#sites"><svg><use href="#pin"/></svg>照護據點</a>
+<a href="#methods"><svg><use href="#book"/></svg>資料與登錄</a>
+</nav>
+<div class="tools"><button id="share"><svg><use href="#link"/></svg>分享</button><button id="export"><svg><use href="#down"/></svg>匯出 CSV</button></div></div></header>
+<main id="content" class="wrap">
+<div class="intro">
+<div><div class="kicker">DEMENTIA CARE ATLAS</div>
+<h1>失智症照護地圖</h1>
+<p id="lead">從推估需求、診斷紀錄到照護服務，對照兩地的差異。</p></div>
+<div class="switch" role="group" aria-label="地理範圍"><button id="national">全國 22 縣市</button><button id="city">臺中 29 區</button></div>
+</div>
+<noscript>請啟用 JavaScript 以使用地圖。可直接查閱<a href="https://1966.gov.tw/Ltc/cp-6456-69825-207.html">衛福部失智症照護資源</a>。</noscript>
+<div id="comparison">
+<div class="duo">
+<section class="panel picture" aria-label="指標地圖">
+<div class="maptools">
+<div><label for="metric" class="tag">地圖指標</label><select id="metric"></select></div>
+<div><span class="tag">點地圖設定</span><div class="switch aim" role="group" aria-label="選擇地圖點選目標"><button id="aimA">A 區</button><button id="aimB">B 區</button></div></div>
+</div>
+<div id="canvas"></div>
+<div id="readout" aria-live="polite"></div>
+<div class="key"><div><strong id="period"></strong><span id="range"></span></div><div id="legend"></div></div>
+</section>
+<section class="panel compare" aria-label="兩地比較">
+<div class="choose"><label class="a"><b>A</b><select id="areaA" aria-label="比較地區 A"></select></label><button title="交換兩地" aria-label="交換兩地" id="swapAB"><svg><use href="#swap"/></svg></button><label class="b"><b>B</b><select id="areaB" aria-label="比較地區 B"></select></label></div>
+<div id="focus" aria-live="polite"></div>
+<div id="stats"></div>
+<div class="more"><a id="showA" href="#sites"></a><a id="showB" href="#sites"></a></div>
+</section>
+</div>
+<section class="panel insight"><div class="head"><div><div class="kicker" id="subhead"></div><h2 id="subname"></h2></div><div class="labels" id="labels"></div></div><div id="detail"></div><p id="guide"></p></section>
+<section class="panel listing">
+<div class="head"><div><div class="kicker">REGIONAL DATA</div><h2 id="rowsTitle"></h2></div><div class="sorter"><select id="order" aria-label="地區表排序"><option value="desc">指標由高至低</option><option value="asc">指標由低至高</option><option value="off">行政區順序</option></select></div></div>
+<div class="scroll" tabindex="0" aria-label="完整地區資料表，可橫向捲動"><table id="all"></table></div>
+</section>
+<p class="note" id="notes"></p>
+</div>
+<div id="directory" hidden>
+<div class="panel dirpanel">
+<div class="filter"><label>區域<select id="district"></select></label><label>服務類型<select id="kind"></select></label><label>搜尋名冊<input id="query" placeholder="機構、鄉鎮市區或路名" type="search" autocomplete="off" maxlength="70"></label><button id="clear">清除篩選</button></div>
+<div id="counts" aria-live="polite"></div>
+<div class="duo roster">
+<div class="geomap"><div id="markers" aria-label="照護服務位置地圖"></div><div class="underMap"><div id="mapkey"></div><button id="fit">顯示篩選範圍</button></div>
+<p class="note" id="mapnote"></p></div>
+<div id="list" tabindex="0" aria-label="照護資源名冊"></div>
+</div>
+</div>
+<p class="note" id="rosterNote"></p>
+</div>
+<div id="evidence" hidden>
+<section class="panel story">
+<div class="kicker">READ THE NUMBERS</div>
+<h2>有多少人失智？三種數字回答不同的問題</h2>
+<p>先看同一年的全國資料。三個數字不能相加，也無法直接推算未就醫人數。</p>
+<div class="frames"><article><h3>推估有多少人</h3><strong>354,586 <small>人</small></strong><p>2024 年按戶籍人口與年齡別盛行率推估。反映人口組成下的可能需求。</p></article>
+<article><h3>系統掌握多少確診者</h3><strong>239,720 <small>人</small></strong><p>2024 年失智、照管與身障系統合併去重並排除死亡者。占同年推估的 67.6%。</p></article>
+<article><h3>共照中心服務多少人</h3><strong>60,520 <small>人</small></strong><p>2024 年共照中心的服務量，涵蓋使用這項服務的人。2025 年同項為 64,089 人。</p></article></div>
+<h3>為什麼還需要登錄？</h3>
+<p>行政資料能看見進入系統的人。想知道發病年齡、確診時點、疾病亞型及後續照護，需要有一致定義、持續追蹤與個資治理的登錄資料。國衛院正推動臺灣失智症聯合登錄。這張地圖只提供公開彙總統計與機構名冊，不收集病人資料。</p>
+<p id="research"></p>
+</section>
+<section class="panel story"><div class="kicker">SOURCES &amp; METHODS</div><h2>年份、算法與適用範圍</h2><div id="sources"></div></section>
+</div>
+</main>
+<footer class="wrap"><div><strong>曾士婷醫師 · 台灣健康圖譜</strong><span>供區域照護規劃參考。實際服務範圍、名額及資格請洽機構或長照專線 1966。</span></div><a href="../#taiwanEpi">返回健康圖譜 ↗</a></footer>
+<div id="toast" role="status" hidden></div>
+</body></html>
