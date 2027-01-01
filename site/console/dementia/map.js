@@ -321,7 +321,7 @@ function rxReset(start){
  radius=radii.includes(+get('km'))?+get('km'):3;
  siteKind=isChoice(rxName,get('class'))&&!(tc()&&get('class')==='house')?get('class'):'any';
  scenario=isChoice(scenarios,get('model'))?get('model'):'full';
- metricY=tc()?'estRate':(get('outcome')==='adRate'?'adRate':'demRate');
+ metricY=tc()?(get('outcome')==='estRate'?'estRate':get('outcome')==='senior65'?'senior65':'senior'):(get('outcome')==='adRate'?'adRate':'demRate');
  dual=get('overlay')==='dm';lens='';dotTarget=0;
  focusOn=['all','regionA','regionB'].includes(get('zoomTo'))?get('zoomTo'):'all';
  $('posFilter').value=['new','check'].includes(get('geo'))?get('geo'):'every';
@@ -366,8 +366,8 @@ function rxChoose(i,n,zoom=false){
 function rxPage(){
  if(studyMap){streetOn=studyMap.hasLayer(streets);studyMap.remove();studyMap=null}
  const reach=page==='reach';
- $('lead').textContent=reach?'計算居民到失智照護資源的直線距離，查看糖尿病照護是否也在圈內。':tc()?'臺中 29 區 · 糖尿病就醫與失智推估需求，分區解讀。':'全國 22 縣市 · 兩種疾病的就醫率，和高齡人口結構有什麼關係？';
- layout.innerHTML=reach?reachLayout():dmLayout();
+ $('lead').textContent=reach?'計算居民到失智照護資源的直線距離，查看糖尿病照護是否也在圈內。':tc()?(tcClaims()?'臺中 29 區 · 比較糖尿病就醫與高齡人口，對照全市失智症就醫紀錄。':'臺中 29 區 · 糖尿病就醫與失智推估需求，分區解讀。'):'全國 22 縣市 · 兩種疾病的就醫率，和高齡人口結構有什麼關係？';
+ layout.innerHTML=reach?reachLayout():(tc()?tcTabs():'')+(tcClaims()?tcLayout():dmLayout());if(!reach&&tc())tcTabEvents();
  $('rxA').value=pair[0];$('rxB').value=pair[1];
  $('rxA').onchange=e=>rxChoose(0,e.target.value,true);$('rxB').onchange=e=>rxChoose(1,e.target.value,true);
  $('rxSwap').onclick=()=>rxChoose(0,pair[1]);
@@ -484,7 +484,7 @@ const yCount=n=>rx.conditions[scope][n][metricY.slice(0,-4)];
 function dmLayout(){
  return `<div class="panel rxTools rxMed">
  <div><span class="tag">2025 · ${tc()?'健保就醫與年齡模型':'健保醫療統計'}</span><h2>${tc()?'各區糖尿病就醫與失智推估需求':'糖尿病就醫率高的縣市，失智就醫率也高嗎？'}</h2></div>
- ${tc()?'<b>無分區失智就醫人數</b>':rxField('rxOutcome','對照診斷',Object.entries(rxType).slice(0,2))}
+ ${tc()?'<b>無分區失智就醫公開值</b>':rxField('rxOutcome','對照診斷',Object.entries(rxType).slice(0,2))}
  </div><div id="rxKPI" aria-live="polite"></div>
  <div class="duo rxDuo"><section class="panel rxMapPanel">
  <div class="head"><h2>${tc()?'29 區需求分布':'22 縣市就醫分布'}</h2><div class="rxAim">點選設為 <button id="rxDotA">A</button><button id="rxDotB">B</button></div></div>
@@ -499,11 +499,13 @@ function dmLayout(){
  </div><p>這兩項觀察研究支持兩病有關聯。個人病程還會受年齡及其他因素影響，不能單憑這些數字判定因果。</p></section>
  <section class="panel listing"><div class="head"><h2>2025 年 · ${ref}各地比較</h2><a href="#reach">看共同服務圈 ↗</a></div><p class="note" id="rxSort"></p><div class="scroll" tabindex="0"><table id="rxTable"></table></div></section>
  <section class="panel story"><h2>資料怎麼讀？</h2>
- <p>${link(rx.annual,'衛福部 114 年健保醫療統計年報（ZIP）')} • ${tc()?'第十三冊表 25，糖尿病就醫人數按戶籍地。分區年中人口用相鄰兩年底人口平均估算。失智需求以 2025 年底戶籍人口套用年齡別盛行率，每千人分母也採年底人口。'+link(url.year+'#page=160','失智年齡模型來源'):'第一冊表 2、表 5。本國籍全齡人口按戶籍縣市，含門診、住院及急診，包含次診斷。同一人同病類全年計一次，按年中人口換算每千人。全國值含戶籍地不詳者。'}</p>
+ <p>${link(rx.annual,'衛福部 114 年健保醫療統計年報（ZIP）')} • ${tc()?'第十三冊表 25，糖尿病就醫人數按戶籍地。分區年中人口已核對 '+link(tcPopURL,'市府人口統計表')+'。失智需求以 2025 年底戶籍人口套用年齡別盛行率，每千人分母也採年底人口。'+link(url.year+'#page=160','失智年齡模型來源'):'第一冊表 2、表 5。本國籍全齡人口按戶籍縣市，含門診、住院及急診，包含次診斷。同一人同病類全年計一次，按年中人口換算每千人。全國值含戶籍地不詳者。'}</p>
  <p>糖尿病採 E08–E13。${tc()?'臺中市各區僅比較糖尿病就醫與失智推估。':'失智症採 F01–F03，阿茲海默氏病 G30 另列。診斷群可能重疊，不能相加。'}就醫人數受就醫習慣、可近性與編碼影響，無法直接當作社區盛行人數，與區域比較頁的 2024 年系統確診口徑也不同。</p>
  <p>Spearman 等級相關以每個地區等權計算，排除${ref}合計。將兩變項排名分別對 ${link(url.pop,'年底 65 歲以上人口占比')} 排名做線性迴歸，再計算殘差間的相關。這種偏相關只考慮一項人口特徵，仍與逐年齡層標準化有別，且未校正空間聚集或其他混雜因素。</p></section>`;
 }
 function rxScatter(){
+ const measured=tcClaims(),ageOnly=measured&&metricY==='senior65',title=ageOnly?'65 歲以上糖尿病就醫':'糖尿病就醫';
+ const hx=ageOnly?tcOlderRate:xRate,vy=measured?tcSenior:yRate;
  const w=530,h=355,x0=55,x1=w-41,y0=43,y1=h-57,dots=[...names].sort((a,b)=>Number(pair.includes(a))-Number(pair.includes(b)));
  function scale(f,a,b){
   const v=[...names,ref].map(f),min=Math.min(...v),max=Math.max(...v),range=max-min||1;
@@ -511,8 +513,8 @@ function rxScatter(){
   const l=Math.floor((min-.04*range)/step),u=Math.ceil((max+.04*range)/step);
   return {ticks:Array.from({length:u-l+1},(_,i)=>+(step*(l+i)).toFixed(1)),p:t=>a+(b-a)*(t/step-l)/(u-l)};
  }
- const x=scale(xRate,x0,x1),y=scale(yRate,y1,y0),xp=n=>x.p(xRate(n)),yp=n=>y.p(yRate(n)),label=rxType[metricY].split(' ')[0];
- const status=n=>n+'　糖尿病 '+nfmt(xRate(n),2)+' ‰ · '+label+' '+nfmt(yRate(n),2)+' ‰';
+ const x=scale(hx,x0,x1),y=scale(vy,y1,y0),xp=n=>x.p(hx(n)),yp=n=>y.p(vy(n)),label=measured?'65 歲以上占比':rxType[metricY].split(' ')[0];
+ const status=n=>n+'　'+title+' '+nfmt(hx(n),2)+' ‰ · '+label+' '+nfmt(vy(n),2)+(measured?'%':' ‰');
  // Place the two county labels together, penalizing collision with any point.
  const trials=pair.map(n=>{
   const px=xp(n),py=yp(n),width=30+n.length*18;
@@ -538,10 +540,10 @@ function rxScatter(){
   const tag=best?.[i];
   return `<g tabindex="0" role="button" aria-label="${status(n)}" data-dot="${n}" transform="translate(${px},${py})"><circle fill="transparent" r="14"/><circle r="${i<0?6.7:9.3}" fill="${c}" fill-opacity="${i<0?.76:1}" stroke="white" stroke-width="2"/>${!tag?'':`<text text-anchor="middle" x="${tag.x}" y="${tag.dy}" class="pinText" fill="${c}">${i?'B':'A'} ${n}</text>`}</g>`;
  };
- $('rxScatter').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="糖尿病與${label}每千人分布"><text x="10" y="20" class="axis">↑ ${label}${tc()?'推估':'就醫'}（每千人）</text>
+ $('rxScatter').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="${title}與${label}分布"><text x="10" y="20" class="axis">↑ ${label}${measured?'（%）':(tc()?'推估':'就醫')+'（每千人）'}</text>
  ${x.ticks.map(t=>`<path d="M${x.p(t)},${y0}V${y1}"/><text x="${x.p(t)}" y="${y1+22}" text-anchor="middle">${t}</text>`).join('')}
  ${y.ticks.map(t=>`<path d="M${x0},${y.p(t)}H${x1}"/><text x="${x0-10}" y="${y.p(t)+5}" text-anchor="end">${t}</text>`).join('')}
- <text class="axis" text-anchor="end" x="${w-12}" y="${h-5}">糖尿病就醫（每千人） →</text><path class="guide" d="M${xp(ref)},${y0}V${y1} M${x0},${yp(ref)}H${x1}"/>${dots.map(point).join('')}</svg>`;
+ <text class="axis" text-anchor="end" x="${w-12}" y="${h-5}">${title}（每千人） →</text><path class="guide" d="M${xp(ref)},${y0}V${y1} M${x0},${yp(ref)}H${x1}"/>${dots.map(point).join('')}</svg>`;
  $('rxRead').textContent=status(ref);
  const aim=()=>['rxDotA','rxDotB'].forEach((id,i)=>{$(id).setAttribute('aria-pressed',dotTarget===i);$(id).onclick=()=>{dotTarget=i;aim()}});
  aim();
@@ -553,22 +555,126 @@ function rxScatter(){
  });
 }
 function diabetes(){
+ if(tcClaims())return tcRender();
  if(!tc()){$('rxOutcome').value=metricY;$('rxOutcome').onchange=e=>{metricY=e.target.value;diabetes()}}
  const d=rx.conditions[scope],y=rxType[metricY].split(' ')[0],desc=tc()?'失智推估':y+'就醫',rho=rx.stats[metricY],f=v=>nfmt(v,2)+' ‰';
  $('rxKPI').innerHTML=rxCard(ref+' · 糖尿病就醫',f(xRate(ref)),nfmt(d[ref].dm)+' 人 · E08–E13')+rxCard(ref+' · '+desc,f(yRate(ref)),nfmt(yCount(ref))+' 人 · '+(tc()?'年齡模型':rxType[metricY].split(' ')[1]))+rxCard('地區排名相關 ρ',nfmt(rho[0],2),names.length+' 個地區 · 等權計算')+rxCard('考慮高齡占比後',nfmt(rho[1],2),'偏相關 · 未做年齡標準化');
- rxComparisons([['糖尿病就醫人數',n=>nfmt(d[n].dm)],['糖尿病每千人',n=>nfmt(xRate(n),2)],[desc+'人數',n=>nfmt(yCount(n))],[desc+'每千人',n=>nfmt(yRate(n),2)],['65 歲以上占比',n=>nfmt(d[n].senior,2)+'%'],['年中人口'+(tc()?'（估）':''),n=>nfmt(d[n].mid,d[n].mid%1?1:0)]]);
+ rxComparisons([['糖尿病就醫人數',n=>nfmt(d[n].dm)],['糖尿病每千人',n=>nfmt(xRate(n),2)],[desc+'人數',n=>nfmt(yCount(n))],[desc+'每千人',n=>nfmt(yRate(n),2)],['65 歲以上占比',n=>nfmt(d[n].senior,2)+'%'],['年中人口',n=>nfmt(d[n].mid,d[n].mid%1?1:0)]]);
  $('rxSummary').insertAdjacentHTML('beforeend',`<div class="rxCall"><b>${tc()?'失智推估高度受年齡結構影響':'兩地的就醫率，能推論個人風險嗎？'}</b><p>${tc()?'失智人數由人口年齡直接推估。這張圖可用來規劃服務，不能據以判定兩病在各區的臨床關聯。':'糖尿病就醫率較高的縣市，'+y+'就醫率也傾向較高。考慮高齡占比後，相關從 '+nfmt(rho[0],2)+' 降至 '+nfmt(rho[1],2)+'。'}</p><p>這些地區總數無法辨認同一人是否同時患病，也無法推論因果。</p></div>`);
  $('rxSort').textContent='依糖尿病就醫率排序。每千人以 ‰ 表示。'+(tc()?'失智為年齡模型推估。':'兩者分別計人，無法相加。');
  rxTable(['糖尿病就醫人數','糖尿病 ‰',desc+'人數',desc+' ‰','65 歲以上占比'],n=>[nfmt(d[n].dm),nfmt(xRate(n),2),nfmt(yCount(n)),nfmt(yRate(n),2),nfmt(d[n].senior,2)+'%'],[...names].sort((a,b)=>xRate(b)-xRate(a)));
  rxScatter();sync();
 }
 function rxCSV(){
+ if(page==='diabetes'&&tcClaims())return tcExport();
  const maps=page==='reach',g=rx.conditions[scope];
- const header=maps?['名冊','服務類型','納入方式','直線半徑 km','2025 年底人口','2025 年底長者','失智圈內人口','失智圈內長者','雙資源人口','雙資源長者','未定位人口','未定位長者','補點前人口涵蓋','排除待複核人口涵蓋','全部人口涵蓋','補點前長者涵蓋','排除待複核長者涵蓋','全部長者涵蓋','失智名冊來源','人口來源','健保糖尿病方案來源 2026-11-29','方法']:['2025 年中人口'+(tc()?'（估）':''),'2025 年底人口','2025 高齡占比 %','2025 糖尿病 E08–E13 就醫人數','糖尿病就醫每千人','2025 '+rxType[metricY]+(tc()?'推估':'就醫')+'人數',tc()?'推估每千人':'就醫每千人','排名相關（整體）','考慮高齡占比偏相關（整體）','年度就醫原表','人口來源','限制'];
+ const header=maps?['名冊','服務類型','納入方式','直線半徑 km','2025 年底人口','2025 年底長者','失智圈內人口','失智圈內長者','雙資源人口','雙資源長者','未定位人口','未定位長者','補點前人口涵蓋','排除待複核人口涵蓋','全部人口涵蓋','補點前長者涵蓋','排除待複核長者涵蓋','全部長者涵蓋','失智名冊來源','人口來源','健保糖尿病方案來源 2026-11-29','方法']:['2025 年中人口','2025 年底人口','2025 高齡占比 %','2025 糖尿病 E08–E13 就醫人數','糖尿病就醫每千人','2025 '+rxType[metricY]+(tc()?'推估':'就醫')+'人數',tc()?'推估每千人':'就醫每千人','排名相關（整體）','考慮高齡占比偏相關（整體）','年度就醫原表','人口來源','限制'];
  const lines=[['地區','比較組',...header],...[ref,...names].map(n=>[n,n===pair[0]?'A':n===pair[1]?'B':'',...(maps?[from,rxName[siteKind],tc()&&scenario==='full'?'全部已定位':scenarios[scenario],radius,rows[n].pop,rows[n].older,...rxLine(n),...missing(n),...['old','checked','full'].map(k=>rxLine(n,k)[0]),...['old','checked','full'].map(k=>rxLine(n,k)[1]),tc()?url.tcunit:url.ltc,url.pop,'https://data.gov.tw/dataset/39263','直線距離人口格心去重推估，非實際服務人數。'+(tc()?'僅納入臺中市內機構。':'含待複核參考位置時請對照排除結果。')]:[g[n].mid,rows[n].pop,g[n].senior.toFixed(4),g[n].dm,xRate(n).toFixed(5),yCount(n),yRate(n).toFixed(5),...(n===ref?rx.stats[metricY]:['','']),rx.annual,url.pop,tc()?'失智採年底人口年齡模型，非觀察值。'+url.year+'#page=160':'兩項診斷各自去重，無法推論個人共病或因果。'])])];
  const bytes=lines.map(row=>row.map(t=>'"'+String(t).replaceAll('"','""')+'"').join(',')).join('\r\n');
  const file=URL.createObjectURL(new Blob(['\ufeff'+bytes],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
  a.href=file;a.download=ref+'-'+(maps?'失智服務圈-'+radius+'km-'+siteKind+'-'+scenario:'糖尿病與失智-2025-'+metricY)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(file),5000);
+}
+
+
+// 臺中市 114 年戶籍地人口與健保就醫。年齡推估與實際就醫分開。
+const tcClaims=()=>tc()&&metricY!=='estRate';
+const tcPeople=rx.tcClaims;
+const tcDem=n=>tcPeople[n].dem;
+const tcOlderRate=n=>tcPeople[n].dm65/tcPeople[n].mid65*1000;
+const tcSenior=n=>rx.conditions.t[n].senior;
+const tcPopURL='https://tcphs.health.taichung.gov.tw/download/int/T1.xlsx';
+const tcSite='https://tcphs.health.taichung.gov.tw/content/download.html';
+const tcApplication='https://dep.mohw.gov.tw/DOS/cp-5146-59303-113.html';
+const tcSources='https://dep.mohw.gov.tw/DOS/lp-5103-113.html';
+const tcAsk=`臺中市 2025 年失智症就醫人數分區彙總資料需求
+
+希望瞭解臺中市不同地區的失智症就醫情形，與糖尿病就醫率及高齡人口比例並列，用於區域照護資源規劃。
+
+敬請協助確認是否已有可公開引用之統計表，或可否依下列條件提供彙總資料及申請方式。
+
+1. 比照衛福部 114 年度全民健康保險醫療統計年報第一冊表 5，2025 年本國籍、全齡、男女合計，按戶籍地分臺中市 29 行政區。請保留全市合計，行政區不詳者另列。
+2. 診斷分類為失智症 F01–F03，納入門診、急診及住院，含次診斷，依年報定義跨院、跨次全年每人計一次。如另有 G30，請分表列出，勿相加。
+3. 只需行政區代碼、區名、年度、疾病代碼與就醫人數彙總，若可提供，請加列 65 歲以上人數及年中人口分母。請註明統計定義、歸戶規則、隱匿與缺值符號、可引用來源及使用條件。若與年報全市失智症 30,593 人口徑有異，敬請註明原因。
+4. 請遵循小數值隱匿與次級隱匿規則，不需要任何個人資料或個案明細。`;
+let tcOrder='dmRate';
+function tcTabs(){
+ return `<div class="tcTabs" role="group" aria-label="臺中資料類別"><button id="tcObserved" aria-pressed="${tcClaims()}">健保就醫與高齡人口</button><button id="tcEstimate" aria-pressed="${!tcClaims()}">失智年齡推估</button></div>`;
+}
+function tcTabEvents(){
+ const setTab=v=>{if(metricY===v)return;metricY=v;rxPage();$(tcClaims()?'tcObserved':'tcEstimate').focus({preventScroll:true})};
+ $('tcObserved').onclick=()=>setTab(tcClaims()?metricY:'senior');
+ $('tcEstimate').onclick=()=>setTab('estRate');
+}
+function tcLayout(){
+ return `<section class="panel rxTools rxMed tcHeadline">
+ <div><span class="tag">2025 年 · 按戶籍地統計</span><h2>臺中市失智症就醫人數</h2>
+ <p>健保年報提供全市合計。29 區未查得同口徑的公開人數，表內以「—」標記。</p></div>
+ <a href="#tcData" id="tcWhy">查看資料範圍與申請方式 ↓</a></section>
+ <div id="rxKPI" aria-live="polite"></div>
+ <div class="duo rxDuo tcDuo">
+ <section class="panel rxMapPanel">
+ <div class="head"><h2>糖尿病就醫率與高齡比例</h2>
+ <div class="rxAim">點選設為 <button id="rxDotA">A</button><button id="rxDotB">B</button></div></div>
+ <div class="tcGroup" role="group" aria-label="散點圖糖尿病就醫率分母"><span>糖尿病就醫率</span><button id="tcAll">全齡</button><button id="tcOld">65 歲以上</button></div>
+ <div id="rxScatter"></div><div id="rxRead" role="status"></div>
+ <p class="note" id="tcLegend"></p>
+ </section>
+ <section class="panel rxSummary">${rxPair()}<div id="rxSummary"></div></section></div>
+ <section class="panel listing tcListing"><div class="head"><h2>29 區就醫與人口比較</h2>
+ ${rxField('tcOrder','由高到低',[['dmRate','全齡糖尿病就醫率'],['oldRate','長者糖尿病就醫率'],['senior','65 歲以上占比'],['dm','糖尿病人數'],['older','65 歲以上人數']])}</div>
+ <p class="note" id="rxSort">就醫率以每千人（‰）表示。選 A 或 B 可換區比較。失智症欄的「—」表示缺少公開分區資料。</p>
+ <div class="scroll" tabindex="0" aria-label="29 區比較表"><table id="rxTable"></table></div></section>
+ <section class="panel story tcNotes" id="tcData">
+ <h2>為什麼失智症只能看到全市？</h2>
+ <p>${link(tcSources,'衛福部 114 年健保醫療統計年報')} 第一冊表 2、5 將失智症（F01–F03）列到縣市。第十三冊表 25 有各區糖尿病（E08–E13）就醫人數，該冊的鄉鎮表未列失智症。${link(tcSite,'臺中市公共衛生監測系統')} 的分區健保表也未列失智症。查核日期為 2027 年 1 月 1 日。</p>
+ <p>以本國籍人口的戶籍地統計，合併門診、急診、住院及次診斷，同一疾病類別全年每人只計一次。阿茲海默氏病（G30）另列，兩類人數可能重疊。這些彙總資料無法計算同時罹患糖尿病與失智症的人數。</p>
+ <p>就醫率採當年就醫人數除以同齡層年中人口，再乘 1,000。高齡占比採年底 65 歲以上戶籍人口除以年底總人口。分母均已逐區核對 ${link(tcPopURL,'臺中市 114 年人口表（XLSX）')}。全齡就醫率受年齡結構影響，限定 65 歲以上也未做年齡標準化。</p>
+ <p>各區失智年齡推估只供需求規劃，不能代替失智就醫紀錄。缺少分區觀察值，因此此頁沒有計算兩病的區級相關。</p>
+ <details id="tcRequest"><summary>需要實際分區人數？查看統計需求範本</summary>
+ <p>可先向衛福部統計處詢問能否提供彙總表。若需透過醫療或研究機構提出資料申請，請依 ${link(tcApplication,'衛生福利資料科學中心申請說明')} 準備文件。範本可下載自行使用，不會自動送件。</p>
+ <div id="tcLetter">${esc(tcAsk)}</div><button id="tcDownload">下載需求範本（TXT）</button></details>
+ <div class="more"><a href="#reach">查看兩種照護服務圈 ↗</a>${link(rx.annual,'下載健保年報（ZIP）')}</div>
+ </section>`;
+}
+function tcFile(name,body,type){
+ const u=URL.createObjectURL(new Blob(['\ufeff'+body],{type:type+';charset=utf-8'})),a=document.createElement('a');
+ a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+function tcExport(){
+ const f=(v,places=5)=>v.toFixed(places);
+ const table=[['地區','比較組','年度','年中人口','年底人口','年底65歲以上人口','年底65歲以上占比 %','糖尿病 E08–E13 就醫人數','糖尿病每千人就醫率','65歲以上年中人口','65歲以上糖尿病就醫人數','65歲以上糖尿病每千人就醫率','失智症 F01–F03 就醫人數','失智症每千人就醫率','失智就醫資料狀態','統計範圍','就醫來源','人口來源']];
+ for(const n of [ref,...tcSorted()]){
+  const r=rx.conditions.t[n],t=tcPeople[n],d=tcDem(n);
+  table.push([n,n===pair[0]?'A':n===pair[1]?'B':'',2025,r.mid,rows[n].pop,rows[n].older,f(r.senior),r.dm,f(xRate(n)),t.mid65,t.dm65,f(tcOlderRate(n)),d??'',d==null?'':f(d/r.mid*1000),d==null?'未查得公開分區人數':'官方全市合計','本國籍按戶籍地，門急住診含次診斷，病類內全年去重。兩病人數不可相加。',rx.annual,tcPopURL]);
+ }
+ tcFile('臺中市-2025年健保就醫與高齡人口-29區.csv',table.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv');
+}
+function tcSorted(){
+ const value={dmRate:xRate,oldRate:tcOlderRate,senior:tcSenior,dm:n=>rx.conditions.t[n].dm,older:n=>rows[n].older}[tcOrder];
+ return [...names].sort((a,b)=>value(b)-value(a))
+}
+function tcReport(){
+ rxTable(['糖尿病人數','全齡 ‰','高齡占比','65+ 糖尿病人數','65+ 就醫率 ‰','失智就醫人數','65+ 人口'],n=>[nfmt(rx.conditions.t[n].dm),nfmt(xRate(n),2),nfmt(tcSenior(n),2)+'%',nfmt(tcPeople[n].dm65),nfmt(tcOlderRate(n),2),tcMissing(n),nfmt(rows[n].older)],tcSorted());
+}
+function tcMissing(n){return tcDem(n)==null?'<span class="tcMissing" aria-label="未查得分區公開值" title="未查得公開分區人數">—</span>':nfmt(tcDem(n))}
+function tcRender(){
+ const d=rx.conditions.t,old=metricY==='senior65',rate=v=>nfmt(v,2)+' ‰';
+ $('rxKPI').innerHTML=rxCard('全市失智症就醫',nfmt(tcDem(ref))+' 人',rate(tcDem(ref)/d[ref].mid*1000)+' · F01–F03')+rxCard('全市糖尿病就醫',nfmt(d[ref].dm)+' 人',rate(xRate(ref))+' · E08–E13')+rxCard('長者糖尿病就醫',nfmt(tcPeople[ref].dm65)+' 人',rate(tcOlderRate(ref))+' · 65 歲以上')+rxCard('全市高齡人口占比',nfmt(tcSenior(ref),2)+'%',nfmt(rows[ref].older)+' 人 · 年底 65 歲以上');
+ const report=[['失智症就醫人數',tcMissing],['全齡糖尿病就醫',n=>nfmt(d[n].dm)],['全齡就醫率 ‰',n=>nfmt(xRate(n),2),'all'],['65+ 糖尿病就醫',n=>nfmt(tcPeople[n].dm65)],['65+ 就醫率 ‰',n=>nfmt(tcOlderRate(n),2),'old'],['65+ 人口占比',n=>nfmt(tcSenior(n),2)+'%','age'],['65+ 年底人口',n=>nfmt(rows[n].older)]];
+ $('rxSummary').innerHTML=`<table class="rxPairTable tcPair"><thead><tr><th>2025 年</th><th class="a">A ${pair[0]}</th><th class="b">B ${pair[1]}</th><th>全市</th></tr></thead><tbody>${report.map(([label,fn,k])=>`<tr class="${k===(old?'old':'all')||k==='age'?'tcFocus':''}"><th>${label}</th>${[...pair,ref].map(n=>`<td>${fn(n)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const [a,b]=pair;
+ const gap=f=>Math.round(f(a)*100)/100-Math.round(f(b)*100)/100;
+ const phrase=(f,u)=>Math.abs(gap(f))<.005?'兩區相同':a+'比'+b+(gap(f)>0?'高 ':'低 ')+nfmt(Math.abs(gap(f)),2)+u;
+ $('rxSummary').insertAdjacentHTML('beforeend',`<p class="note">65+ 指 65 歲以上。兩列就醫率均為糖尿病，每千人以 ‰ 表示。「—」表示未查得公開值，不能當作 0 人。</p><div class="rxCall"><b>兩區比較 · ${a}與${b}</b><p>全齡糖尿病就醫率，${phrase(xRate,'‰')}。只看 65 歲以上，${phrase(tcOlderRate,'‰')}。</p><p>高齡人口占比，${phrase(tcSenior,' 個百分點')}。</p></div>`);
+ $('tcOrder').value=tcOrder;
+ $('tcOrder').onchange=e=>{tcOrder=e.target.value;tcReport()};
+ for(const [id,key]of [['tcAll','senior'],['tcOld','senior65']]){
+  $(id).setAttribute('aria-pressed',metricY===key);$(id).onclick=()=>{metricY=key;tcRender()};
+ }
+ $('tcLegend').textContent='每點代表一區，虛線是臺中市整體值。橫軸為'+(old?'65 歲以上':'全齡')+'糖尿病就醫率，縱軸為年底高齡人口占比。';
+ $('tcWhy').onclick=e=>{e.preventDefault();$('tcRequest').open=true;$('tcData').scrollIntoView({block:'start'});$('tcRequest').querySelector('summary').focus({preventScroll:true})};
+ $('tcDownload').onclick=()=>tcFile('臺中市-2025年失智症分區就醫人數-統計需求.txt',tcAsk,'text/plain');
+ tcReport();rxScatter();sync();
 }
 
 pickScope(qry.get('scope')==='taichung'?'t':'n',true);

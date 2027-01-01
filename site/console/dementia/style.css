@@ -324,3 +324,47 @@ nav a{white-space:nowrap}
  #rxKPI strong{font-size:20px}
 }
 @media print{#rxCanvas{break-inside:avoid}.rx-jumps,#rxSwap,.rxTools,.rxAim{display:none}}
+/* 臺中 29 區公開就醫統計 */
+.tcTabs,.tcGroup,.tcListing label{display:flex;align-items:center;gap:8px}
+.tcTabs{margin:0 0 15px;background:#e4ece8;border:1px solid #d9e5df;width:fit-content;padding:4px;gap:4px;border-radius:14px}
+.tcTabs button,.tcGroup button{font-size:15px;border:1px solid transparent;color:#375f5c;background:transparent}
+.tcTabs button[aria-pressed=true],.tcGroup button[aria-pressed=true]{background:var(--teal);color:white}
+.tcTabs button:hover:not([aria-pressed=true]),.tcGroup button:hover:not([aria-pressed=true]){background:#f9fcfa}
+.tcHeadline p{color:var(--sub);font-size:15px;margin-top:5px}
+.tcHeadline a{font-size:14px}
+.tcGroup{margin:-3px 0 17px;gap:4px;background:var(--tint);padding:5px 8px;border-radius:13px}
+.tcGroup span{font-size:14px;margin-right:auto;color:var(--teal);font-weight:650}
+.tcGroup button{font-size:14px;min-height:36px;padding:5px 11px}
+.tcPair{table-layout:fixed}
+.tcPair thead th:nth-child(n+2){width:22%}
+.tcPair th,.tcPair td{white-space:normal;padding:10px 6px}
+.tcPair th:first-child{width:34%}
+.tcPair td:last-child{color:#526a67}
+.tcPair .tcFocus th,.tcPair .tcFocus td{background:#edf6f1;color:#124e41}
+.tcPair .tcFocus td{font-weight:680!important}
+.tcMissing{color:#627c76}
+.tcListing label{font-size:14px;color:var(--sub)}
+.tcListing select{font-weight:600}
+.tcNotes details{border-top:1px solid var(--line);margin:16px 0;padding-top:14px;color:var(--ink)}
+.tcNotes summary{color:var(--teal);font-weight:700;cursor:pointer;width:fit-content}
+.tcNotes details p{margin:10px 0}
+.tcNotes .more{gap:12px;justify-content:space-between;flex-wrap:wrap}
+#tcLetter{white-space:pre-line;font-size:15px;background:var(--tint);border-radius:12px;padding:16px;margin-bottom:12px}
+#tcDownload{color:white;background:var(--teal)}
+@media(max-width:1230px){
+ .tcPair th,.tcPair td{padding:8px 4px;font-size:14px}
+ .tcPair thead th:nth-child(n+2){width:22%}
+}
+@media(max-width:1080px) and (min-width:961px){
+ .tcPair th,.tcPair td{padding:8px 2px;font-size:13px}
+}
+@media(max-width:650px){
+ .tcTabs{width:100%}.tcTabs button{padding:6px;font-size:14px;flex:auto}
+ .tcPair th,.tcPair td{padding:8px 2px;font-size:clamp(11px,3.2vw,14px)}
+ .tcPair thead th:nth-child(n+2){width:22%}
+ .tcHeadline p{font-size:14px}
+ .tcListing label{justify-content:space-between;flex-wrap:wrap}
+ .tcGroup button{padding:6px 9px;font-size:13px}
+ .tcGroup span{font-size:13px}
+}
+@media print{#tcDownload,.tcHeadline a,.tcTabs button[aria-pressed=false],.tcGroup button[aria-pressed=false]{display:none}}
